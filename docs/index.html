@@ -1,0 +1,431 @@
+<title>Jaundice Rule Check</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: an IMCI chart-booklet page. A live "assess a baby" panel first, then the four-step pipeline, then findings. */
+:root {
+  --paper: #f6f8f9;
+  --sheet: #ffffff;
+  --ink: #17262e;
+  --muted: #56666f;
+  --line: #d6dfe3;
+  --accent: #1d5c78;
+  --accent-soft: #e3eff4;
+  --code-bg: #eef3f5;
+  --pink: #f7d3dc; --pink-ink: #7a1834; --pink-edge: #d9748f;
+  --yellow: #fbefb4; --yellow-ink: #634d00; --yellow-edge: #d9b52a;
+  --green: #d3eedb; --green-ink: #1c5631; --green-edge: #5fb47b;
+  --none: #eceff1; --none-ink: #4b5960;
+  --bad: #a3242f; --good: #1d6b3d;
+  --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --f-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --paper: #0f171b; --sheet: #16222a; --ink: #e3ecef; --muted: #98a9b1; --line: #2a3a43;
+  --accent: #79bfdc; --accent-soft: #1b3442; --code-bg: #111d23;
+  --pink: #4a1f2b; --pink-ink: #ffc5d3; --pink-edge: #c0607b;
+  --yellow: #463b10; --yellow-ink: #fbe597; --yellow-edge: #bf9c24;
+  --green: #183b26; --green-ink: #b8ecc8; --green-edge: #4fa26b;
+  --none: #22303a; --none-ink: #b3c1c8; --bad: #ff8f97; --good: #7fdca1;
+  color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --paper: #0f171b; --sheet: #16222a; --ink: #e3ecef; --muted: #98a9b1; --line: #2a3a43;
+  --accent: #79bfdc; --accent-soft: #1b3442; --code-bg: #111d23;
+  --pink: #4a1f2b; --pink-ink: #ffc5d3; --pink-edge: #c0607b;
+  --yellow: #463b10; --yellow-ink: #fbe597; --yellow-edge: #bf9c24;
+  --green: #183b26; --green-ink: #b8ecc8; --green-edge: #4fa26b;
+  --none: #22303a; --none-ink: #b3c1c8; --bad: #ff8f97; --good: #7fdca1;
+  color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--paper); color: var(--ink); font: 400 1rem/1.6 var(--f-body); }
+.wrap { max-width: 72rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 2.5rem 4rem; display: grid; gap: 3.5rem; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.15; }
+h1 { font-size: clamp(2rem, 4.5vw, 3.1rem); font-weight: 800; letter-spacing: -0.01em; }
+h2 { font-size: clamp(1.45rem, 2.6vw, 1.9rem); font-weight: 800; }
+h3 { font-size: 1.1rem; font-weight: 600; }
+p { margin: 0; max-width: 65ch; }
+a { color: var(--accent); text-underline-offset: 2px; }
+a:focus-visible, button:focus-visible, select:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.eyebrow { font: 600 0.75rem/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+.lede { font-size: 1.125rem; color: var(--muted); }
+code, .mono { font-family: var(--f-mono); font-size: 0.86em; }
+header { display: grid; gap: 1rem; }
+.meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.9rem; color: var(--muted); }
+
+/* ---------- assess panel ---------- */
+.assess { display: grid; grid-template-columns: minmax(0, 21rem) minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.panel { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 1.25rem; display: grid; gap: 1.1rem; min-width: 0; }
+.field { display: grid; gap: 0.4rem; }
+.field > label, .field > .lbl { font-weight: 600; font-size: 0.92rem; }
+.hint { font-size: 0.82rem; color: var(--muted); }
+.agerow { display: grid; grid-template-columns: 1fr auto; gap: 0.5rem; }
+input[type=number], select { font: inherit; padding: 0.45rem 0.6rem; border: 1px solid var(--line); border-radius: 6px; background: var(--paper); color: var(--ink); width: 100%; }
+input[type=range] { width: 100%; accent-color: var(--accent); }
+.seg { display: flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
+.seg button { flex: 1; font: 600 0.84rem/1.2 var(--f-body); padding: 0.5rem 0.3rem; border: 0; background: var(--paper); color: var(--muted); cursor: pointer; border-left: 1px solid var(--line); }
+.seg button:first-child { border-left: 0; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--sheet); }
+.check { display: flex; gap: 0.5rem; align-items: center; font-size: 0.92rem; }
+.presets { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.presets button { font: 600 0.8rem/1.2 var(--f-body); padding: 0.4rem 0.65rem; border-radius: 999px; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); cursor: pointer; }
+.presets button:hover { border-color: var(--accent); color: var(--accent); }
+
+.results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; min-width: 0; }
+.result { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 1.1rem 1.15rem; display: grid; gap: 0.8rem; align-content: start; min-width: 0; }
+.result .who { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; flex-wrap: wrap; }
+.result .who h3 { font-size: 1rem; }
+.band { border-radius: 7px; padding: 0.7rem 0.85rem; border-left: 6px solid; display: grid; gap: 0.15rem; }
+.band strong { font-family: var(--f-display); font-size: 1.2rem; }
+.band span { font-size: 0.84rem; }
+.band.pink { background: var(--pink); color: var(--pink-ink); border-color: var(--pink-edge); }
+.band.yellow { background: var(--yellow); color: var(--yellow-ink); border-color: var(--yellow-edge); }
+.band.green { background: var(--green); color: var(--green-ink); border-color: var(--green-edge); }
+.band.none { background: var(--none); color: var(--none-ink); border-color: var(--line); }
+.bands { display: grid; gap: 0.5rem; }
+.rules { display: grid; gap: 0.5rem; }
+.rule { font-size: 0.86rem; border: 1px solid var(--line); border-radius: 7px; padding: 0.55rem 0.7rem; display: grid; gap: 0.2rem; }
+.rule b { font-family: var(--f-mono); font-size: 0.8rem; color: var(--accent); }
+.verdict { grid-column: 1 / -1; display: flex; gap: 0.6rem; align-items: center; font-weight: 600; padding: 0.7rem 1rem; border-radius: 8px; border: 1px solid var(--line); background: var(--sheet); }
+.dot { width: 0.7rem; height: 0.7rem; border-radius: 50%; flex: none; }
+.verdict.ok .dot { background: var(--good); } .verdict.ok { color: var(--good); }
+.verdict.diff .dot { background: var(--bad); } .verdict.diff { color: var(--bad); }
+details.cql { grid-column: 1 / -1; background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; min-width: 0; }
+details.cql summary { cursor: pointer; padding: 0.8rem 1.1rem; font-weight: 600; }
+pre { margin: 0; background: var(--code-bg); border-radius: 7px; padding: 0.9rem 1rem; overflow-x: auto; font: 400 0.8rem/1.55 var(--f-mono); color: var(--ink); }
+details.cql pre { margin: 0 1.1rem 1.1rem; }
+.tag { font: 600 0.72rem/1 var(--f-mono); padding: 0.25rem 0.45rem; border-radius: 4px; background: var(--accent-soft); color: var(--accent); white-space: nowrap; }
+
+/* ---------- pipeline ---------- */
+section { display: grid; gap: 1.25rem; }
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; counter-reset: step; }
+.step { display: grid; gap: 0.6rem; align-content: start; min-width: 0; padding-top: 0.9rem; border-top: 3px solid var(--accent); }
+.step .n { font: 600 0.78rem/1 var(--f-mono); color: var(--accent); }
+.step p { font-size: 0.93rem; }
+.step pre { font-size: 0.74rem; }
+.translate { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr); gap: 0.75rem; align-items: stretch; }
+.translate > div { min-width: 0; display: grid; gap: 0.4rem; align-content: start; }
+.translate .arrow { align-self: center; color: var(--muted); font-size: 1.4rem; }
+.cell { background: var(--sheet); border: 1px solid var(--line); border-radius: 7px; padding: 0.75rem; font-size: 0.86rem; }
+.cell table { border-collapse: collapse; width: 100%; font-size: 0.8rem; }
+.cell td { border: 1px solid var(--line); padding: 0.3rem 0.4rem; vertical-align: top; }
+
+/* ---------- findings ---------- */
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.stat { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 1rem 1.15rem; display: grid; gap: 0.3rem; }
+.stat .big { font: 800 2.2rem/1 var(--f-display); font-variant-numeric: tabular-nums; }
+.stat .big.good { color: var(--good); } .stat .big.bad { color: var(--bad); }
+.stat p { font-size: 0.9rem; color: var(--muted); }
+.findings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 2rem; }
+.finding { display: grid; gap: 0.4rem; padding-block: 0.9rem; border-top: 1px solid var(--line); min-width: 0; }
+.finding p { font-size: 0.94rem; }
+.who-tag { font: 600 0.72rem/1 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.compare-wrap { overflow-x: auto; background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; }
+.compare { border-collapse: collapse; width: 100%; min-width: 40rem; font-size: 0.88rem; }
+.compare th, .compare td { text-align: left; padding: 0.6rem 0.8rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+.compare th { font: 600 0.75rem/1.2 var(--f-mono); letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+.compare tr:last-child td { border-bottom: 0; }
+footer { font-size: 0.86rem; color: var(--muted); display: grid; gap: 0.5rem; border-top: 1px solid var(--line); padding-top: 1.25rem; }
+footer .links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; }
+
+@media (max-width: 900px) {
+  .assess { grid-template-columns: minmax(0, 1fr); }
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .translate { grid-template-columns: minmax(0, 1fr); }
+  .translate .arrow { transform: rotate(90deg); justify-self: center; }
+}
+@media (max-width: 620px) {
+  .results, .steps, .findings, .stats { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .band, .verdict { transition: background-color .2s, border-color .2s; }
+}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">WHO SMART Guidelines · CCC DAK v1.0.0 · table CHE.DT.02</span>
+    <h1>From a DAK spreadsheet row to logic a clinic app can run</h1>
+    <p class="lede">One decision table from the Clinical Care in Crisis DAK, the jaundice rules for babies under 2 months, was converted into CQL and a FHIR PlanDefinition, then tested against the spreadsheet and compared with the published L3. Try it on a baby below.</p>
+    <div class="meta"><span>7 rules · 21 conditions · 4 classifications</span><span>475 test babies</span><span><a href="https://github.com/haskewc/ccc-dak-jaundice-l3">Code on GitHub</a></span></div>
+  </header>
+
+  <!-- ================= TRY IT ================= -->
+  <section aria-labelledby="try-h">
+    <h2 id="try-h">Assess a baby</h2>
+    <div class="assess">
+      <form class="panel" id="form" onsubmit="return false">
+        <div class="field">
+          <span class="lbl">Start from an example</span>
+          <div class="presets" id="presets"></div>
+        </div>
+        <div class="field">
+          <label for="age">Age</label>
+          <div class="agerow">
+            <input id="age" type="number" min="0" step="1" value="10">
+            <select id="unit" aria-label="Age unit"><option value="hours">hours</option><option value="days" selected>days</option></select>
+          </div>
+          <input id="ageRange" type="range" min="0" max="1680" step="1" value="240" aria-label="Age slider in hours">
+          <span class="hint" id="ageHint"></span>
+        </div>
+        <label class="check"><input id="birthTime" type="checkbox" checked> Time of birth recorded</label>
+        <div class="field">
+          <span class="lbl" id="skin-l">Yellow skin?</span>
+          <div class="seg" data-key="skin" role="group" aria-labelledby="skin-l"></div>
+        </div>
+        <div class="field">
+          <span class="lbl" id="palms-l">Yellow palms or soles?</span>
+          <div class="seg" data-key="palms" role="group" aria-labelledby="palms-l"></div>
+        </div>
+        <div class="field">
+          <span class="lbl" id="onset-l">When did the jaundice first appear?</span>
+          <div class="seg" data-key="onset" role="group" aria-labelledby="onset-l"></div>
+        </div>
+      </form>
+
+      <div class="results" aria-live="polite">
+        <div class="result">
+          <div class="who"><h3>Generated from the DAK</h3><span class="tag">CQL · PlanDefinition</span></div>
+          <div class="bands" id="dakOut"></div>
+          <div class="rules" id="dakRules"></div>
+        </div>
+        <div class="result">
+          <div class="who"><h3>Published L3, as written</h3><span class="tag">smart-ccc 0.1.0</span></div>
+          <div class="bands" id="l3Out"></div>
+          <div class="rules" id="l3Rules"></div>
+        </div>
+        <div class="verdict" id="verdict"><span class="dot"></span><span id="verdictText"></span></div>
+        <details class="cql" id="cqlBox">
+          <summary>Show the CQL that fired</summary>
+          <pre id="cqlText"></pre>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= HOW ================= -->
+  <section aria-labelledby="how-h">
+    <span class="eyebrow">How it works</span>
+    <h2 id="how-h">Four steps, all scripted, all re-runnable</h2>
+    <div class="steps">
+      <div class="step"><span class="n">1 · Extract</span><h3>Read the spreadsheet as data</h3><p>A script reads each rule row from the DAK workbook, follows merged cells, and looks each input up in the DAK data dictionary to get its code. No rule is typed by hand.</p></div>
+      <div class="step"><span class="n">2 · Generate</span><h3>Write CQL and FHIR</h3><p>Each spreadsheet row becomes one CQL definition named after its rule ID, with the original cell text above it. The PlanDefinition says when to run the logic and what to show for each classification.</p></div>
+      <div class="step"><span class="n">3 · Check</span><h3>Run 475 test babies</h3><p>Every combination of age, signs and missing answers is run through the compiled CQL. A separate reading of the spreadsheet gives the expected answer. Any difference fails the check.</p></div>
+      <div class="step"><span class="n">4 · Compare</span><h3>Hold it up to the L3</h3><p>The published L3 logic is compiled with the same tools and its rules are scored on the same test babies.</p></div>
+    </div>
+
+    <h3>One rule, three forms</h3>
+    <div class="translate">
+      <div><span class="who-tag">DAK spreadsheet, row 33</span>
+        <div class="cell"><table><tr><td><b class="mono">CL24</b></td><td>"Age" = "≥24 hours to &lt;21 days"</td><td>"Yellow skin" = "TRUE"</td></tr><tr><td></td><td>"Yellow palms or yellow soles" = "FALSE"</td><td>"When did the jaundice first appear?" = "24 hours or more after birth"</td></tr></table><p class="hint" style="margin-top:.5rem">THEN Classification = "CHE.B23.DE9 – Jaundice"</p></div></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div><span class="who-tag">Generated CQL</span>
+<pre>define "Rule CHE.DT.02.CL24":
+  "In scope"
+    and "Age in hours" >= 24
+    and "Age in days" &lt; 21
+    and "Yellow skin" is true
+    and "Yellow palms or yellow soles" is false
+    and "When did the jaundice first appear?"
+      ~ "CHE.B19S2.DE06 24 hours or more after birth"</pre></div>
+      <span class="arrow" aria-hidden="true">→</span>
+      <div><span class="who-tag">PlanDefinition action</span>
+<pre>{ "id": "CHE.B23.DE91",
+  "title": "Classification: Jaundice",
+  "condition": [{ "kind": "applicability",
+    "expression": {
+      "language": "text/cql-identifier",
+      "expression": "Jaundice" }}],
+  "description": "... The DAK table types
+    this code as CHE.B23.DE9; corrected
+    from the data dictionary." }</pre></div>
+    </div>
+    <p class="hint">The CQL is the logic: given a baby's record, it says which rules apply. The PlanDefinition is the instruction sheet: run this after the assessment for babies under 2 months, and show each classification whose condition is true.</p>
+  </section>
+
+  <!-- ================= FINDINGS ================= -->
+  <section aria-labelledby="found-h">
+    <span class="eyebrow">What we found</span>
+    <h2 id="found-h">The method works. It also found errors in the DAK, and the L3 cannot run.</h2>
+    <div class="stats">
+      <div class="stat"><span class="big good">475 / 475</span><p>test babies where the generated CQL gives the same answer as the spreadsheet</p></div>
+      <div class="stat"><span class="big bad">50</span><p>compile errors in the published L3 jaundice library; its published Library resource is empty</p></div>
+      <div class="stat"><span class="big bad">24 / 96</span><p>fully recorded test babies where the L3, as written, agrees with the DAK</p></div>
+    </div>
+
+    <div class="findings">
+      <div class="finding"><span class="who-tag">DAK · wrong code</span><h3>“Jaundice” is coded DE9, which does not exist</h3><p>Rules CL24 and CL25 output <code>CHE.B23.DE9</code>. The data dictionary has “Jaundice” as <code>DE91</code>.</p></div>
+      <div class="finding"><span class="who-tag">DAK · wrong code</span><h3>“No jaundice” has the code for “Prolonged jaundice”</h3><p>Rule CL27 outputs <code>CHE.B23.DE92</code>, which the dictionary defines as Prolonged jaundice. No jaundice is <code>DE93</code>. Built as typed, a system would record the wrong classification.</p></div>
+      <div class="finding"><span class="who-tag">DAK · gap</span><h3>No answer for some day-old babies</h3><p>If the time of birth is not recorded, a yellow baby on day 0–1 whose onset is not “within 24 hours” matches no rule. Untick “Time of birth recorded” above and try a 1-day-old to see it.</p></div>
+      <div class="finding"><span class="who-tag">CQL · pitfall</span><h3>The built-in age function misses the 21-day boundary</h3><p>CQL’s <code>AgeInDays()</code> gives “20 or 21” on day 21 when only a birth date is known, so the “21 days or older” rule silently does not fire. The full test grid caught it, and the fix is plain date arithmetic, which is how the DAK defines age.</p></div>
+      <div class="finding"><span class="who-tag">L3 · cannot run</span><h3>The published logic is empty and does not compile</h3><p>The Library resource has no CQL. Its source code names every rule <code>"none"</code>, so the computer cannot tell them apart, and refers to rules that do not exist.</p></div>
+      <div class="finding"><span class="who-tag">L3 · different source</span><h3>Built from another form, with clashing codes</h3><p>The L3 came from an Iraq XLSForm, not this DAK. Its code for “Severe jaundice” is the code the DAK uses for “Pneumonia”. It has no prolonged jaundice.</p></div>
+    </div>
+
+    <h3>Where the L3 reading differs</h3>
+    <div class="compare-wrap">
+      <table class="compare">
+        <thead><tr><th>Baby</th><th>DAK says</th><th>L3 says</th></tr></thead>
+        <tbody>
+          <tr><td>Yellow skin, palms and soles not yellow</td><td>Severe jaundice <i>or</i> Jaundice, depending on age and onset</td><td>Severe jaundice <b>and</b> Jaundice, always</td></tr>
+          <tr><td>Yellow palms or soles, skin not yellow</td><td>Severe jaundice</td><td>Nothing</td></tr>
+          <tr><td>No yellow anywhere</td><td>No jaundice</td><td>No jaundice <b>and</b> Jaundice</td></tr>
+          <tr><td>21 days or older, yellow skin</td><td>Jaundice, prolonged</td><td>Severe jaundice and Jaundice</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <footer>
+    <div class="links">
+      <a href="https://github.com/haskewc/ccc-dak-jaundice-l3">Repository and full write-up</a>
+      <a href="https://smart.who.int/dak-ccc/">CCC DAK (L2)</a>
+      <a href="https://worldhealthorganization.github.io/smart-ccc/">CCC FHIR IG (L3, CI build)</a>
+    </div>
+    <p>The “Published L3, as written” panel applies the L3 rules as they appear in its source code, because the published logic cannot be executed. Ages in this demo use 30-day months. DAK content © World Health Organization, CC BY-NC-SA 3.0 IGO. This is not a WHO product and WHO does not endorse it. Not for clinical use.</p>
+  </footer>
+</div>
+
+<script>
+const RULES = [
+  { id: "CL21", text: '"Age" < 21 days · "Yellow skin" = TRUE · onset within 24 hours of birth', out: ["severe"],
+    test: (a, o) => a.days != null && a.days < 21 && o.skin === "yes" && o.onset === "lt24" },
+  { id: "CL22", text: '"Age" < 24 hours · "Yellow skin" = TRUE', out: ["severe"],
+    test: (a, o) => a.hours != null && a.hours < 24 && o.skin === "yes" },
+  { id: "CL23", text: '"Age" < 2 months · "Yellow palms or yellow soles" = TRUE', out: ["severe"],
+    test: (a, o) => o.palms === "yes" },
+  { id: "CL24", text: '"Age" ≥ 24 hours to < 21 days · yellow skin · palms/soles not yellow · onset 24 hours or more', out: ["jaundice"],
+    test: (a, o) => a.hours != null && a.hours >= 24 && a.days < 21 && o.skin === "yes" && o.palms === "no" && o.onset === "ge24" },
+  { id: "CL25", text: 'Same as CL24 (merged cells) · onset unknown', out: ["jaundice"],
+    test: (a, o) => a.hours != null && a.hours >= 24 && a.days < 21 && o.skin === "yes" && o.palms === "no" && o.onset === "unknown" },
+  { id: "CL26", text: '"Age" ≥ 21 days · yellow skin · palms/soles not yellow', out: ["jaundice", "prolonged"],
+    test: (a, o) => a.days != null && a.days >= 21 && o.skin === "yes" && o.palms === "no" },
+  { id: "CL27", text: '"Age" < 2 months · skin not yellow · palms/soles not yellow', out: ["nojaundice"],
+    test: (a, o) => o.skin === "no" && o.palms === "no" },
+];
+const L3RULES = [
+  { id: "DL-G-CL2-13-14", text: '"Yellow Skin" = true', out: "severe", test: o => o.skin === "yes" },
+  { id: "DL-G-CL2-15-43", text: '"Yellow Palms or Yellow Soles" = false', out: "jaundice", test: o => o.palms === "no" },
+  { id: "DL-G-CL2-17", text: '"Yellow Skin" = false and "Yellow Palms or Yellow Soles" = false', out: "nojaundice", test: o => o.skin === "no" && o.palms === "no" },
+];
+const CLASS = {
+  severe: { name: "Severe jaundice", code: "CHE.B23.DE90", band: "pink", note: "Pink row: refer urgently to hospital" },
+  jaundice: { name: "Jaundice", code: "CHE.B23.DE91", band: "yellow", note: "Yellow row: treat and advise follow-up" },
+  prolonged: { name: "Prolonged jaundice (qualifier)", code: "CHE.B23.DE92", band: "yellow", note: "Jaundice at 3 weeks or older" },
+  nojaundice: { name: "No jaundice", code: "CHE.B23.DE93", band: "green", note: "Green row: home care advice" },
+};
+const L3CODE = { severe: "Ccc.B23.DE87", jaundice: "Ccc.B23.DE88", nojaundice: "Ccc.B23.DE89" };
+const CQL = {
+  CL21: `define "Rule CHE.DT.02.CL21":\n  "In scope"\n    and "Age in days" < 21\n    and "Yellow skin" is true\n    and "When did the jaundice first appear?" ~ "CHE.B19S2.DE05 Within less than 24 hours of birth"`,
+  CL22: `define "Rule CHE.DT.02.CL22":\n  "In scope"\n    and "Age in hours" < 24\n    and "Yellow skin" is true`,
+  CL23: `define "Rule CHE.DT.02.CL23":\n  "In scope"\n    and "Age in months" < 2\n    and "Yellow palms or yellow soles" is true`,
+  CL24: `define "Rule CHE.DT.02.CL24":\n  "In scope"\n    and "Age in hours" >= 24 and "Age in days" < 21\n    and "Yellow skin" is true\n    and "Yellow palms or yellow soles" is false\n    and "When did the jaundice first appear?" ~ "CHE.B19S2.DE06 24 hours or more after birth"`,
+  CL25: `define "Rule CHE.DT.02.CL25":\n  "In scope"\n    and "Age in hours" >= 24 and "Age in days" < 21\n    and "Yellow skin" is true\n    and "Yellow palms or yellow soles" is false\n    and "When did the jaundice first appear?" ~ "CHE.B19S2.DE07 Unknown when jaundice first appeared"`,
+  CL26: `define "Rule CHE.DT.02.CL26":\n  "In scope"\n    and "Age in days" >= 21\n    and "Yellow skin" is true\n    and "Yellow palms or yellow soles" is false`,
+  CL27: `define "Rule CHE.DT.02.CL27":\n  "In scope"\n    and "Age in months" < 2\n    and "Yellow skin" is false\n    and "Yellow palms or yellow soles" is false`,
+};
+const OPTIONS = {
+  skin: [["yes", "Yes"], ["no", "No"], ["na", "Not recorded"]],
+  palms: [["yes", "Yes"], ["no", "No"], ["na", "Not recorded"]],
+  onset: [["lt24", "< 24 h"], ["ge24", "≥ 24 h"], ["unknown", "Unknown"], ["na", "Not asked"]],
+};
+const PRESETS = [
+  { label: "10 days, yellow skin", hours: 240, bt: true, skin: "yes", palms: "no", onset: "ge24" },
+  { label: "12 hours old, yellow", hours: 12, bt: true, skin: "yes", palms: "no", onset: "lt24" },
+  { label: "Yellow soles only", hours: 120, bt: true, skin: "no", palms: "yes", onset: "na" },
+  { label: "3 weeks, still yellow", hours: 504, bt: true, skin: "yes", palms: "no", onset: "ge24" },
+  { label: "Healthy 2-week-old", hours: 336, bt: true, skin: "no", palms: "no", onset: "na" },
+  { label: "Day 1, no birth time", hours: 30, bt: false, skin: "yes", palms: "no", onset: "unknown" },
+];
+
+const state = { hours: 240, bt: true, skin: "yes", palms: "no", onset: "ge24" };
+const $ = id => document.getElementById(id);
+
+function ages() {
+  const days = Math.floor(state.hours / 24);
+  const hours = state.bt ? state.hours : (days >= 2 ? days * 24 : null);
+  return { hours, days, months: Math.floor(days / 30) };
+}
+
+function bandHTML(keys, codeMap) {
+  if (!keys.length) return `<div class="band none"><strong>No classification</strong><span>No rule matches these answers</span></div>`;
+  return keys.map(k => { const c = CLASS[k];
+    return `<div class="band ${c.band}"><strong>${c.name}</strong><span>${codeMap ? codeMap[k] : c.code} · ${c.note}</span></div>`; }).join("");
+}
+
+function render() {
+  const a = ages();
+  const inScope = a.months < 2;
+  $("ageHint").textContent = `${state.hours} hours · ${a.days} days` +
+    (state.bt ? "" : (a.hours == null ? " · age in hours unknown without a birth time" : " · hours estimated from days")) +
+    (inScope ? "" : " · over 2 months: outside this table");
+
+  const fired = inScope ? RULES.filter(r => r.test(a, state)) : [];
+  const outs = [...new Set(fired.flatMap(r => r.out))].sort((x, y) => Object.keys(CLASS).indexOf(x) - Object.keys(CLASS).indexOf(y));
+  $("dakOut").innerHTML = bandHTML(outs);
+  $("dakRules").innerHTML = fired.length
+    ? fired.map(r => `<div class="rule"><b>CHE.DT.02.${r.id}</b>${r.text}</div>`).join("")
+    : `<div class="rule"><span class="hint">${inScope ? "No DAK row matches. A missing answer never fires a rule." : "The table only covers babies under 2 months."}</span></div>`;
+
+  const l3fired = inScope ? L3RULES.filter(r => r.test(state)) : [];
+  const l3outs = [...new Set(l3fired.map(r => r.out))].sort((x, y) => Object.keys(CLASS).indexOf(x) - Object.keys(CLASS).indexOf(y));
+  $("l3Out").innerHTML = bandHTML(l3outs, L3CODE);
+  $("l3Rules").innerHTML = l3fired.length
+    ? l3fired.map(r => `<div class="rule"><b>${r.id}</b>${r.text}</div>`).join("")
+    : `<div class="rule"><span class="hint">No L3 rule matches.</span></div>`;
+
+  const dakMain = outs.filter(k => k !== "prolonged").join(), l3Main = l3outs.join();
+  const same = dakMain === l3Main && !outs.includes("prolonged");
+  const v = $("verdict");
+  v.className = "verdict " + (same ? "ok" : "diff");
+  $("verdictText").textContent = same ? "The L3 gives the same classification as the DAK for this baby."
+    : outs.includes("prolonged") && dakMain === l3Main ? "The L3 misses the prolonged jaundice qualifier."
+    : "The L3 gives a different classification from the DAK for this baby.";
+  $("cqlText").textContent = fired.length ? fired.map(r => CQL[r.id]).join("\n\n") : "-- no rule definition evaluated to true";
+
+  for (const seg of document.querySelectorAll(".seg"))
+    for (const b of seg.children) b.setAttribute("aria-pressed", String(b.dataset.v === state[seg.dataset.key]));
+  $("birthTime").checked = state.bt;
+  $("ageRange").value = Math.min(state.hours, 1680);
+}
+
+function setAgeFromInput() {
+  const n = Math.max(0, Number($("age").value) || 0);
+  state.hours = $("unit").value === "days" ? n * 24 : n;
+  render();
+}
+
+for (const seg of document.querySelectorAll(".seg")) {
+  for (const [v, label] of OPTIONS[seg.dataset.key]) {
+    const b = document.createElement("button");
+    b.type = "button"; b.dataset.v = v; b.textContent = label;
+    b.addEventListener("click", () => { state[seg.dataset.key] = v; render(); });
+    seg.appendChild(b);
+  }
+}
+for (const p of PRESETS) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = p.label;
+  b.addEventListener("click", () => {
+    Object.assign(state, { hours: p.hours, bt: p.bt, skin: p.skin, palms: p.palms, onset: p.onset });
+    const inDays = p.hours % 24 === 0 && p.hours >= 48;
+    $("unit").value = inDays ? "days" : "hours";
+    $("age").value = inDays ? p.hours / 24 : p.hours;
+    render();
+  });
+  $("presets").appendChild(b);
+}
+$("age").addEventListener("input", setAgeFromInput);
+$("unit").addEventListener("change", setAgeFromInput);
+$("ageRange").addEventListener("input", e => {
+  state.hours = Number(e.target.value);
+  const inDays = state.hours >= 48;
+  $("unit").value = inDays ? "days" : "hours";
+  $("age").value = inDays ? Math.floor(state.hours / 24) : state.hours;
+  render();
+});
+$("birthTime").addEventListener("change", e => { state.bt = e.target.checked; render(); });
+render();
+</script>
