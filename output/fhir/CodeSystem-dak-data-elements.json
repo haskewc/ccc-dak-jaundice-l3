@@ -3,18 +3,62 @@
   "id": "dak-data-elements",
   "text": {
     "status": "generated",
-    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>CCC DAK v1.0.0 data element IDs used by the young-infant jaundice logic: CHE.B19S2.DE01 Yellow skin; CHE.B19S2.DE02 Yellow palms or yellow soles; CHE.B19S2.DE04 When did the jaundice first appear?; CHE.B19S2.DE05 Within less than 24 hours of birth; CHE.B19S2.DE06 24 hours or more after birth; CHE.B19S2.DE07 Unknown when jaundice first appeared; CHE.B23.DE90 Severe jaundice; CHE.B23.DE91 Jaundice; CHE.B23.DE92 Prolonged jaundice; CHE.B23.DE93 No jaundice.</p></div>"
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>CCC DAK v1.0.0 data element IDs used by the generated logic: CHE.B10S1.DE05 Symptoms; CHE.B13S1.DE01 Ear problem; CHE.B13S1.DE02 Ear pain; CHE.B13S1.DE04 Ear discharge for how long?; CHE.B13S1.DE05 Less than 14 days; CHE.B13S1.DE06 14 days or more; CHE.B13S2.DE01 Tender swelling behind the ear; CHE.B13S2.DE02 Pus seen draining from the ear; CHE.B13S2.DE03 Pus seen draining from the ear for how long?; CHE.B13S2.DE04 Less than 14 days; CHE.B13S2.DE05 14 days or more; CHE.B19S2.DE01 Yellow skin; CHE.B19S2.DE02 Yellow palms or yellow soles; CHE.B19S2.DE04 When did the jaundice first appear?; CHE.B19S2.DE05 Within less than 24 hours of birth; CHE.B19S2.DE06 24 hours or more after birth; CHE.B19S2.DE07 Unknown when jaundice first appeared; CHE.B23.DE33 Mastoiditis; CHE.B23.DE34 Acute ear infection; CHE.B23.DE35 Chronic ear infection; CHE.B23.DE36 No ear infection; CHE.B23.DE90 Severe jaundice; CHE.B23.DE91 Jaundice; CHE.B23.DE92 Prolonged jaundice; CHE.B23.DE93 No jaundice.</p></div>"
   },
   "url": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
   "version": "0.1.0",
   "name": "CCCDAKDataElements",
-  "title": "CCC DAK data elements (jaundice subset)",
+  "title": "CCC DAK data elements (subset used here)",
   "status": "draft",
   "experimental": true,
-  "description": "Data element IDs from the WHO CCC DAK v1.0.0 core data dictionary, limited to the codes this jaundice logic uses. The DAK does not publish a FHIR CodeSystem.",
+  "description": "Data element IDs from the WHO CCC DAK v1.0.0 core data dictionary, limited to the codes the generated logic uses. The DAK does not publish a FHIR CodeSystem.",
   "caseSensitive": true,
   "content": "fragment",
   "concept": [
+    {
+      "code": "CHE.B10S1.DE05",
+      "display": "Symptoms"
+    },
+    {
+      "code": "CHE.B13S1.DE01",
+      "display": "Ear problem"
+    },
+    {
+      "code": "CHE.B13S1.DE02",
+      "display": "Ear pain"
+    },
+    {
+      "code": "CHE.B13S1.DE04",
+      "display": "Ear discharge for how long?"
+    },
+    {
+      "code": "CHE.B13S1.DE05",
+      "display": "Less than 14 days"
+    },
+    {
+      "code": "CHE.B13S1.DE06",
+      "display": "14 days or more"
+    },
+    {
+      "code": "CHE.B13S2.DE01",
+      "display": "Tender swelling behind the ear"
+    },
+    {
+      "code": "CHE.B13S2.DE02",
+      "display": "Pus seen draining from the ear"
+    },
+    {
+      "code": "CHE.B13S2.DE03",
+      "display": "Pus seen draining from the ear for how long?"
+    },
+    {
+      "code": "CHE.B13S2.DE04",
+      "display": "Less than 14 days"
+    },
+    {
+      "code": "CHE.B13S2.DE05",
+      "display": "14 days or more"
+    },
     {
       "code": "CHE.B19S2.DE01",
       "display": "Yellow skin"
@@ -38,6 +82,22 @@
     {
       "code": "CHE.B19S2.DE07",
       "display": "Unknown when jaundice first appeared"
+    },
+    {
+      "code": "CHE.B23.DE33",
+      "display": "Mastoiditis"
+    },
+    {
+      "code": "CHE.B23.DE34",
+      "display": "Acute ear infection"
+    },
+    {
+      "code": "CHE.B23.DE35",
+      "display": "Chronic ear infection"
+    },
+    {
+      "code": "CHE.B23.DE36",
+      "display": "No ear infection"
     },
     {
       "code": "CHE.B23.DE90",

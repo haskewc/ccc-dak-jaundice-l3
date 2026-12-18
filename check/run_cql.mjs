@@ -1,5 +1,5 @@
-// Execute the generated ELM against every test case and record what fired.
-// Usage: node check/run_cql.mjs  (after npm install in check/)
+// Execute the generated ELM against every test case of one table and record what fired.
+// Usage: node check/run_cql.mjs <key>  (after npm install in check/)
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -9,10 +9,11 @@ import cqlfhir from 'cql-exec-fhir';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => JSON.parse(fs.readFileSync(path.join(root, p), 'utf8'));
 
-const elm = read('output/elm/CCCYoungInfantJaundice.json');
+const key = process.argv[2];
+const { now, cases, library } = read(`build/${key}/cases.json`);
+const elm = read(`output/elm/${library}.json`);
 const helpers = read('output/elm/FHIRHelpers.json');
 const lib = new cql.Library(elm, new cql.Repository({ FHIRHelpers: helpers }));
-const { now, cases } = read('build/cases.json');
 const d = new Date(now);
 const execTime = new cql.DateTime(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate(),
   d.getUTCHours(), d.getUTCMinutes(), 0, 0, 0);
@@ -30,5 +31,5 @@ for (const c of cases) {
     ageHours: pr['Age in hours'] ?? null,
   });
 }
-fs.writeFileSync(path.join(root, 'build/actual.json'), JSON.stringify(results, null, 1));
-console.log(`executed ${results.length} cases`);
+fs.writeFileSync(path.join(root, `build/${key}/actual.json`), JSON.stringify(results, null, 1));
+console.log(`${key}: executed ${results.length} cases`);

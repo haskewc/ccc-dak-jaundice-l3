@@ -1,0 +1,199 @@
+{
+  "resourceType": "PlanDefinition",
+  "id": "CCCEarProblem",
+  "text": {
+    "status": "generated",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>ECA rule for CHE.DT.01 Classify &gt;=2 months to 59 months (Ear problem, rules CL169-CL175).</p><p>When the child is in scope (Complete \"Treatment\" for age ≥2 months to &lt;60 months), show each classification whose CQL condition is true: CHE.B23.DE33 Mastoiditis; CHE.B23.DE34 Acute ear infection; CHE.B23.DE35 Chronic ear infection; CHE.B23.DE36 No ear infection.</p></div>"
+  },
+  "url": "https://haskewc.github.io/ccc-dak-jaundice-l3/PlanDefinition/CCCEarProblem",
+  "version": "0.1.0",
+  "name": "CCCEarProblem",
+  "title": "CHE.DT.01 Classify >=2 months to 59 months - Ear problem",
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/plan-definition-type",
+        "code": "eca-rule"
+      }
+    ]
+  },
+  "status": "draft",
+  "experimental": true,
+  "description": "Business rule: Classify >=2 months to 59 months. Ear problem classification for children 2 to 59 months, generated from the WHO CCC DAK v1.0.0 decision table CHE.DT.01, rules CL169-CL175.",
+  "relatedArtifact": [
+    {
+      "type": "derived-from",
+      "display": "CCC DAK decision-support logic v1.0.0",
+      "url": "https://smart.who.int/dak-ccc/v1.0.0/CCC%20DAK_decision-support%20logic.xlsx"
+    },
+    {
+      "type": "citation",
+      "url": "https://www.who.int/publications/m/item/integrated-management-of-childhood-illness---chart-booklet-(march-2014)"
+    }
+  ],
+  "library": [
+    "https://haskewc.github.io/ccc-dak-jaundice-l3/Library/CCCEarProblem"
+  ],
+  "action": [
+    {
+      "id": "classify-ear",
+      "title": "Classify: Ear problem (2 to 59 months)",
+      "description": "Trigger: \"Health Prevention\" Completed",
+      "trigger": [
+        {
+          "type": "named-event",
+          "name": "\"Health Prevention\" Completed"
+        }
+      ],
+      "condition": [
+        {
+          "kind": "applicability",
+          "expression": {
+            "description": "Complete \"Treatment\" for age ≥2 months to <60 months",
+            "language": "text/cql-identifier",
+            "expression": "In scope"
+          }
+        }
+      ],
+      "selectionBehavior": "any",
+      "action": [
+        {
+          "id": "CHE.B23.DE33",
+          "title": "Classification: Mastoiditis",
+          "description": "Classification CHE.B23.DE33 Mastoiditis (DAK rules CHE.DT.01.CL169).",
+          "textEquivalent": "Health worker to use the proposed treatment to treat the child. In case of severe classifications, the child is to be referred to a nearby hospital.",
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+                  "code": "CHE.B23.DE33",
+                  "display": "Mastoiditis"
+                }
+              ]
+            }
+          ],
+          "condition": [
+            {
+              "kind": "applicability",
+              "expression": {
+                "description": "CHE.DT.01.CL169",
+                "language": "text/cql-identifier",
+                "expression": "Mastoiditis"
+              }
+            }
+          ],
+          "documentation": [
+            {
+              "type": "documentation",
+              "display": "Complete \"Treatment\" for age ≥2 months to <60 months",
+              "url": "https://www.who.int/publications/m/item/integrated-management-of-childhood-illness---chart-booklet-(march-2014)"
+            }
+          ]
+        },
+        {
+          "id": "CHE.B23.DE34",
+          "title": "Classification: Acute ear infection",
+          "description": "Classification CHE.B23.DE34 Acute ear infection (DAK rules CHE.DT.01.CL170, CHE.DT.01.CL171, CHE.DT.01.CL172).",
+          "textEquivalent": "Health worker to use the proposed treatment to treat the child. Explain the caregiver about the medication, other treatment and advise the follow-up.",
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+                  "code": "CHE.B23.DE34",
+                  "display": "Acute ear infection"
+                }
+              ]
+            }
+          ],
+          "condition": [
+            {
+              "kind": "applicability",
+              "expression": {
+                "description": "CHE.DT.01.CL170 OR CHE.DT.01.CL171 OR CHE.DT.01.CL172",
+                "language": "text/cql-identifier",
+                "expression": "Acute ear infection"
+              }
+            }
+          ],
+          "documentation": [
+            {
+              "type": "documentation",
+              "display": "Complete \"Treatment\" for age ≥2 months to <60 months",
+              "url": "https://www.who.int/publications/m/item/integrated-management-of-childhood-illness---chart-booklet-(march-2014)"
+            }
+          ]
+        },
+        {
+          "id": "CHE.B23.DE35",
+          "title": "Classification: Chronic ear infection",
+          "description": "Classification CHE.B23.DE35 Chronic ear infection (DAK rules CHE.DT.01.CL173, CHE.DT.01.CL174).",
+          "textEquivalent": "Health worker to use the proposed treatment to treat the child. Explain the caregiver about the medication, other treatment and advise the follow-up.",
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+                  "code": "CHE.B23.DE35",
+                  "display": "Chronic ear infection"
+                }
+              ]
+            }
+          ],
+          "condition": [
+            {
+              "kind": "applicability",
+              "expression": {
+                "description": "CHE.DT.01.CL173 OR CHE.DT.01.CL174",
+                "language": "text/cql-identifier",
+                "expression": "Chronic ear infection"
+              }
+            }
+          ],
+          "documentation": [
+            {
+              "type": "documentation",
+              "display": "Complete \"Treatment\" for age ≥2 months to <60 months",
+              "url": "https://www.who.int/publications/m/item/integrated-management-of-childhood-illness---chart-booklet-(march-2014)"
+            }
+          ]
+        },
+        {
+          "id": "CHE.B23.DE36",
+          "title": "Classification: No ear infection",
+          "description": "Classification CHE.B23.DE36 No ear infection (DAK rules CHE.DT.01.CL175).",
+          "textEquivalent": "Health worker to use the proposed treatment to treat the child. Explain the caregiver about the medication, other treatment and advise the follow-up.",
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+                  "code": "CHE.B23.DE36",
+                  "display": "No ear infection"
+                }
+              ]
+            }
+          ],
+          "condition": [
+            {
+              "kind": "applicability",
+              "expression": {
+                "description": "CHE.DT.01.CL175",
+                "language": "text/cql-identifier",
+                "expression": "No ear infection"
+              }
+            }
+          ],
+          "documentation": [
+            {
+              "type": "documentation",
+              "display": "Complete \"Treatment\" for age ≥2 months to <60 months",
+              "url": "https://www.who.int/publications/m/item/integrated-management-of-childhood-illness---chart-booklet-(march-2014)"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

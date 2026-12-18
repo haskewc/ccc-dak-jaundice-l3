@@ -31,7 +31,7 @@ No.
 
 `compare/l3_reading.py` encodes the L3 logic as written above and runs it on the 96 grid points
 that are in scope (<2 months), have a time of birth, and have every jaundice input recorded. The
-DAK side is the generated CQL, which matches the DAK table on all 475 test cases (`check/REPORT.md`).
+DAK side is the generated CQL, which matches the DAK table on all 475 test cases (`check/REPORT-jaundice.md`).
 
 **The L3 agrees with the DAK on 24 of 96 points (25%).** The disagreements fall into four patterns:
 

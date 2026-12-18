@@ -3,12 +3,12 @@
   "id": "CCCYoungInfantJaundice",
   "text": {
     "status": "generated",
-    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>ECA rule for CHE.DT.02 Classify – Young infant (jaundice, rules CL21-CL27).</p><p>When the infant is under 2 months, show each classification whose CQL condition is true: CHE.B23.DE90 Severe jaundice; CHE.B23.DE91 Jaundice; CHE.B23.DE92 Prolonged jaundice; CHE.B23.DE93 No jaundice.</p></div>"
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>ECA rule for CHE.DT.02 Classify – Young infant (Jaundice, rules CL21-CL27).</p><p>When the child is in scope (&lt;2 months), show each classification whose CQL condition is true: CHE.B23.DE90 Severe jaundice; CHE.B23.DE91 Jaundice; CHE.B23.DE92 Prolonged jaundice; CHE.B23.DE93 No jaundice.</p></div>"
   },
   "url": "https://haskewc.github.io/ccc-dak-jaundice-l3/PlanDefinition/CCCYoungInfantJaundice",
   "version": "0.1.0",
   "name": "CCCYoungInfantJaundice",
-  "title": "CHE.DT.02 Classify – Young infant - jaundice",
+  "title": "CHE.DT.02 Classify – Young infant - Jaundice",
   "type": {
     "coding": [
       {
@@ -19,7 +19,7 @@
   },
   "status": "draft",
   "experimental": true,
-  "description": "Business rule: Classify – Young infant. Rules CL21-CL27 (jaundice) of CHE.DT.02.",
+  "description": "Business rule: Classify – Young infant. Jaundice classification for children under 2 months, generated from the WHO CCC DAK v1.0.0 decision table CHE.DT.02, rules CL21-CL27.",
   "relatedArtifact": [
     {
       "type": "derived-from",
@@ -37,7 +37,7 @@
   "action": [
     {
       "id": "classify-jaundice",
-      "title": "Classify jaundice (young infant)",
+      "title": "Classify: Jaundice (under 2 months)",
       "description": "Trigger: \"Health prevention\" Completed",
       "trigger": [
         {
@@ -94,7 +94,7 @@
         {
           "id": "CHE.B23.DE91",
           "title": "Classification: Jaundice",
-          "description": "Classification CHE.B23.DE91 Jaundice (DAK rules CHE.DT.02.CL24, CHE.DT.02.CL25, CHE.DT.02.CL26). The DAK table types this code as CHE.B23.DE9, CHE.B23.DE91; corrected from the data dictionary.",
+          "description": "Classification CHE.B23.DE91 Jaundice (DAK rules CHE.DT.02.CL24, CHE.DT.02.CL25, CHE.DT.02.CL26). The DAK table types this code as CHE.B23.DE9 in CL24, CHE.B23.DE9 in CL25; corrected from the data dictionary.",
           "textEquivalent": "Health worker to use the proposed treatment to treat the child. Explain the caregiver about the medication, other treatment and advise the follow-up.",
           "code": [
             {
@@ -162,7 +162,7 @@
         {
           "id": "CHE.B23.DE93",
           "title": "Classification: No jaundice",
-          "description": "Classification CHE.B23.DE93 No jaundice (DAK rules CHE.DT.02.CL27). The DAK table types this code as CHE.B23.DE92; corrected from the data dictionary.",
+          "description": "Classification CHE.B23.DE93 No jaundice (DAK rules CHE.DT.02.CL27). The DAK table types this code as CHE.B23.DE92 in CL27; corrected from the data dictionary.",
           "textEquivalent": "Health worker to use the proposed treatment to treat the child. Explain the caregiver about the medication, other treatment and advise the follow-up.",
           "code": [
             {

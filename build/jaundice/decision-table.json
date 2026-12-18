@@ -1,4 +1,8 @@
 {
+  "key": "jaundice",
+  "library": "CCCYoungInfantJaundice",
+  "title": "Young infant jaundice",
+  "ageGroup": "under 2 months",
   "source": {
     "dak": "WHO SMART Guidelines DAK - Clinical Care in Crisis (CCC), v1.0.0",
     "file": "https://smart.who.int/dak-ccc/v1.0.0/CCC%20DAK_decision-support%20logic.xlsx",

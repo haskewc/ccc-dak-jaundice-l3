@@ -1,0 +1,22 @@
+[
+  {
+    "kind": "dictionary-type-mismatch",
+    "where": "D180",
+    "text": "CHE.B13S1.DE04 \"Ear discharge for how long?\" is typed Boolean in the dictionary, but the table compares it with \"Less than 14 days\", which is its answer option CHE.B13S1.DE05"
+  },
+  {
+    "kind": "unclosed-quote",
+    "where": "I181",
+    "text": "output \"CHE.B23.DE35 – Chronic ear infection\" has no closing quote"
+  },
+  {
+    "kind": "dictionary-type-mismatch",
+    "where": "E182",
+    "text": "CHE.B13S1.DE04 \"Ear discharge for how long?\" is typed Boolean in the dictionary, but the table compares it with \"14 days or more\", which is its answer option CHE.B13S1.DE06"
+  },
+  {
+    "kind": "inconsistent-exclusions",
+    "where": "Chronic ear infection",
+    "text": "Rows for \"Chronic ear infection\" differ: CL173 exclude nothing; CL174 exclude Mastoiditis"
+  }
+]

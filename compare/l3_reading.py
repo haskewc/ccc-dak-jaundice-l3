@@ -11,7 +11,7 @@ import json
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-cases = json.loads((ROOT / "build/cases.json").read_text())["cases"]
+cases = json.loads((ROOT / "build/jaundice/cases.json").read_text())["cases"]
 SKIN, PALMS = "CHE.B19S2.DE01", "CHE.B19S2.DE02"
 
 # L3 source: input/cql/Cccb23classificationm.cql and Questionnaire Ccc.b23.classification.m (commit 73cfeb5)

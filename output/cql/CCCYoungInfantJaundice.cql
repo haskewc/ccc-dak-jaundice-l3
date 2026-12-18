@@ -1,5 +1,5 @@
 /*
-  CHE.DT.02 Classify – Young infant - Jaundice block
+  CHE.DT.02 Classify – Young infant - Jaundice block (rules CL21-CL27)
   Generated from: WHO SMART Guidelines DAK - Clinical Care in Crisis (CCC), v1.0.0
     https://smart.who.int/dak-ccc/v1.0.0/CCC%20DAK_decision-support%20logic.xlsx (sheet "CHE.B23.Classifications <2m")
     https://smart.who.int/dak-ccc/v1.0.0/CCC%20DAK_core%20data%20dictionary.xlsx
@@ -33,7 +33,7 @@ define "Birth time":
   FHIRHelpers.ToDateTime(First(Patient.birthDate.extension E where E.url = 'http://hl7.org/fhir/StructureDefinition/patient-birthTime' return E.value as FHIR.dateTime))
 
 // Without a time of birth, age in hours is only known from day 2 on (a lower bound, enough for
-// the DAK's 24-hour cut-off); on the day of birth and day 1 it stays null and hour-based rules cannot fire.
+// a 24-hour cut-off); on the day of birth and day 1 it stays null and hour-based rules cannot fire.
 define "Age in hours":
   if "Birth time" is not null then hours between "Birth time" and Now()
   else if "Age in days" >= 2 then "Age in days" * 24

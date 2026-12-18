@@ -1,15 +1,14 @@
-"""Extract one DAK decision table into a structured JSON file.
+"""Extract DAK decision tables into structured JSON, one per entry in tables.json.
 
 Input : the CCC DAK v1.0.0 decision-support logic and core data dictionary (.xlsx)
-Output: build/decision-table.json  - rules, parsed conditions, outputs, provenance
-        build/source-findings.json - problems found in the source while extracting
+Output: build/<key>/decision-table.json  - rules, parsed conditions, outputs, provenance
+        build/<key>/source-findings.json - problems found in the source while extracting
 
-The table extracted is CHE.DT.02 "Classify - Young infant", jaundice block (rules CL21-CL27).
-Nothing is hand-coded about the rules themselves: inputs and outputs are parsed from the cell
-text, merged cells are followed, and data-element labels are resolved against the dictionary.
-The only hand-written mapping is for "Age", which is a calculated element in the DAK.
+Nothing is hand-coded about the rules: inputs and outputs are parsed from the cell text, merged
+cells are followed, and data-element labels are resolved against the dictionary. The one
+hand-written mapping is "Age", a calculated element in the DAK.
 
-Usage: python3 scripts/extract.py
+Usage: python3 scripts/extract.py [key ...]
 """
 import json
 import re
@@ -21,13 +20,7 @@ import openpyxl
 ROOT = Path(__file__).resolve().parent.parent
 LOGIC = ROOT / "sources/dak/decision-support-logic.xlsx"
 DICT = ROOT / "sources/dak/core-data-dictionary.xlsx"
-OUT = ROOT / "build"
-
-SHEET = "CHE.B23.Classifications <2m"
-DECISION_ID = "CHE.DT.02"
-RULES = [f"CHE.DT.02.CL{n}" for n in range(21, 28)]  # the jaundice block
-INPUT_COLS = "BCDEF"  # data rows put inputs in B-F (the header row labels C-F; see findings)
-OUT_COL, ACTION_COL, ANNOT_COL, REF_COL = "G", "H", "I", "J"
+CONFIG = json.loads((ROOT / "tables.json").read_text())
 
 # "Age" is a calculated element (CHE.A.DE07, from date of birth CHE.A.DE05 and time of birth
 # CHE.A.DE06). Its conditions are written as free-text ranges, parsed by parse_age().
@@ -75,11 +68,12 @@ def load_dictionary():
                         elif lc == "data type": hdr["type"] = i
                         elif lc.startswith("input options"): hdr["options"] = i
                 continue
-            de_id = cells[hdr["id"]] if hdr["id"] < len(cells) else None
+            get = lambda k: cells[hdr[k]] if k in hdr and hdr[k] < len(cells) else None
+            de_id = get("id")
             if not de_id or not re.match(r"CHE\.", de_id):
                 continue
-            entry = {"id": de_id, "label": cells[hdr["label"]], "type": cells[hdr.get("type", 0)],
-                     "sheet": ws.title}
+            entry = {"id": de_id, "label": get("label"), "type": get("type"),
+                     "options": get("options"), "sheet": ws.title}
             by_id[de_id] = entry
             if entry["label"]:
                 by_label.setdefault(norm(entry["label"]), []).append(entry)
@@ -88,8 +82,9 @@ def load_dictionary():
 
 # ---------------------------------------------------------------- cell parsing
 
-COND_RE = re.compile(r'^"(?P<label>[^"]+)"\s*(?P<op>!=|=|<=|>=|<|>)\s*(?P<value>.+)$', re.S)
+COND_RE = re.compile(r'^"?(?P<label>[^"=!<>]+?)"?\s*(?P<op>!=|=|<=|>=|<|>)\s*(?P<value>.+)$', re.S)
 AGE_RE = re.compile(r"(?P<cmp>≥|>=|>|<=|≤|<)\s*(?P<n>\d+)\s*'?(?P<unit>hours?|days?|months?)")
+ANSWER_TYPES = ("Codes", "Code")
 
 
 def parse_age(text, where):
@@ -107,50 +102,72 @@ def parse_age(text, where):
     return band
 
 
+def answer_option(question, value, by_label):
+    prefix = question["id"].split(".DE")[0]
+    opts = [e for e in by_label.get(norm(value), []) if e["type"] in ANSWER_TYPES
+            and e["id"].split(".DE")[0] == prefix]
+    return opts[0] if opts else None
+
+
 def parse_condition(text, where, dictionary):
     m = COND_RE.match(text.strip())
     if not m:
         finding("unparsed-condition", where, text)
-        return {"cell": where, "text": text, "parsed": False}
+        return {"cell": where, "text": text, "type": "unknown"}
     label, op, raw_value = m["label"].strip(), m["op"], m["value"].strip()
     value = raw_value.strip("'\" ").strip()
-    cond = {"cell": where, "text": text.strip(), "label": label, "op": op}
+    cond = {"cell": where, "text": re.sub(r"\s+", " ", text.strip()), "label": label, "op": op}
     if label == "Age":
         # the operator may sit outside the quotes ('"Age" <7 'days'') or inside ('"Age" = "<21 days"')
         expr = value if op == "=" else op + value
         cond.update(element=AGE_ELEMENT["id"], type="age", band=parse_age(expr, where))
         return cond
-    _, by_label = dictionary
-    hits = by_label.get(norm(label), [])
-    # prefer the data-element (question) entry over an answer option with the same label
-    hits = sorted(hits, key=lambda e: e["type"] in ("Codes",))
+    if norm(label) == "classification":
+        # "Classification" != "X": refers to another output of the same block (checked later)
+        cond.update(type="exclusion" if op == "!=" else "classification-equals", value=value)
+        return cond
+    by_id, by_label = dictionary
+    hits = sorted(by_label.get(norm(label), []), key=lambda e: e["type"] in ANSWER_TYPES)
     if not hits:
         finding("label-not-in-dictionary", where, f'"{label}"')
         cond.update(element=None, type="unknown", value=value)
         return cond
     de = hits[0]
+    if de["type"] in ANSWER_TYPES:
+        # the label is an answer option of a multi-select question, e.g. "Ear problem" is one of
+        # the options of "Symptoms"; "= TRUE" means the option was selected
+        parents = [e for e in by_id.values() if e["sheet"] == de["sheet"] and e["type"] == "Coding"
+                   and e["options"] and norm(f"- {label}") in norm(e["options"])]
+        if not parents or value.upper() != "TRUE":
+            finding("unmapped-answer-option", where, text)
+            cond.update(element=None, type="unknown", value=value)
+            return cond
+        q = parents[0]
+        cond.update(element=q["id"], elementLabel=q["label"], type="option",
+                    value={"code": de["id"], "display": de["label"]})
+        return cond
     cond["element"], cond["elementLabel"] = de["id"], de["label"]
-    if de["type"] == "Boolean":
-        if value.upper() not in ("TRUE", "FALSE"):
-            finding("bad-boolean", where, text)
+    if de["type"] == "Boolean" and value.upper() in ("TRUE", "FALSE"):
         cond.update(type="boolean", value=value.upper() == "TRUE")
-    elif de["type"] == "Coding":
-        opts = [e for e in by_label.get(norm(value), []) if e["type"] == "Codes"
-                and e["id"].split(".DE")[0] == de["id"].split(".DE")[0]]
-        if not opts:
+    elif de["type"] in ("Coding", "Boolean"):
+        opt = answer_option(de, value, by_label)
+        if de["type"] == "Boolean":
+            finding("dictionary-type-mismatch", where,
+                    f'{de["id"]} "{de["label"]}" is typed Boolean in the dictionary, but the table '
+                    f'compares it with "{value}"' + (f", which is its answer option {opt['id']}" if opt else ""))
+        if not opt:
             finding("answer-not-in-dictionary", where, f'"{label}" = "{value}"')
             cond.update(type="coding", value={"code": None, "display": value})
         else:
-            cond.update(type="coding", value={"code": opts[0]["id"], "display": opts[0]["label"]})
-            if opts[0]["label"] != value:
-                finding("answer-label-differs", where,
-                        f'table says "{value}", dictionary says "{opts[0]["label"]}"')
+            cond.update(type="coding", value={"code": opt["id"], "display": opt["label"]})
     else:
+        finding("unsupported-type", where, f'{de["id"]} has type {de["type"]}')
         cond.update(type=de["type"], value=value)
     return cond
 
 
-OUTPUT_RE = re.compile(r'"Classification(?P<q>\s*[–-]\s*Qualifier)?"\s*=\s*"(?P<code>CHE\.B23\.DE\d+)\s*[–-]\s*(?P<label>[^"]+)"')
+OUTPUT_RE = re.compile(r'"Classification(?P<q>\s*[–-]\s*Qualifier)?"\s*=\s*"(?P<code>CHE\.B23\.DE\d+)\s*[–-]\s*'
+                       r'(?P<label>[^"\n]+?)\s*(?P<close>"|\n|$)')
 
 
 def parse_output(text, where, dictionary):
@@ -158,10 +175,11 @@ def parse_output(text, where, dictionary):
     out = []
     for m in OUTPUT_RE.finditer(text):
         written, label = m["code"], m["label"].strip()
+        if m["close"] != '"':
+            finding("unclosed-quote", where, f'output "{written} – {label}" has no closing quote')
         role = "qualifier" if m["q"] else "classification"
         cands = [e for e in by_label.get(norm(label), []) if e["id"].startswith("CHE.B23.")]
         resolved = cands[0]["id"] if cands else None
-        entry = {"role": role, "codeAsWritten": written, "label": label, "code": resolved}
         if written not in by_id:
             finding("output-code-not-in-dictionary", where,
                     f'{written} ("{label}") does not exist; the label matches {resolved}')
@@ -171,7 +189,8 @@ def parse_output(text, where, dictionary):
                     f'"{label}"; the label matches {resolved}')
         if resolved is None:
             finding("output-label-not-in-dictionary", where, label)
-        out.append(entry)
+        out.append({"role": role, "codeAsWritten": written,
+                    "label": by_id[resolved]["label"] if resolved else label, "code": resolved})
     if not out:
         finding("unparsed-output", where, text)
     return out
@@ -190,74 +209,124 @@ def merged_lookup(ws):
     return owner
 
 
-def main():
-    dictionary = load_dictionary()
-    wb = openpyxl.load_workbook(LOGIC)
-    ws = wb[SHEET]
+def header_value(ws, name):
+    for row in ws.iter_rows(min_row=1, max_row=6):
+        cells = [c for c in row if clean(c.value)]
+        for i, c in enumerate(cells):
+            if clean(c.value) == name and i + 1 < len(cells):
+                return clean(cells[i + 1].value)
+    return None
+
+
+def extract(cfg, dictionary, wb):
+    findings.clear()
+    ws = wb[cfg["sheet"]]
     owner = merged_lookup(ws)
+    sheet = cfg["sheet"]
 
     def cell(coord):
         src = owner.get(coord, coord)
         return clean(ws[src].value), src
 
-    hdr = {k: clean(ws[f"C{r}"].value) for k, r in (("decisionId", 3), ("businessRule", 4), ("trigger", 5))}
-    if hdr["decisionId"] != DECISION_ID:
-        sys.exit(f"expected {DECISION_ID} in C3, found {hdr['decisionId']}")
-    if clean(ws["B6"].value) is None and clean(ws["C6"].value) == "Input(s) (IF)":
-        finding("header-offset", f"{SHEET}!6",
-                "Header row labels inputs from column C, but every rule row starts its first input in column B")
+    hdr = {"decisionId": header_value(ws, "Decision ID"), "businessRule": header_value(ws, "Business rule"),
+           "trigger": header_value(ws, "Trigger")}
+    if hdr["decisionId"] != cfg["decisionId"]:
+        sys.exit(f"{cfg['key']}: expected {cfg['decisionId']}, found {hdr['decisionId']}")
+    first_in = cfg["inputCols"][0]
+    nxt = chr(ord(first_in) + 1)
+    if clean(ws[f"{first_in}6"].value) is None and clean(ws[f"{nxt}6"].value) == "Input(s) (IF)":
+        finding("header-offset", f"{sheet}!6",
+                f"Header row labels inputs from column {nxt}, but every rule row starts its first input in column {first_in}")
 
-    # the sheet's own scope line (C7) applies to every rule in it, e.g. CL26 has no upper age bound
-    scope_text = clean(ws["C7"].value)
-    scope = {"cell": "C7", "text": scope_text, "element": AGE_ELEMENT["id"], "type": "age",
-             "band": parse_age(scope_text, "C7")}
+    scope_text = clean(ws[cfg["scopeCell"]].value)
+    scope = {"cell": cfg["scopeCell"], "text": scope_text, "element": AGE_ELEMENT["id"], "type": "age",
+             "band": parse_age(scope_text, cfg["scopeCell"])}
 
     rows = {clean(ws[f"A{r}"].value): r for r in range(1, ws.max_row + 1) if clean(ws[f"A{r}"].value)}
     rules = []
-    for rid in RULES:
+    for n in range(cfg["firstRule"], cfg["lastRule"] + 1):
+        rid = f"{cfg['decisionId']}.CL{n:02d}"
         r = rows[rid]
         conds = []
-        for col in INPUT_COLS:
+        for col in cfg["inputCols"]:
             text, src = cell(f"{col}{r}")
             if text:
                 c = parse_condition(text, f"{col}{r}", dictionary)
                 if src != f"{col}{r}":
                     c["mergedFrom"] = src
                 conds.append(c)
-        out_text, out_src = cell(f"{OUT_COL}{r}")
+        out_text, out_src = cell(f"{cfg['outputCol']}{r}")
         rules.append({
             "id": rid, "row": r, "conditions": conds,
             "outputCell": out_src, "outputText": out_text,
             "outputs": parse_output(out_text or "", out_src, dictionary),
-            "action": cell(f"{ACTION_COL}{r}")[0],
-            "annotation": cell(f"{ANNOT_COL}{r}")[0],
-            "reference": cell(f"{REF_COL}{r}")[0] or clean(ws[f"{REF_COL}9"].value),
+            "action": cell(f"{cfg['actionCol']}{r}")[0],
+            "annotation": cell(f"{cfg['annotationCol']}{r}")[0],
+            "reference": cell(f"{cfg['referenceCol']}{r}")[0],
         })
+    ref = next((r["reference"] for r in rules if r["reference"]), None)
+    if not ref:  # the reference is often given once, on the first rule of the sheet
+        ref = next((clean(c.value) for c in ws[cfg["referenceCol"]] if clean(c.value or "").startswith("http")), None)
+    for r in rules:
+        r["reference"] = r["reference"] or ref
+
+    # exclusions must name an output of this block
+    labels = {norm(o["label"]): o["label"] for r in rules for o in r["outputs"]}
+    for r in rules:
+        for c in r["conditions"]:
+            if c["type"] == "exclusion":
+                if norm(c["value"]) in labels:
+                    c["value"] = labels[norm(c["value"])]
+                else:
+                    finding("exclusion-not-an-output", c["cell"], c["text"])
 
     # the same classification code used for two different outputs
     seen = {}
     for rule in rules:
         for o in rule["outputs"]:
             seen.setdefault(o["codeAsWritten"], set()).add(o["label"])
-    for code, labels in seen.items():
-        if len(labels) > 1:
-            finding("output-code-reused", code, f"{code} is used for: " + "; ".join(sorted(labels)))
+    for code, ls in seen.items():
+        if len(ls) > 1:
+            finding("output-code-reused", code, f"{code} is used for: " + "; ".join(sorted(ls)))
 
-    OUT.mkdir(exist_ok=True)
+    # rows giving the same output should exclude the same other outputs
+    by_out = {}
+    for rule in rules:
+        excl = tuple(sorted(c["value"] for c in rule["conditions"] if c["type"] == "exclusion"))
+        for o in rule["outputs"]:
+            by_out.setdefault(o["label"], {}).setdefault(excl, []).append(rule["id"].split(".")[-1])
+    for label, variants in by_out.items():
+        if len(variants) > 1:
+            parts = [f"{', '.join(ids)} exclude {', '.join(e) if e else 'nothing'}" for e, ids in variants.items()]
+            finding("inconsistent-exclusions", label, f'Rows for "{label}" differ: ' + "; ".join(parts))
+
+    out_dir = ROOT / "build" / cfg["key"]
+    out_dir.mkdir(parents=True, exist_ok=True)
     table = {
+        "key": cfg["key"], "library": cfg["library"], "title": cfg["title"], "ageGroup": cfg["ageGroup"],
         "source": {
             "dak": "WHO SMART Guidelines DAK - Clinical Care in Crisis (CCC), v1.0.0",
             "file": "https://smart.who.int/dak-ccc/v1.0.0/CCC%20DAK_decision-support%20logic.xlsx",
             "dictionary": "https://smart.who.int/dak-ccc/v1.0.0/CCC%20DAK_core%20data%20dictionary.xlsx",
-            "sheet": SHEET, "block": "Jaundice",
+            "sheet": sheet, "block": cfg["block"],
         },
         **hdr, "ageElement": AGE_ELEMENT, "scope": scope, "rules": rules,
     }
-    (OUT / "decision-table.json").write_text(json.dumps(table, indent=2, ensure_ascii=False) + "\n")
-    (OUT / "source-findings.json").write_text(json.dumps(findings, indent=2, ensure_ascii=False) + "\n")
-    print(f"{len(rules)} rules, {sum(len(r['conditions']) for r in rules)} conditions, {len(findings)} source findings")
+    (out_dir / "decision-table.json").write_text(json.dumps(table, indent=2, ensure_ascii=False) + "\n")
+    (out_dir / "source-findings.json").write_text(json.dumps(findings, indent=2, ensure_ascii=False) + "\n")
+    print(f"{cfg['key']}: {len(rules)} rules, {sum(len(r['conditions']) for r in rules)} conditions, "
+          f"{len(findings)} source findings")
     for f in findings:
         print(f"  [{f['kind']}] {f['where']}: {f['text']}")
+
+
+def main():
+    keys = sys.argv[1:]
+    dictionary = load_dictionary()
+    wb = openpyxl.load_workbook(LOGIC)
+    for cfg in CONFIG:
+        if not keys or cfg["key"] in keys:
+            extract(cfg, dictionary, wb)
 
 
 if __name__ == "__main__":

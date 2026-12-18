@@ -1,8 +1,13 @@
 FHIR Validation tool Version 7.0.8 
 -- /in/CodeSystem-dak-data-elements.json ---------------------------------------------
 Success: 0 errors, 0 warnings, 1 notes
+-- /in/Library-CCCEarProblem.json ----------------------------------------
+Success: 0 errors, 0 warnings, 1 notes
+  Information @ Library.relatedArtifact[0].resource (line 26, col80): A definition could not be found for Canonical URL 'http://fhir.org/guides/cqf/common/Library/FHIRHelpers|4.0.1', validating against Base FHIR Standard
 -- /in/Library-CCCYoungInfantJaundice.json -----------------------------------------------
 Success: 0 errors, 0 warnings, 1 notes
   Information @ Library.relatedArtifact[0].resource (line 26, col80): A definition could not be found for Canonical URL 'http://fhir.org/guides/cqf/common/Library/FHIRHelpers|4.0.1', validating against Base FHIR Standard
+-- /in/PlanDefinition-CCCEarProblem.json ---------------------------------------------
+Success: 0 errors, 0 warnings, 1 notes
 -- /in/PlanDefinition-CCCYoungInfantJaundice.json ------------------------------------------------------
 Success: 0 errors, 0 warnings, 1 notes

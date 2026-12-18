@@ -1,0 +1,464 @@
+{
+  "key": "ear",
+  "library": "CCCEarProblem",
+  "title": "Ear problem",
+  "ageGroup": "2 to 59 months",
+  "source": {
+    "dak": "WHO SMART Guidelines DAK - Clinical Care in Crisis (CCC), v1.0.0",
+    "file": "https://smart.who.int/dak-ccc/v1.0.0/CCC%20DAK_decision-support%20logic.xlsx",
+    "dictionary": "https://smart.who.int/dak-ccc/v1.0.0/CCC%20DAK_core%20data%20dictionary.xlsx",
+    "sheet": "CHE.B23.Classifications ≥2m",
+    "block": "Ear problem"
+  },
+  "decisionId": "CHE.DT.01",
+  "businessRule": "Classify >=2 months to 59 months",
+  "trigger": "\"Health Prevention\" Completed",
+  "ageElement": {
+    "id": "CHE.A.DE07",
+    "label": "Age",
+    "type": "Quantity",
+    "derivedFrom": [
+      "CHE.A.DE05 Date of birth",
+      "CHE.A.DE06 Time of birth"
+    ]
+  },
+  "scope": {
+    "cell": "J177",
+    "text": "Complete \"Treatment\" for age ≥2 months to <60 months",
+    "element": "CHE.A.DE07",
+    "type": "age",
+    "band": {
+      "low": {
+        "value": 2,
+        "unit": "months",
+        "inclusive": true
+      },
+      "high": {
+        "value": 60,
+        "unit": "months",
+        "inclusive": false
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "CHE.DT.01.CL169",
+      "row": 177,
+      "conditions": [
+        {
+          "cell": "B177",
+          "text": "\"Ear problem\" = TRUE",
+          "label": "Ear problem",
+          "op": "=",
+          "element": "CHE.B10S1.DE05",
+          "elementLabel": "Symptoms",
+          "type": "option",
+          "value": {
+            "code": "CHE.B13S1.DE01",
+            "display": "Ear problem"
+          }
+        },
+        {
+          "cell": "C177",
+          "text": "\"Tender swelling behind the ear\" = TRUE",
+          "label": "Tender swelling behind the ear",
+          "op": "=",
+          "element": "CHE.B13S2.DE01",
+          "elementLabel": "Tender swelling behind the ear",
+          "type": "boolean",
+          "value": true
+        }
+      ],
+      "outputCell": "I177",
+      "outputText": "Identify \"Classification\" = \"CHE.B23.DE33 - Mastoiditis\"",
+      "outputs": [
+        {
+          "role": "classification",
+          "codeAsWritten": "CHE.B23.DE33",
+          "label": "Mastoiditis",
+          "code": "CHE.B23.DE33"
+        }
+      ],
+      "action": "Complete \"Treatment\" for age ≥2 months to <60 months",
+      "annotation": "Health worker to use the proposed treatment to treat the child. In case of severe classifications, the child is to be referred to a nearby hospital.",
+      "reference": "https://www.who.int/publications/m/item/integrated-management-of-childhood-illness---chart-booklet-(march-2014)"
+    },
+    {
+      "id": "CHE.DT.01.CL170",
+      "row": 178,
+      "conditions": [
+        {
+          "cell": "B178",
+          "text": "\"Ear problem\" = TRUE",
+          "label": "Ear problem",
+          "op": "=",
+          "element": "CHE.B10S1.DE05",
+          "elementLabel": "Symptoms",
+          "type": "option",
+          "value": {
+            "code": "CHE.B13S1.DE01",
+            "display": "Ear problem"
+          }
+        },
+        {
+          "cell": "C178",
+          "text": "\"Ear pain\" = TRUE",
+          "label": "Ear pain",
+          "op": "=",
+          "element": "CHE.B13S1.DE02",
+          "elementLabel": "Ear pain",
+          "type": "boolean",
+          "value": true
+        },
+        {
+          "cell": "D178",
+          "text": "Classification != \"Mastoiditis\"",
+          "label": "Classification",
+          "op": "!=",
+          "type": "exclusion",
+          "value": "Mastoiditis"
+        }
+      ],
+      "outputCell": "I178",
+      "outputText": "Identify \"Classification\" = \"CHE.B23.DE34 – Acute ear infection\"",
+      "outputs": [
+        {
+          "role": "classification",
+          "codeAsWritten": "CHE.B23.DE34",
+          "label": "Acute ear infection",
+          "code": "CHE.B23.DE34"
+        }
+      ],
+      "action": "Complete \"Treatment\" for age ≥2 months to <60 months",
+      "annotation": "Health worker to use the proposed treatment to treat the child. Explain the caregiver about the medication, other treatment and advise the follow-up.",
+      "reference": "https://www.who.int/publications/m/item/integrated-management-of-childhood-illness---chart-booklet-(march-2014)"
+    },
+    {
+      "id": "CHE.DT.01.CL171",
+      "row": 179,
+      "conditions": [
+        {
+          "cell": "B179",
+          "text": "\"Ear problem\" = TRUE",
+          "label": "Ear problem",
+          "op": "=",
+          "element": "CHE.B10S1.DE05",
+          "elementLabel": "Symptoms",
+          "type": "option",
+          "value": {
+            "code": "CHE.B13S1.DE01",
+            "display": "Ear problem"
+          },
+          "mergedFrom": "B178"
+        },
+        {
+          "cell": "C179",
+          "text": "\"Pus seen draining from the ear\" = TRUE",
+          "label": "Pus seen draining from the ear",
+          "op": "=",
+          "element": "CHE.B13S2.DE02",
+          "elementLabel": "Pus seen draining from the ear",
+          "type": "boolean",
+          "value": true
+        },
+        {
+          "cell": "D179",
+          "text": "\"Pus seen draining from the ear for how long?\" = \"Less than 14 days\"",
+          "label": "Pus seen draining from the ear for how long?",
+          "op": "=",
+          "element": "CHE.B13S2.DE03",
+          "elementLabel": "Pus seen draining from the ear for how long?",
+          "type": "coding",
+          "value": {
+            "code": "CHE.B13S2.DE04",
+            "display": "Less than 14 days"
+          }
+        },
+        {
+          "cell": "E179",
+          "text": "Classification != \"Mastoiditis\"",
+          "label": "Classification",
+          "op": "!=",
+          "type": "exclusion",
+          "value": "Mastoiditis"
+        }
+      ],
+      "outputCell": "I178",
+      "outputText": "Identify \"Classification\" = \"CHE.B23.DE34 – Acute ear infection\"",
+      "outputs": [
+        {
+          "role": "classification",
+          "codeAsWritten": "CHE.B23.DE34",
+          "label": "Acute ear infection",
+          "code": "CHE.B23.DE34"
+        }
+      ],
+      "action": "Complete \"Treatment\" for age ≥2 months to <60 months",
+      "annotation": "Health worker to use the proposed treatment to treat the child. Explain the caregiver about the medication, other treatment and advise the follow-up.",
+      "reference": "https://www.who.int/publications/m/item/integrated-management-of-childhood-illness---chart-booklet-(march-2014)"
+    },
+    {
+      "id": "CHE.DT.01.CL172",
+      "row": 180,
+      "conditions": [
+        {
+          "cell": "B180",
+          "text": "\"Ear problem\" = TRUE",
+          "label": "Ear problem",
+          "op": "=",
+          "element": "CHE.B10S1.DE05",
+          "elementLabel": "Symptoms",
+          "type": "option",
+          "value": {
+            "code": "CHE.B13S1.DE01",
+            "display": "Ear problem"
+          },
+          "mergedFrom": "B178"
+        },
+        {
+          "cell": "C180",
+          "text": "\"Pus seen draining from the ear\" = TRUE",
+          "label": "Pus seen draining from the ear",
+          "op": "=",
+          "element": "CHE.B13S2.DE02",
+          "elementLabel": "Pus seen draining from the ear",
+          "type": "boolean",
+          "value": true,
+          "mergedFrom": "C179"
+        },
+        {
+          "cell": "D180",
+          "text": "\"Ear discharge for how long?\" = \"Less than 14 days\"",
+          "label": "Ear discharge for how long?",
+          "op": "=",
+          "element": "CHE.B13S1.DE04",
+          "elementLabel": "Ear discharge for how long?",
+          "type": "coding",
+          "value": {
+            "code": "CHE.B13S1.DE05",
+            "display": "Less than 14 days"
+          }
+        },
+        {
+          "cell": "E180",
+          "text": "Classification != \"Mastoiditis\"",
+          "label": "Classification",
+          "op": "!=",
+          "type": "exclusion",
+          "value": "Mastoiditis",
+          "mergedFrom": "E179"
+        }
+      ],
+      "outputCell": "I178",
+      "outputText": "Identify \"Classification\" = \"CHE.B23.DE34 – Acute ear infection\"",
+      "outputs": [
+        {
+          "role": "classification",
+          "codeAsWritten": "CHE.B23.DE34",
+          "label": "Acute ear infection",
+          "code": "CHE.B23.DE34"
+        }
+      ],
+      "action": "Complete \"Treatment\" for age ≥2 months to <60 months",
+      "annotation": "Health worker to use the proposed treatment to treat the child. Explain the caregiver about the medication, other treatment and advise the follow-up.",
+      "reference": "https://www.who.int/publications/m/item/integrated-management-of-childhood-illness---chart-booklet-(march-2014)"
+    },
+    {
+      "id": "CHE.DT.01.CL173",
+      "row": 181,
+      "conditions": [
+        {
+          "cell": "B181",
+          "text": "\"Ear problem\" = TRUE",
+          "label": "Ear problem",
+          "op": "=",
+          "element": "CHE.B10S1.DE05",
+          "elementLabel": "Symptoms",
+          "type": "option",
+          "value": {
+            "code": "CHE.B13S1.DE01",
+            "display": "Ear problem"
+          }
+        },
+        {
+          "cell": "C181",
+          "text": "\"Ear pain\" = FALSE",
+          "label": "Ear pain",
+          "op": "=",
+          "element": "CHE.B13S1.DE02",
+          "elementLabel": "Ear pain",
+          "type": "boolean",
+          "value": false
+        },
+        {
+          "cell": "D181",
+          "text": "\"Pus seen draining from the ear\" = TRUE",
+          "label": "Pus seen draining from the ear",
+          "op": "=",
+          "element": "CHE.B13S2.DE02",
+          "elementLabel": "Pus seen draining from the ear",
+          "type": "boolean",
+          "value": true
+        },
+        {
+          "cell": "E181",
+          "text": "\"Pus seen draining from the ear for how long?\" = \"14 days or more\"",
+          "label": "Pus seen draining from the ear for how long?",
+          "op": "=",
+          "element": "CHE.B13S2.DE03",
+          "elementLabel": "Pus seen draining from the ear for how long?",
+          "type": "coding",
+          "value": {
+            "code": "CHE.B13S2.DE05",
+            "display": "14 days or more"
+          }
+        }
+      ],
+      "outputCell": "I181",
+      "outputText": "Identify \"Classification\" = \"CHE.B23.DE35 – Chronic ear infection",
+      "outputs": [
+        {
+          "role": "classification",
+          "codeAsWritten": "CHE.B23.DE35",
+          "label": "Chronic ear infection",
+          "code": "CHE.B23.DE35"
+        }
+      ],
+      "action": "Complete \"Treatment\" for age ≥2 months to <60 months",
+      "annotation": "Health worker to use the proposed treatment to treat the child. Explain the caregiver about the medication, other treatment and advise the follow-up.",
+      "reference": "https://www.who.int/publications/m/item/integrated-management-of-childhood-illness---chart-booklet-(march-2014)"
+    },
+    {
+      "id": "CHE.DT.01.CL174",
+      "row": 182,
+      "conditions": [
+        {
+          "cell": "B182",
+          "text": "\"Ear problem\" = TRUE",
+          "label": "Ear problem",
+          "op": "=",
+          "element": "CHE.B10S1.DE05",
+          "elementLabel": "Symptoms",
+          "type": "option",
+          "value": {
+            "code": "CHE.B13S1.DE01",
+            "display": "Ear problem"
+          },
+          "mergedFrom": "B181"
+        },
+        {
+          "cell": "C182",
+          "text": "\"Ear pain\" = FALSE",
+          "label": "Ear pain",
+          "op": "=",
+          "element": "CHE.B13S1.DE02",
+          "elementLabel": "Ear pain",
+          "type": "boolean",
+          "value": false,
+          "mergedFrom": "C181"
+        },
+        {
+          "cell": "D182",
+          "text": "\"Pus seen draining from the ear\" = TRUE",
+          "label": "Pus seen draining from the ear",
+          "op": "=",
+          "element": "CHE.B13S2.DE02",
+          "elementLabel": "Pus seen draining from the ear",
+          "type": "boolean",
+          "value": true,
+          "mergedFrom": "D181"
+        },
+        {
+          "cell": "E182",
+          "text": "\"Ear discharge for how long?\" = \"14 days or more\"",
+          "label": "Ear discharge for how long?",
+          "op": "=",
+          "element": "CHE.B13S1.DE04",
+          "elementLabel": "Ear discharge for how long?",
+          "type": "coding",
+          "value": {
+            "code": "CHE.B13S1.DE06",
+            "display": "14 days or more"
+          }
+        },
+        {
+          "cell": "F182",
+          "text": "Classification != \"Mastoiditis\"",
+          "label": "Classification",
+          "op": "!=",
+          "type": "exclusion",
+          "value": "Mastoiditis"
+        }
+      ],
+      "outputCell": "I181",
+      "outputText": "Identify \"Classification\" = \"CHE.B23.DE35 – Chronic ear infection",
+      "outputs": [
+        {
+          "role": "classification",
+          "codeAsWritten": "CHE.B23.DE35",
+          "label": "Chronic ear infection",
+          "code": "CHE.B23.DE35"
+        }
+      ],
+      "action": "Complete \"Treatment\" for age ≥2 months to <60 months",
+      "annotation": "Health worker to use the proposed treatment to treat the child. Explain the caregiver about the medication, other treatment and advise the follow-up.",
+      "reference": "https://www.who.int/publications/m/item/integrated-management-of-childhood-illness---chart-booklet-(march-2014)"
+    },
+    {
+      "id": "CHE.DT.01.CL175",
+      "row": 183,
+      "conditions": [
+        {
+          "cell": "B183",
+          "text": "\"Ear problem\" = TRUE",
+          "label": "Ear problem",
+          "op": "=",
+          "element": "CHE.B10S1.DE05",
+          "elementLabel": "Symptoms",
+          "type": "option",
+          "value": {
+            "code": "CHE.B13S1.DE01",
+            "display": "Ear problem"
+          }
+        },
+        {
+          "cell": "C183",
+          "text": "\"Classification\" != \"Mastoiditis\"",
+          "label": "Classification",
+          "op": "!=",
+          "type": "exclusion",
+          "value": "Mastoiditis"
+        },
+        {
+          "cell": "D183",
+          "text": "\"Classification\" != \"Acute ear infection\"",
+          "label": "Classification",
+          "op": "!=",
+          "type": "exclusion",
+          "value": "Acute ear infection"
+        },
+        {
+          "cell": "E183",
+          "text": "\"Classification\" != \"Chronic ear infection\"",
+          "label": "Classification",
+          "op": "!=",
+          "type": "exclusion",
+          "value": "Chronic ear infection"
+        }
+      ],
+      "outputCell": "I183",
+      "outputText": "Identify \"Classification\" = \"CHE.B23.DE36 – No ear infection\"",
+      "outputs": [
+        {
+          "role": "classification",
+          "codeAsWritten": "CHE.B23.DE36",
+          "label": "No ear infection",
+          "code": "CHE.B23.DE36"
+        }
+      ],
+      "action": "Complete \"Treatment\" for age ≥2 months to <60 months",
+      "annotation": "Health worker to use the proposed treatment to treat the child. Explain the caregiver about the medication, other treatment and advise the follow-up.",
+      "reference": "https://www.who.int/publications/m/item/integrated-management-of-childhood-illness---chart-booklet-(march-2014)"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+[
+  {
+    "key": "jaundice",
+    "library": "CCCYoungInfantJaundice",
+    "title": "Young infant jaundice",
+    "ageGroup": "under 2 months",
+    "sheet": "CHE.B23.Classifications <2m",
+    "decisionId": "CHE.DT.02",
+    "block": "Jaundice",
+    "firstRule": 21,
+    "lastRule": 27,
+    "inputCols": "BCDEF",
+    "outputCol": "G",
+    "actionCol": "H",
+    "annotationCol": "I",
+    "referenceCol": "J",
+    "scopeCell": "C7",
+    "gridAgesHours": {"6h": 6, "23h": 23, "25h": 25, "10d": 240, "20d": 481, "21d": 505, "40d": 960, "58d": 1392, "70d": 1680},
+    "noBirthTimeAges": ["6h", "23h", "25h", "10d"]
+  },
+  {
+    "key": "ear",
+    "library": "CCCEarProblem",
+    "title": "Ear problem",
+    "ageGroup": "2 to 59 months",
+    "sheet": "CHE.B23.Classifications ≥2m",
+    "decisionId": "CHE.DT.01",
+    "block": "Ear problem",
+    "firstRule": 169,
+    "lastRule": 175,
+    "inputCols": "BCDEFGH",
+    "outputCol": "I",
+    "actionCol": "J",
+    "annotationCol": "K",
+    "referenceCol": "L",
+    "scopeCell": "J177",
+    "gridAgesHours": {"1m": 720, "2m": 1488, "6m": 4380, "58m": 42340, "61m": 44640},
+    "noBirthTimeAges": []
+  }
+]

@@ -16,7 +16,7 @@
      "s": [
       {
        "value": [
-        "/*\n  CHE.DT.02 Classify \u2013 Young infant - Jaundice block\n  Generated from: WHO SMART Guidelines DAK - Clinical Care in Crisis (CCC), v1.0.0\n    https://smart.who.int/dak-ccc/v1.0.0/CCC%20DAK_decision-support%20logic.xlsx (sheet \"CHE.B23.Classifications <2m\")\n    https://smart.who.int/dak-ccc/v1.0.0/CCC%20DAK_core%20data%20dictionary.xlsx\n  Trigger: \"Health prevention\" Completed\n  Do not edit by hand: regenerate with scripts/generate.py.\n*/\n",
+        "/*\n  CHE.DT.02 Classify \u2013 Young infant - Jaundice block (rules CL21-CL27)\n  Generated from: WHO SMART Guidelines DAK - Clinical Care in Crisis (CCC), v1.0.0\n    https://smart.who.int/dak-ccc/v1.0.0/CCC%20DAK_decision-support%20logic.xlsx (sheet \"CHE.B23.Classifications <2m\")\n    https://smart.who.int/dak-ccc/v1.0.0/CCC%20DAK_core%20data%20dictionary.xlsx\n  Trigger: \"Health prevention\" Completed\n  Do not edit by hand: regenerate with scripts/generate.py.\n*/\n",
         "library CCCYoungInfantJaundice version '0.1.0'"
        ]
       }
@@ -1637,7 +1637,7 @@
         "s": [
          {
           "value": [
-           "// Without a time of birth, age in hours is only known from day 2 on (a lower bound, enough for\n// the DAK's 24-hour cut-off); on the day of birth and day 1 it stays null and hour-based rules cannot fire.\n",
+           "// Without a time of birth, age in hours is only known from day 2 on (a lower bound, enough for\n// a 24-hour cut-off); on the day of birth and day 1 it stays null and hour-based rules cannot fire.\n",
            "define ",
            "\"Age in hours\"",
            ":\n  "

@@ -1,0 +1,9362 @@
+{
+ "summary": {
+  "server": "HAPI FHIR JPA server v8.12.0-2 (clinical reasoning enabled)",
+  "runAt": "2026-12-18T14:29:00+00:00",
+  "cases": 475,
+  "match": 475,
+  "ruleCases": 7,
+  "grid": 468,
+  "seconds": 7.9
+ },
+ "results": [
+  {
+   "id": "rule-CL21",
+   "kind": "rule",
+   "describe": {
+    "ageHours": 252,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true,
+   "rule": "CHE.DT.02.CL21",
+   "bundle": {
+    "resourceType": "Bundle",
+    "type": "collection",
+    "entry": [
+     {
+      "fullUrl": "Patient/jaundice-rule-CL21",
+      "resource": {
+       "resourceType": "Patient",
+       "id": "jaundice-rule-CL21",
+       "birthDate": "2026-12-08",
+       "_birthDate": {
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/patient-birthTime",
+          "valueDateTime": "2026-12-08T02:29:00Z"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "fullUrl": "Observation/jaundice-rule-CL21-o0",
+      "resource": {
+       "resourceType": "Observation",
+       "id": "jaundice-rule-CL21-o0",
+       "status": "final",
+       "subject": {
+        "reference": "Patient/jaundice-rule-CL21"
+       },
+       "code": {
+        "coding": [
+         {
+          "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+          "code": "CHE.B19S2.DE01"
+         }
+        ]
+       },
+       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "valueBoolean": true
+      }
+     },
+     {
+      "fullUrl": "Observation/jaundice-rule-CL21-o1",
+      "resource": {
+       "resourceType": "Observation",
+       "id": "jaundice-rule-CL21-o1",
+       "status": "final",
+       "subject": {
+        "reference": "Patient/jaundice-rule-CL21"
+       },
+       "code": {
+        "coding": [
+         {
+          "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+          "code": "CHE.B19S2.DE04"
+         }
+        ]
+       },
+       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+          "code": "CHE.B19S2.DE05"
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "request": "GET [base]/PlanDefinition/CCCYoungInfantJaundice/$apply?subject=Patient/jaundice-rule-CL21",
+   "response": {
+    "resourceType": "CarePlan",
+    "id": "CCCYoungInfantJaundice",
+    "contained": [
+     {
+      "resourceType": "RequestGroup",
+      "id": "CCCYoungInfantJaundice",
+      "instantiatesCanonical": [
+       "https://haskewc.github.io/ccc-dak-jaundice-l3/PlanDefinition/CCCYoungInfantJaundice|0.1.0"
+      ],
+      "status": "active",
+      "intent": "proposal",
+      "subject": {
+       "reference": "Patient/jaundice-rule-CL21"
+      },
+      "action": [
+       {
+        "id": "classify-jaundice",
+        "title": "Classify: Jaundice (under 2 months)",
+        "description": "Trigger: \"Health prevention\" Completed",
+        "condition": [
+         {
+          "extension": [
+           {
+            "url": "http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-action-condition-result",
+            "valueBoolean": true
+           }
+          ],
+          "kind": "applicability",
+          "expression": {
+           "description": "<2 months",
+           "language": "text/cql-identifier",
+           "expression": "In scope"
+          }
+         }
+        ],
+        "selectionBehavior": "any",
+        "action": [
+         {
+          "id": "CHE.B23.DE90",
+          "title": "Classification: Severe jaundice",
+          "description": "Classification CHE.B23.DE90 Severe jaundice (DAK rules CHE.DT.02.CL21, CHE.DT.02.CL22, CHE.DT.02.CL23).",
+          "textEquivalent": "Health worker to use the proposed treatment to treat the child. In case of severe classifications, the child is to be referred to a nearby hospital.",
+          "code": [
+           {
+            "coding": [
+             {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.B23.DE90",
+              "display": "Severe jaundice"
+             }
+            ]
+           }
+          ],
+          "documentation": [
+           {
+            "type": "documentation",
+            "display": "Complete \"Treatment\" for age <2 months",
+            "url": "https://www.who.int/publications/i/item/9789241516365"
+           }
+          ],
+          "condition": [
+           {
+            "extension": [
+             {
+              "url": "http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-action-condition-result",
+              "valueBoolean": true
+             }
+            ],
+            "kind": "applicability",
+            "expression": {
+             "description": "CHE.DT.02.CL21 OR CHE.DT.02.CL22 OR CHE.DT.02.CL23",
+             "language": "text/cql-identifier",
+             "expression": "Severe jaundice"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "instantiatesCanonical": [
+     "https://haskewc.github.io/ccc-dak-jaundice-l3/PlanDefinition/CCCYoungInfantJaundice|0.1.0"
+    ],
+    "status": "active",
+    "intent": "proposal",
+    "subject": {
+     "reference": "Patient/jaundice-rule-CL21"
+    },
+    "activity": [
+     {
+      "reference": {
+       "reference": "#CCCYoungInfantJaundice"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-CL22",
+   "kind": "rule",
+   "describe": {
+    "ageHours": 12,
+    "CHE.B19S2.DE01": true
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true,
+   "rule": "CHE.DT.02.CL22",
+   "bundle": {
+    "resourceType": "Bundle",
+    "type": "collection",
+    "entry": [
+     {
+      "fullUrl": "Patient/jaundice-rule-CL22",
+      "resource": {
+       "resourceType": "Patient",
+       "id": "jaundice-rule-CL22",
+       "birthDate": "2026-12-18",
+       "_birthDate": {
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/patient-birthTime",
+          "valueDateTime": "2026-12-18T02:29:00Z"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "fullUrl": "Observation/jaundice-rule-CL22-o0",
+      "resource": {
+       "resourceType": "Observation",
+       "id": "jaundice-rule-CL22-o0",
+       "status": "final",
+       "subject": {
+        "reference": "Patient/jaundice-rule-CL22"
+       },
+       "code": {
+        "coding": [
+         {
+          "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+          "code": "CHE.B19S2.DE01"
+         }
+        ]
+       },
+       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "valueBoolean": true
+      }
+     }
+    ]
+   },
+   "request": "GET [base]/PlanDefinition/CCCYoungInfantJaundice/$apply?subject=Patient/jaundice-rule-CL22",
+   "response": {
+    "resourceType": "CarePlan",
+    "id": "CCCYoungInfantJaundice",
+    "contained": [
+     {
+      "resourceType": "RequestGroup",
+      "id": "CCCYoungInfantJaundice",
+      "instantiatesCanonical": [
+       "https://haskewc.github.io/ccc-dak-jaundice-l3/PlanDefinition/CCCYoungInfantJaundice|0.1.0"
+      ],
+      "status": "active",
+      "intent": "proposal",
+      "subject": {
+       "reference": "Patient/jaundice-rule-CL22"
+      },
+      "action": [
+       {
+        "id": "classify-jaundice",
+        "title": "Classify: Jaundice (under 2 months)",
+        "description": "Trigger: \"Health prevention\" Completed",
+        "condition": [
+         {
+          "extension": [
+           {
+            "url": "http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-action-condition-result",
+            "valueBoolean": true
+           }
+          ],
+          "kind": "applicability",
+          "expression": {
+           "description": "<2 months",
+           "language": "text/cql-identifier",
+           "expression": "In scope"
+          }
+         }
+        ],
+        "selectionBehavior": "any",
+        "action": [
+         {
+          "id": "CHE.B23.DE90",
+          "title": "Classification: Severe jaundice",
+          "description": "Classification CHE.B23.DE90 Severe jaundice (DAK rules CHE.DT.02.CL21, CHE.DT.02.CL22, CHE.DT.02.CL23).",
+          "textEquivalent": "Health worker to use the proposed treatment to treat the child. In case of severe classifications, the child is to be referred to a nearby hospital.",
+          "code": [
+           {
+            "coding": [
+             {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.B23.DE90",
+              "display": "Severe jaundice"
+             }
+            ]
+           }
+          ],
+          "documentation": [
+           {
+            "type": "documentation",
+            "display": "Complete \"Treatment\" for age <2 months",
+            "url": "https://www.who.int/publications/i/item/9789241516365"
+           }
+          ],
+          "condition": [
+           {
+            "extension": [
+             {
+              "url": "http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-action-condition-result",
+              "valueBoolean": true
+             }
+            ],
+            "kind": "applicability",
+            "expression": {
+             "description": "CHE.DT.02.CL21 OR CHE.DT.02.CL22 OR CHE.DT.02.CL23",
+             "language": "text/cql-identifier",
+             "expression": "Severe jaundice"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "instantiatesCanonical": [
+     "https://haskewc.github.io/ccc-dak-jaundice-l3/PlanDefinition/CCCYoungInfantJaundice|0.1.0"
+    ],
+    "status": "active",
+    "intent": "proposal",
+    "subject": {
+     "reference": "Patient/jaundice-rule-CL22"
+    },
+    "activity": [
+     {
+      "reference": {
+       "reference": "#CCCYoungInfantJaundice"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-CL23",
+   "kind": "rule",
+   "describe": {
+    "ageHours": 720,
+    "CHE.B19S2.DE02": true
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true,
+   "rule": "CHE.DT.02.CL23",
+   "bundle": {
+    "resourceType": "Bundle",
+    "type": "collection",
+    "entry": [
+     {
+      "fullUrl": "Patient/jaundice-rule-CL23",
+      "resource": {
+       "resourceType": "Patient",
+       "id": "jaundice-rule-CL23",
+       "birthDate": "2026-11-18",
+       "_birthDate": {
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/patient-birthTime",
+          "valueDateTime": "2026-11-18T14:29:00Z"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "fullUrl": "Observation/jaundice-rule-CL23-o0",
+      "resource": {
+       "resourceType": "Observation",
+       "id": "jaundice-rule-CL23-o0",
+       "status": "final",
+       "subject": {
+        "reference": "Patient/jaundice-rule-CL23"
+       },
+       "code": {
+        "coding": [
+         {
+          "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+          "code": "CHE.B19S2.DE02"
+         }
+        ]
+       },
+       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "valueBoolean": true
+      }
+     }
+    ]
+   },
+   "request": "GET [base]/PlanDefinition/CCCYoungInfantJaundice/$apply?subject=Patient/jaundice-rule-CL23",
+   "response": {
+    "resourceType": "CarePlan",
+    "id": "CCCYoungInfantJaundice",
+    "contained": [
+     {
+      "resourceType": "RequestGroup",
+      "id": "CCCYoungInfantJaundice",
+      "instantiatesCanonical": [
+       "https://haskewc.github.io/ccc-dak-jaundice-l3/PlanDefinition/CCCYoungInfantJaundice|0.1.0"
+      ],
+      "status": "active",
+      "intent": "proposal",
+      "subject": {
+       "reference": "Patient/jaundice-rule-CL23"
+      },
+      "action": [
+       {
+        "id": "classify-jaundice",
+        "title": "Classify: Jaundice (under 2 months)",
+        "description": "Trigger: \"Health prevention\" Completed",
+        "condition": [
+         {
+          "extension": [
+           {
+            "url": "http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-action-condition-result",
+            "valueBoolean": true
+           }
+          ],
+          "kind": "applicability",
+          "expression": {
+           "description": "<2 months",
+           "language": "text/cql-identifier",
+           "expression": "In scope"
+          }
+         }
+        ],
+        "selectionBehavior": "any",
+        "action": [
+         {
+          "id": "CHE.B23.DE90",
+          "title": "Classification: Severe jaundice",
+          "description": "Classification CHE.B23.DE90 Severe jaundice (DAK rules CHE.DT.02.CL21, CHE.DT.02.CL22, CHE.DT.02.CL23).",
+          "textEquivalent": "Health worker to use the proposed treatment to treat the child. In case of severe classifications, the child is to be referred to a nearby hospital.",
+          "code": [
+           {
+            "coding": [
+             {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.B23.DE90",
+              "display": "Severe jaundice"
+             }
+            ]
+           }
+          ],
+          "documentation": [
+           {
+            "type": "documentation",
+            "display": "Complete \"Treatment\" for age <2 months",
+            "url": "https://www.who.int/publications/i/item/9789241516365"
+           }
+          ],
+          "condition": [
+           {
+            "extension": [
+             {
+              "url": "http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-action-condition-result",
+              "valueBoolean": true
+             }
+            ],
+            "kind": "applicability",
+            "expression": {
+             "description": "CHE.DT.02.CL21 OR CHE.DT.02.CL22 OR CHE.DT.02.CL23",
+             "language": "text/cql-identifier",
+             "expression": "Severe jaundice"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "instantiatesCanonical": [
+     "https://haskewc.github.io/ccc-dak-jaundice-l3/PlanDefinition/CCCYoungInfantJaundice|0.1.0"
+    ],
+    "status": "active",
+    "intent": "proposal",
+    "subject": {
+     "reference": "Patient/jaundice-rule-CL23"
+    },
+    "activity": [
+     {
+      "reference": {
+       "reference": "#CCCYoungInfantJaundice"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-CL24",
+   "kind": "rule",
+   "describe": {
+    "ageHours": 264,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "status": 200,
+   "match": true,
+   "rule": "CHE.DT.02.CL24",
+   "bundle": {
+    "resourceType": "Bundle",
+    "type": "collection",
+    "entry": [
+     {
+      "fullUrl": "Patient/jaundice-rule-CL24",
+      "resource": {
+       "resourceType": "Patient",
+       "id": "jaundice-rule-CL24",
+       "birthDate": "2026-12-07",
+       "_birthDate": {
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/patient-birthTime",
+          "valueDateTime": "2026-12-07T14:29:00Z"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "fullUrl": "Observation/jaundice-rule-CL24-o0",
+      "resource": {
+       "resourceType": "Observation",
+       "id": "jaundice-rule-CL24-o0",
+       "status": "final",
+       "subject": {
+        "reference": "Patient/jaundice-rule-CL24"
+       },
+       "code": {
+        "coding": [
+         {
+          "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+          "code": "CHE.B19S2.DE01"
+         }
+        ]
+       },
+       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "valueBoolean": true
+      }
+     },
+     {
+      "fullUrl": "Observation/jaundice-rule-CL24-o1",
+      "resource": {
+       "resourceType": "Observation",
+       "id": "jaundice-rule-CL24-o1",
+       "status": "final",
+       "subject": {
+        "reference": "Patient/jaundice-rule-CL24"
+       },
+       "code": {
+        "coding": [
+         {
+          "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+          "code": "CHE.B19S2.DE02"
+         }
+        ]
+       },
+       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "valueBoolean": false
+      }
+     },
+     {
+      "fullUrl": "Observation/jaundice-rule-CL24-o2",
+      "resource": {
+       "resourceType": "Observation",
+       "id": "jaundice-rule-CL24-o2",
+       "status": "final",
+       "subject": {
+        "reference": "Patient/jaundice-rule-CL24"
+       },
+       "code": {
+        "coding": [
+         {
+          "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+          "code": "CHE.B19S2.DE04"
+         }
+        ]
+       },
+       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+          "code": "CHE.B19S2.DE06"
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "request": "GET [base]/PlanDefinition/CCCYoungInfantJaundice/$apply?subject=Patient/jaundice-rule-CL24",
+   "response": {
+    "resourceType": "CarePlan",
+    "id": "CCCYoungInfantJaundice",
+    "contained": [
+     {
+      "resourceType": "RequestGroup",
+      "id": "CCCYoungInfantJaundice",
+      "instantiatesCanonical": [
+       "https://haskewc.github.io/ccc-dak-jaundice-l3/PlanDefinition/CCCYoungInfantJaundice|0.1.0"
+      ],
+      "status": "active",
+      "intent": "proposal",
+      "subject": {
+       "reference": "Patient/jaundice-rule-CL24"
+      },
+      "action": [
+       {
+        "id": "classify-jaundice",
+        "title": "Classify: Jaundice (under 2 months)",
+        "description": "Trigger: \"Health prevention\" Completed",
+        "condition": [
+         {
+          "extension": [
+           {
+            "url": "http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-action-condition-result",
+            "valueBoolean": true
+           }
+          ],
+          "kind": "applicability",
+          "expression": {
+           "description": "<2 months",
+           "language": "text/cql-identifier",
+           "expression": "In scope"
+          }
+         }
+        ],
+        "selectionBehavior": "any",
+        "action": [
+         {
+          "id": "CHE.B23.DE91",
+          "title": "Classification: Jaundice",
+          "description": "Classification CHE.B23.DE91 Jaundice (DAK rules CHE.DT.02.CL24, CHE.DT.02.CL25, CHE.DT.02.CL26). The DAK table types this code as CHE.B23.DE9 in CL24, CHE.B23.DE9 in CL25; corrected from the data dictionary.",
+          "textEquivalent": "Health worker to use the proposed treatment to treat the child. Explain the caregiver about the medication, other treatment and advise the follow-up.",
+          "code": [
+           {
+            "coding": [
+             {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.B23.DE91",
+              "display": "Jaundice"
+             }
+            ]
+           }
+          ],
+          "documentation": [
+           {
+            "type": "documentation",
+            "display": "Complete \"Treatment\" for age <2 months",
+            "url": "https://www.who.int/publications/i/item/9789241516365"
+           }
+          ],
+          "condition": [
+           {
+            "extension": [
+             {
+              "url": "http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-action-condition-result",
+              "valueBoolean": true
+             }
+            ],
+            "kind": "applicability",
+            "expression": {
+             "description": "CHE.DT.02.CL24 OR CHE.DT.02.CL25 OR CHE.DT.02.CL26",
+             "language": "text/cql-identifier",
+             "expression": "Jaundice"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "instantiatesCanonical": [
+     "https://haskewc.github.io/ccc-dak-jaundice-l3/PlanDefinition/CCCYoungInfantJaundice|0.1.0"
+    ],
+    "status": "active",
+    "intent": "proposal",
+    "subject": {
+     "reference": "Patient/jaundice-rule-CL24"
+    },
+    "activity": [
+     {
+      "reference": {
+       "reference": "#CCCYoungInfantJaundice"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-CL25",
+   "kind": "rule",
+   "describe": {
+    "ageHours": 264,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "status": 200,
+   "match": true,
+   "rule": "CHE.DT.02.CL25",
+   "bundle": {
+    "resourceType": "Bundle",
+    "type": "collection",
+    "entry": [
+     {
+      "fullUrl": "Patient/jaundice-rule-CL25",
+      "resource": {
+       "resourceType": "Patient",
+       "id": "jaundice-rule-CL25",
+       "birthDate": "2026-12-07",
+       "_birthDate": {
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/patient-birthTime",
+          "valueDateTime": "2026-12-07T14:29:00Z"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "fullUrl": "Observation/jaundice-rule-CL25-o0",
+      "resource": {
+       "resourceType": "Observation",
+       "id": "jaundice-rule-CL25-o0",
+       "status": "final",
+       "subject": {
+        "reference": "Patient/jaundice-rule-CL25"
+       },
+       "code": {
+        "coding": [
+         {
+          "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+          "code": "CHE.B19S2.DE01"
+         }
+        ]
+       },
+       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "valueBoolean": true
+      }
+     },
+     {
+      "fullUrl": "Observation/jaundice-rule-CL25-o1",
+      "resource": {
+       "resourceType": "Observation",
+       "id": "jaundice-rule-CL25-o1",
+       "status": "final",
+       "subject": {
+        "reference": "Patient/jaundice-rule-CL25"
+       },
+       "code": {
+        "coding": [
+         {
+          "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+          "code": "CHE.B19S2.DE02"
+         }
+        ]
+       },
+       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "valueBoolean": false
+      }
+     },
+     {
+      "fullUrl": "Observation/jaundice-rule-CL25-o2",
+      "resource": {
+       "resourceType": "Observation",
+       "id": "jaundice-rule-CL25-o2",
+       "status": "final",
+       "subject": {
+        "reference": "Patient/jaundice-rule-CL25"
+       },
+       "code": {
+        "coding": [
+         {
+          "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+          "code": "CHE.B19S2.DE04"
+         }
+        ]
+       },
+       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "valueCodeableConcept": {
+        "coding": [
+         {
+          "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+          "code": "CHE.B19S2.DE07"
+         }
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "request": "GET [base]/PlanDefinition/CCCYoungInfantJaundice/$apply?subject=Patient/jaundice-rule-CL25",
+   "response": {
+    "resourceType": "CarePlan",
+    "id": "CCCYoungInfantJaundice",
+    "contained": [
+     {
+      "resourceType": "RequestGroup",
+      "id": "CCCYoungInfantJaundice",
+      "instantiatesCanonical": [
+       "https://haskewc.github.io/ccc-dak-jaundice-l3/PlanDefinition/CCCYoungInfantJaundice|0.1.0"
+      ],
+      "status": "active",
+      "intent": "proposal",
+      "subject": {
+       "reference": "Patient/jaundice-rule-CL25"
+      },
+      "action": [
+       {
+        "id": "classify-jaundice",
+        "title": "Classify: Jaundice (under 2 months)",
+        "description": "Trigger: \"Health prevention\" Completed",
+        "condition": [
+         {
+          "extension": [
+           {
+            "url": "http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-action-condition-result",
+            "valueBoolean": true
+           }
+          ],
+          "kind": "applicability",
+          "expression": {
+           "description": "<2 months",
+           "language": "text/cql-identifier",
+           "expression": "In scope"
+          }
+         }
+        ],
+        "selectionBehavior": "any",
+        "action": [
+         {
+          "id": "CHE.B23.DE91",
+          "title": "Classification: Jaundice",
+          "description": "Classification CHE.B23.DE91 Jaundice (DAK rules CHE.DT.02.CL24, CHE.DT.02.CL25, CHE.DT.02.CL26). The DAK table types this code as CHE.B23.DE9 in CL24, CHE.B23.DE9 in CL25; corrected from the data dictionary.",
+          "textEquivalent": "Health worker to use the proposed treatment to treat the child. Explain the caregiver about the medication, other treatment and advise the follow-up.",
+          "code": [
+           {
+            "coding": [
+             {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.B23.DE91",
+              "display": "Jaundice"
+             }
+            ]
+           }
+          ],
+          "documentation": [
+           {
+            "type": "documentation",
+            "display": "Complete \"Treatment\" for age <2 months",
+            "url": "https://www.who.int/publications/i/item/9789241516365"
+           }
+          ],
+          "condition": [
+           {
+            "extension": [
+             {
+              "url": "http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-action-condition-result",
+              "valueBoolean": true
+             }
+            ],
+            "kind": "applicability",
+            "expression": {
+             "description": "CHE.DT.02.CL24 OR CHE.DT.02.CL25 OR CHE.DT.02.CL26",
+             "language": "text/cql-identifier",
+             "expression": "Jaundice"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "instantiatesCanonical": [
+     "https://haskewc.github.io/ccc-dak-jaundice-l3/PlanDefinition/CCCYoungInfantJaundice|0.1.0"
+    ],
+    "status": "active",
+    "intent": "proposal",
+    "subject": {
+     "reference": "Patient/jaundice-rule-CL25"
+    },
+    "activity": [
+     {
+      "reference": {
+       "reference": "#CCCYoungInfantJaundice"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-CL26",
+   "kind": "rule",
+   "describe": {
+    "ageHours": 972,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false
+   },
+   "expected": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "status": 200,
+   "match": true,
+   "rule": "CHE.DT.02.CL26",
+   "bundle": {
+    "resourceType": "Bundle",
+    "type": "collection",
+    "entry": [
+     {
+      "fullUrl": "Patient/jaundice-rule-CL26",
+      "resource": {
+       "resourceType": "Patient",
+       "id": "jaundice-rule-CL26",
+       "birthDate": "2026-11-08",
+       "_birthDate": {
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/patient-birthTime",
+          "valueDateTime": "2026-11-08T02:29:00Z"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "fullUrl": "Observation/jaundice-rule-CL26-o0",
+      "resource": {
+       "resourceType": "Observation",
+       "id": "jaundice-rule-CL26-o0",
+       "status": "final",
+       "subject": {
+        "reference": "Patient/jaundice-rule-CL26"
+       },
+       "code": {
+        "coding": [
+         {
+          "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+          "code": "CHE.B19S2.DE01"
+         }
+        ]
+       },
+       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "valueBoolean": true
+      }
+     },
+     {
+      "fullUrl": "Observation/jaundice-rule-CL26-o1",
+      "resource": {
+       "resourceType": "Observation",
+       "id": "jaundice-rule-CL26-o1",
+       "status": "final",
+       "subject": {
+        "reference": "Patient/jaundice-rule-CL26"
+       },
+       "code": {
+        "coding": [
+         {
+          "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+          "code": "CHE.B19S2.DE02"
+         }
+        ]
+       },
+       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "valueBoolean": false
+      }
+     }
+    ]
+   },
+   "request": "GET [base]/PlanDefinition/CCCYoungInfantJaundice/$apply?subject=Patient/jaundice-rule-CL26",
+   "response": {
+    "resourceType": "CarePlan",
+    "id": "CCCYoungInfantJaundice",
+    "contained": [
+     {
+      "resourceType": "RequestGroup",
+      "id": "CCCYoungInfantJaundice",
+      "instantiatesCanonical": [
+       "https://haskewc.github.io/ccc-dak-jaundice-l3/PlanDefinition/CCCYoungInfantJaundice|0.1.0"
+      ],
+      "status": "active",
+      "intent": "proposal",
+      "subject": {
+       "reference": "Patient/jaundice-rule-CL26"
+      },
+      "action": [
+       {
+        "id": "classify-jaundice",
+        "title": "Classify: Jaundice (under 2 months)",
+        "description": "Trigger: \"Health prevention\" Completed",
+        "condition": [
+         {
+          "extension": [
+           {
+            "url": "http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-action-condition-result",
+            "valueBoolean": true
+           }
+          ],
+          "kind": "applicability",
+          "expression": {
+           "description": "<2 months",
+           "language": "text/cql-identifier",
+           "expression": "In scope"
+          }
+         }
+        ],
+        "selectionBehavior": "any",
+        "action": [
+         {
+          "id": "CHE.B23.DE91",
+          "title": "Classification: Jaundice",
+          "description": "Classification CHE.B23.DE91 Jaundice (DAK rules CHE.DT.02.CL24, CHE.DT.02.CL25, CHE.DT.02.CL26). The DAK table types this code as CHE.B23.DE9 in CL24, CHE.B23.DE9 in CL25; corrected from the data dictionary.",
+          "textEquivalent": "Health worker to use the proposed treatment to treat the child. Explain the caregiver about the medication, other treatment and advise the follow-up.",
+          "code": [
+           {
+            "coding": [
+             {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.B23.DE91",
+              "display": "Jaundice"
+             }
+            ]
+           }
+          ],
+          "documentation": [
+           {
+            "type": "documentation",
+            "display": "Complete \"Treatment\" for age <2 months",
+            "url": "https://www.who.int/publications/i/item/9789241516365"
+           }
+          ],
+          "condition": [
+           {
+            "extension": [
+             {
+              "url": "http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-action-condition-result",
+              "valueBoolean": true
+             }
+            ],
+            "kind": "applicability",
+            "expression": {
+             "description": "CHE.DT.02.CL24 OR CHE.DT.02.CL25 OR CHE.DT.02.CL26",
+             "language": "text/cql-identifier",
+             "expression": "Jaundice"
+            }
+           }
+          ]
+         },
+         {
+          "id": "CHE.B23.DE92",
+          "title": "Qualifier: Prolonged jaundice",
+          "description": "Qualifier CHE.B23.DE92 Prolonged jaundice (DAK rules CHE.DT.02.CL26).",
+          "textEquivalent": "Health worker to use the proposed treatment to treat the child. Explain the caregiver about the medication, other treatment and advise the follow-up.",
+          "code": [
+           {
+            "coding": [
+             {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.B23.DE92",
+              "display": "Prolonged jaundice"
+             }
+            ]
+           }
+          ],
+          "documentation": [
+           {
+            "type": "documentation",
+            "display": "Complete \"Treatment\" for age <2 months",
+            "url": "https://www.who.int/publications/i/item/9789241516365"
+           }
+          ],
+          "condition": [
+           {
+            "extension": [
+             {
+              "url": "http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-action-condition-result",
+              "valueBoolean": true
+             }
+            ],
+            "kind": "applicability",
+            "expression": {
+             "description": "CHE.DT.02.CL26",
+             "language": "text/cql-identifier",
+             "expression": "Prolonged jaundice"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "instantiatesCanonical": [
+     "https://haskewc.github.io/ccc-dak-jaundice-l3/PlanDefinition/CCCYoungInfantJaundice|0.1.0"
+    ],
+    "status": "active",
+    "intent": "proposal",
+    "subject": {
+     "reference": "Patient/jaundice-rule-CL26"
+    },
+    "activity": [
+     {
+      "reference": {
+       "reference": "#CCCYoungInfantJaundice"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "rule-CL27",
+   "kind": "rule",
+   "describe": {
+    "ageHours": 720,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true,
+   "rule": "CHE.DT.02.CL27",
+   "bundle": {
+    "resourceType": "Bundle",
+    "type": "collection",
+    "entry": [
+     {
+      "fullUrl": "Patient/jaundice-rule-CL27",
+      "resource": {
+       "resourceType": "Patient",
+       "id": "jaundice-rule-CL27",
+       "birthDate": "2026-11-18",
+       "_birthDate": {
+        "extension": [
+         {
+          "url": "http://hl7.org/fhir/StructureDefinition/patient-birthTime",
+          "valueDateTime": "2026-11-18T14:29:00Z"
+         }
+        ]
+       }
+      }
+     },
+     {
+      "fullUrl": "Observation/jaundice-rule-CL27-o0",
+      "resource": {
+       "resourceType": "Observation",
+       "id": "jaundice-rule-CL27-o0",
+       "status": "final",
+       "subject": {
+        "reference": "Patient/jaundice-rule-CL27"
+       },
+       "code": {
+        "coding": [
+         {
+          "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+          "code": "CHE.B19S2.DE01"
+         }
+        ]
+       },
+       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "valueBoolean": false
+      }
+     },
+     {
+      "fullUrl": "Observation/jaundice-rule-CL27-o1",
+      "resource": {
+       "resourceType": "Observation",
+       "id": "jaundice-rule-CL27-o1",
+       "status": "final",
+       "subject": {
+        "reference": "Patient/jaundice-rule-CL27"
+       },
+       "code": {
+        "coding": [
+         {
+          "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+          "code": "CHE.B19S2.DE02"
+         }
+        ]
+       },
+       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "valueBoolean": false
+      }
+     }
+    ]
+   },
+   "request": "GET [base]/PlanDefinition/CCCYoungInfantJaundice/$apply?subject=Patient/jaundice-rule-CL27",
+   "response": {
+    "resourceType": "CarePlan",
+    "id": "CCCYoungInfantJaundice",
+    "contained": [
+     {
+      "resourceType": "RequestGroup",
+      "id": "CCCYoungInfantJaundice",
+      "instantiatesCanonical": [
+       "https://haskewc.github.io/ccc-dak-jaundice-l3/PlanDefinition/CCCYoungInfantJaundice|0.1.0"
+      ],
+      "status": "active",
+      "intent": "proposal",
+      "subject": {
+       "reference": "Patient/jaundice-rule-CL27"
+      },
+      "action": [
+       {
+        "id": "classify-jaundice",
+        "title": "Classify: Jaundice (under 2 months)",
+        "description": "Trigger: \"Health prevention\" Completed",
+        "condition": [
+         {
+          "extension": [
+           {
+            "url": "http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-action-condition-result",
+            "valueBoolean": true
+           }
+          ],
+          "kind": "applicability",
+          "expression": {
+           "description": "<2 months",
+           "language": "text/cql-identifier",
+           "expression": "In scope"
+          }
+         }
+        ],
+        "selectionBehavior": "any",
+        "action": [
+         {
+          "id": "CHE.B23.DE93",
+          "title": "Classification: No jaundice",
+          "description": "Classification CHE.B23.DE93 No jaundice (DAK rules CHE.DT.02.CL27). The DAK table types this code as CHE.B23.DE92 in CL27; corrected from the data dictionary.",
+          "textEquivalent": "Health worker to use the proposed treatment to treat the child. Explain the caregiver about the medication, other treatment and advise the follow-up.",
+          "code": [
+           {
+            "coding": [
+             {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.B23.DE93",
+              "display": "No jaundice"
+             }
+            ]
+           }
+          ],
+          "documentation": [
+           {
+            "type": "documentation",
+            "display": "Complete \"Treatment\" for age <2 months",
+            "url": "https://www.who.int/publications/i/item/9789241516365"
+           }
+          ],
+          "condition": [
+           {
+            "extension": [
+             {
+              "url": "http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-action-condition-result",
+              "valueBoolean": true
+             }
+            ],
+            "kind": "applicability",
+            "expression": {
+             "description": "CHE.DT.02.CL27",
+             "language": "text/cql-identifier",
+             "expression": "No jaundice"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ]
+     }
+    ],
+    "instantiatesCanonical": [
+     "https://haskewc.github.io/ccc-dak-jaundice-l3/PlanDefinition/CCCYoungInfantJaundice|0.1.0"
+    ],
+    "status": "active",
+    "intent": "proposal",
+    "subject": {
+     "reference": "Patient/jaundice-rule-CL27"
+    },
+    "activity": [
+     {
+      "reference": {
+       "reference": "#CCCYoungInfantJaundice"
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "grid-0001",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0002",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0003",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0004",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0005",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0006",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0007",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0008",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0009",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0010",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0011",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0012",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0013",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0014",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0015",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0016",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0017",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0018",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0019",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0020",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0021",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0022",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0023",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0024",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0025",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0026",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0027",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0028",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0029",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0030",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0031",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0032",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0033",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0034",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0035",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0036",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0037",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0038",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0039",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0040",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0041",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0042",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0043",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0044",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0045",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0046",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0047",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0048",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0049",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0050",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0051",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0052",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0053",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0054",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0055",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0056",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0057",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0058",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0059",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0060",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0061",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0062",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0063",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0064",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0065",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0066",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0067",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0068",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0069",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0070",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0071",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0072",
+   "kind": "grid",
+   "describe": {
+    "age": "6h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0073",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0074",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0075",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0076",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0077",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0078",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0079",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0080",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0081",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0082",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0083",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0084",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0085",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0086",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0087",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0088",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0089",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0090",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0091",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0092",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0093",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0094",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0095",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0096",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0097",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0098",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0099",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0100",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0101",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0102",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0103",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0104",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0105",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0106",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0107",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0108",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0109",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0110",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0111",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0112",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0113",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0114",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0115",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0116",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0117",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0118",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0119",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0120",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0121",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0122",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0123",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0124",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0125",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0126",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0127",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0128",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0129",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0130",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0131",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0132",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0133",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0134",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0135",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0136",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0137",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0138",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0139",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0140",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0141",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0142",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0143",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0144",
+   "kind": "grid",
+   "describe": {
+    "age": "23h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0145",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0146",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0147",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0148",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0149",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0150",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0151",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0152",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0153",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0154",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0155",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0156",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0157",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0158",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0159",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0160",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0161",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0162",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0163",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0164",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0165",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0166",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0167",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0168",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0169",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0170",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0171",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0172",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0173",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0174",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0175",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0176",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0177",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0178",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0179",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0180",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0181",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0182",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0183",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0184",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0185",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0186",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0187",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0188",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0189",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0190",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0191",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0192",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0193",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0194",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0195",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0196",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0197",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0198",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0199",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0200",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0201",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0202",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0203",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0204",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0205",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0206",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0207",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0208",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0209",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0210",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0211",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0212",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0213",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0214",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0215",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0216",
+   "kind": "grid",
+   "describe": {
+    "age": "25h",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0217",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0218",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0219",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0220",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0221",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0222",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0223",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0224",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0225",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0226",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0227",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0228",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0229",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0230",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0231",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0232",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0233",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0234",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0235",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0236",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0237",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0238",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0239",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0240",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0241",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0242",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0243",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0244",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0245",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0246",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0247",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0248",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0249",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0250",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0251",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0252",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0253",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0254",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0255",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0256",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0257",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0258",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0259",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0260",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0261",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0262",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0263",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0264",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0265",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0266",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0267",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0268",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0269",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0270",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0271",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0272",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0273",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0274",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0275",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0276",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0277",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0278",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0279",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0280",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0281",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0282",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0283",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0284",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0285",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0286",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0287",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0288",
+   "kind": "grid",
+   "describe": {
+    "age": "10d",
+    "birthTime": false,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0289",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0290",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0291",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0292",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0293",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0294",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0295",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0296",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0297",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0298",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0299",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0300",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0301",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0302",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0303",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0304",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0305",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0306",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0307",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0308",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0309",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0310",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0311",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0312",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0313",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0314",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0315",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0316",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0317",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0318",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0319",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0320",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0321",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0322",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0323",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0324",
+   "kind": "grid",
+   "describe": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0325",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0326",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0327",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0328",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0329",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0330",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0331",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0332",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0333",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0334",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0335",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0336",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0337",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0338",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0339",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0340",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0341",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0342",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0343",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0344",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0345",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0346",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0347",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0348",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0349",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0350",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0351",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0352",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0353",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0354",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0355",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0356",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0357",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0358",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0359",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0360",
+   "kind": "grid",
+   "describe": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0361",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0362",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0363",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0364",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0365",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0366",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0367",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0368",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0369",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0370",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0371",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0372",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0373",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0374",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0375",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0376",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0377",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0378",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0379",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0380",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0381",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0382",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0383",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0384",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0385",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0386",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0387",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0388",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0389",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0390",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0391",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0392",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0393",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0394",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0395",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0396",
+   "kind": "grid",
+   "describe": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0397",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0398",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0399",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0400",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0401",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0402",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0403",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0404",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0405",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0406",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0407",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0408",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0409",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0410",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0411",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0412",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0413",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0414",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0415",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0416",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0417",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0418",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0419",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0420",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0421",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0422",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0423",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0424",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "applied": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0425",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0426",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0427",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0428",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0429",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0430",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0431",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0432",
+   "kind": "grid",
+   "describe": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0433",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0434",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0435",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0436",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0437",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0438",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0439",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0440",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0441",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0442",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0443",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0444",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0445",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0446",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0447",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0448",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0449",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0450",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0451",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0452",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0453",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0454",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0455",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0456",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0457",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0458",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0459",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0460",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0461",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0462",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0463",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0464",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0465",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": null
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0466",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0467",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  },
+  {
+   "id": "grid-0468",
+   "kind": "grid",
+   "describe": {
+    "age": "70d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": null,
+    "CHE.B19S2.DE02": null,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "expected": [],
+   "applied": [],
+   "status": 200,
+   "match": true
+  }
+ ]
+}
