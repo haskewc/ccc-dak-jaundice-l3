@@ -1,0 +1,22 @@
+[
+  {
+    "kind": "header-offset",
+    "where": "CHE.B23.Classifications <2m!6",
+    "text": "Header row labels inputs from column C, but every rule row starts its first input in column B"
+  },
+  {
+    "kind": "output-code-not-in-dictionary",
+    "where": "G33",
+    "text": "CHE.B23.DE9 (\"Jaundice\") does not exist; the label matches CHE.B23.DE91"
+  },
+  {
+    "kind": "output-code-label-mismatch",
+    "where": "G36",
+    "text": "CHE.B23.DE92 is \"Prolonged jaundice\" in the dictionary, but the table labels it \"No jaundice\"; the label matches CHE.B23.DE93"
+  },
+  {
+    "kind": "output-code-reused",
+    "where": "CHE.B23.DE92",
+    "text": "CHE.B23.DE92 is used for: No jaundice; Prolonged jaundice"
+  }
+]

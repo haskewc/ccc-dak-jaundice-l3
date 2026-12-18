@@ -1,0 +1,1651 @@
+{
+ "summary": {
+  "points": 96,
+  "agree": 24,
+  "disagree": 72,
+  "note": "agree ignores the DAK 'Prolonged jaundice' qualifier, which the L3 does not have"
+ },
+ "rows": [
+  {
+   "case": "grid-0002",
+   "inputs": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "agree": true
+  },
+  {
+   "case": "grid-0003",
+   "inputs": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "agree": true
+  },
+  {
+   "case": "grid-0004",
+   "inputs": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "agree": true
+  },
+  {
+   "case": "grid-0006",
+   "inputs": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice",
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0007",
+   "inputs": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice",
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0008",
+   "inputs": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice",
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0014",
+   "inputs": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [],
+   "agree": false
+  },
+  {
+   "case": "grid-0015",
+   "inputs": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [],
+   "agree": false
+  },
+  {
+   "case": "grid-0016",
+   "inputs": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [],
+   "agree": false
+  },
+  {
+   "case": "grid-0018",
+   "inputs": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0019",
+   "inputs": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0020",
+   "inputs": {
+    "age": "6h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0074",
+   "inputs": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "agree": true
+  },
+  {
+   "case": "grid-0075",
+   "inputs": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "agree": true
+  },
+  {
+   "case": "grid-0076",
+   "inputs": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "agree": true
+  },
+  {
+   "case": "grid-0078",
+   "inputs": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice",
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0079",
+   "inputs": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice",
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0080",
+   "inputs": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice",
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0086",
+   "inputs": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [],
+   "agree": false
+  },
+  {
+   "case": "grid-0087",
+   "inputs": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [],
+   "agree": false
+  },
+  {
+   "case": "grid-0088",
+   "inputs": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [],
+   "agree": false
+  },
+  {
+   "case": "grid-0090",
+   "inputs": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0091",
+   "inputs": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0092",
+   "inputs": {
+    "age": "23h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0146",
+   "inputs": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "agree": true
+  },
+  {
+   "case": "grid-0147",
+   "inputs": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "agree": true
+  },
+  {
+   "case": "grid-0148",
+   "inputs": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "agree": true
+  },
+  {
+   "case": "grid-0150",
+   "inputs": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice",
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0151",
+   "inputs": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice",
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0152",
+   "inputs": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice",
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0158",
+   "inputs": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [],
+   "agree": false
+  },
+  {
+   "case": "grid-0159",
+   "inputs": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [],
+   "agree": false
+  },
+  {
+   "case": "grid-0160",
+   "inputs": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [],
+   "agree": false
+  },
+  {
+   "case": "grid-0162",
+   "inputs": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0163",
+   "inputs": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0164",
+   "inputs": {
+    "age": "25h",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0218",
+   "inputs": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "agree": true
+  },
+  {
+   "case": "grid-0219",
+   "inputs": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "agree": true
+  },
+  {
+   "case": "grid-0220",
+   "inputs": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "agree": true
+  },
+  {
+   "case": "grid-0222",
+   "inputs": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice",
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0223",
+   "inputs": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice",
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0224",
+   "inputs": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice",
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0230",
+   "inputs": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [],
+   "agree": false
+  },
+  {
+   "case": "grid-0231",
+   "inputs": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [],
+   "agree": false
+  },
+  {
+   "case": "grid-0232",
+   "inputs": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [],
+   "agree": false
+  },
+  {
+   "case": "grid-0234",
+   "inputs": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0235",
+   "inputs": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0236",
+   "inputs": {
+    "age": "10d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0290",
+   "inputs": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "agree": true
+  },
+  {
+   "case": "grid-0291",
+   "inputs": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "agree": true
+  },
+  {
+   "case": "grid-0292",
+   "inputs": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "agree": true
+  },
+  {
+   "case": "grid-0294",
+   "inputs": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice",
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0295",
+   "inputs": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice",
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0296",
+   "inputs": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice",
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0302",
+   "inputs": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [],
+   "agree": false
+  },
+  {
+   "case": "grid-0303",
+   "inputs": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [],
+   "agree": false
+  },
+  {
+   "case": "grid-0304",
+   "inputs": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [],
+   "agree": false
+  },
+  {
+   "case": "grid-0306",
+   "inputs": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0307",
+   "inputs": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0308",
+   "inputs": {
+    "age": "20d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0326",
+   "inputs": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "agree": true
+  },
+  {
+   "case": "grid-0327",
+   "inputs": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "agree": true
+  },
+  {
+   "case": "grid-0328",
+   "inputs": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "agree": true
+  },
+  {
+   "case": "grid-0330",
+   "inputs": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice",
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0331",
+   "inputs": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice",
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0332",
+   "inputs": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice",
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0338",
+   "inputs": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [],
+   "agree": false
+  },
+  {
+   "case": "grid-0339",
+   "inputs": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [],
+   "agree": false
+  },
+  {
+   "case": "grid-0340",
+   "inputs": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [],
+   "agree": false
+  },
+  {
+   "case": "grid-0342",
+   "inputs": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0343",
+   "inputs": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0344",
+   "inputs": {
+    "age": "21d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0362",
+   "inputs": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "agree": true
+  },
+  {
+   "case": "grid-0363",
+   "inputs": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "agree": true
+  },
+  {
+   "case": "grid-0364",
+   "inputs": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "agree": true
+  },
+  {
+   "case": "grid-0366",
+   "inputs": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice",
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0367",
+   "inputs": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice",
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0368",
+   "inputs": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice",
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0374",
+   "inputs": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [],
+   "agree": false
+  },
+  {
+   "case": "grid-0375",
+   "inputs": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [],
+   "agree": false
+  },
+  {
+   "case": "grid-0376",
+   "inputs": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [],
+   "agree": false
+  },
+  {
+   "case": "grid-0378",
+   "inputs": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0379",
+   "inputs": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0380",
+   "inputs": {
+    "age": "40d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0398",
+   "inputs": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "agree": true
+  },
+  {
+   "case": "grid-0399",
+   "inputs": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "agree": true
+  },
+  {
+   "case": "grid-0400",
+   "inputs": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "agree": true
+  },
+  {
+   "case": "grid-0402",
+   "inputs": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice",
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0403",
+   "inputs": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice",
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0404",
+   "inputs": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": true,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE92 Prolonged jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE90 Severe jaundice",
+    "CHE.B23.DE91 Jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0410",
+   "inputs": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [],
+   "agree": false
+  },
+  {
+   "case": "grid-0411",
+   "inputs": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [],
+   "agree": false
+  },
+  {
+   "case": "grid-0412",
+   "inputs": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": true,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE90 Severe jaundice"
+   ],
+   "l3": [],
+   "agree": false
+  },
+  {
+   "case": "grid-0414",
+   "inputs": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE05"
+   },
+   "dak": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0415",
+   "inputs": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE06"
+   },
+   "dak": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "agree": false
+  },
+  {
+   "case": "grid-0416",
+   "inputs": {
+    "age": "58d",
+    "birthTime": true,
+    "CHE.B19S2.DE01": false,
+    "CHE.B19S2.DE02": false,
+    "CHE.B19S2.DE04": "CHE.B19S2.DE07"
+   },
+   "dak": [
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "l3": [
+    "CHE.B23.DE91 Jaundice",
+    "CHE.B23.DE93 No jaundice"
+   ],
+   "agree": false
+  }
+ ]
+}

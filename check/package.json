@@ -1,0 +1,9 @@
+{
+  "name": "ccc-dak-jaundice-check",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "cql-exec-fhir": "2.1.6",
+    "cql-execution": "3.3.2"
+  }
+}

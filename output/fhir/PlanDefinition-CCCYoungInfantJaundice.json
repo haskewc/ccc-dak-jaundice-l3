@@ -1,0 +1,195 @@
+{
+  "resourceType": "PlanDefinition",
+  "id": "CCCYoungInfantJaundice",
+  "url": "http://example.org/ccc-dak-jaundice/PlanDefinition/CCCYoungInfantJaundice",
+  "version": "0.1.0",
+  "name": "CCCYoungInfantJaundice",
+  "title": "CHE.DT.02 Classify – Young infant - jaundice",
+  "type": {
+    "coding": [
+      {
+        "system": "http://terminology.hl7.org/CodeSystem/plan-definition-type",
+        "code": "eca-rule"
+      }
+    ]
+  },
+  "status": "draft",
+  "experimental": true,
+  "description": "Business rule: Classify – Young infant. Rules CL21-CL27 (jaundice) of CHE.DT.02.",
+  "relatedArtifact": [
+    {
+      "type": "derived-from",
+      "display": "CCC DAK decision-support logic v1.0.0",
+      "url": "https://smart.who.int/dak-ccc/v1.0.0/CCC%20DAK_decision-support%20logic.xlsx"
+    },
+    {
+      "type": "citation",
+      "url": "https://www.who.int/publications/i/item/9789241516365"
+    }
+  ],
+  "library": [
+    "http://example.org/ccc-dak-jaundice/Library/CCCYoungInfantJaundice"
+  ],
+  "action": [
+    {
+      "id": "classify-jaundice",
+      "title": "Classify jaundice (young infant)",
+      "description": "Trigger: \"Health prevention\" Completed",
+      "trigger": [
+        {
+          "type": "named-event",
+          "name": "\"Health prevention\" Completed"
+        }
+      ],
+      "condition": [
+        {
+          "kind": "applicability",
+          "expression": {
+            "description": "<2 months",
+            "language": "text/cql-identifier",
+            "expression": "In scope"
+          }
+        }
+      ],
+      "selectionBehavior": "any",
+      "action": [
+        {
+          "id": "CHE.B23.DE90",
+          "title": "Classification: Severe jaundice",
+          "description": "Classification CHE.B23.DE90 Severe jaundice (DAK rules CHE.DT.02.CL21, CHE.DT.02.CL22, CHE.DT.02.CL23).",
+          "textEquivalent": "Health worker to use the proposed treatment to treat the child. In case of severe classifications, the child is to be referred to a nearby hospital.",
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://example.org/ccc-dak-jaundice/CodeSystem/dak-data-elements",
+                  "code": "CHE.B23.DE90",
+                  "display": "Severe jaundice"
+                }
+              ]
+            }
+          ],
+          "condition": [
+            {
+              "kind": "applicability",
+              "expression": {
+                "description": "CHE.DT.02.CL21 OR CHE.DT.02.CL22 OR CHE.DT.02.CL23",
+                "language": "text/cql-identifier",
+                "expression": "Severe jaundice"
+              }
+            }
+          ],
+          "documentation": [
+            {
+              "type": "documentation",
+              "display": "Complete \"Treatment\" for age <2 months",
+              "url": "https://www.who.int/publications/i/item/9789241516365"
+            }
+          ]
+        },
+        {
+          "id": "CHE.B23.DE91",
+          "title": "Classification: Jaundice",
+          "description": "Classification CHE.B23.DE91 Jaundice (DAK rules CHE.DT.02.CL24, CHE.DT.02.CL25, CHE.DT.02.CL26). The DAK table types this code as CHE.B23.DE9, CHE.B23.DE91; corrected from the data dictionary.",
+          "textEquivalent": "Health worker to use the proposed treatment to treat the child. Explain the caregiver about the medication, other treatment and advise the follow-up.",
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://example.org/ccc-dak-jaundice/CodeSystem/dak-data-elements",
+                  "code": "CHE.B23.DE91",
+                  "display": "Jaundice"
+                }
+              ]
+            }
+          ],
+          "condition": [
+            {
+              "kind": "applicability",
+              "expression": {
+                "description": "CHE.DT.02.CL24 OR CHE.DT.02.CL25 OR CHE.DT.02.CL26",
+                "language": "text/cql-identifier",
+                "expression": "Jaundice"
+              }
+            }
+          ],
+          "documentation": [
+            {
+              "type": "documentation",
+              "display": "Complete \"Treatment\" for age <2 months",
+              "url": "https://www.who.int/publications/i/item/9789241516365"
+            }
+          ]
+        },
+        {
+          "id": "CHE.B23.DE92",
+          "title": "Qualifier: Prolonged jaundice",
+          "description": "Qualifier CHE.B23.DE92 Prolonged jaundice (DAK rules CHE.DT.02.CL26).",
+          "textEquivalent": "Health worker to use the proposed treatment to treat the child. Explain the caregiver about the medication, other treatment and advise the follow-up.",
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://example.org/ccc-dak-jaundice/CodeSystem/dak-data-elements",
+                  "code": "CHE.B23.DE92",
+                  "display": "Prolonged jaundice"
+                }
+              ]
+            }
+          ],
+          "condition": [
+            {
+              "kind": "applicability",
+              "expression": {
+                "description": "CHE.DT.02.CL26",
+                "language": "text/cql-identifier",
+                "expression": "Prolonged jaundice"
+              }
+            }
+          ],
+          "documentation": [
+            {
+              "type": "documentation",
+              "display": "Complete \"Treatment\" for age <2 months",
+              "url": "https://www.who.int/publications/i/item/9789241516365"
+            }
+          ]
+        },
+        {
+          "id": "CHE.B23.DE93",
+          "title": "Classification: No jaundice",
+          "description": "Classification CHE.B23.DE93 No jaundice (DAK rules CHE.DT.02.CL27). The DAK table types this code as CHE.B23.DE92; corrected from the data dictionary.",
+          "textEquivalent": "Health worker to use the proposed treatment to treat the child. Explain the caregiver about the medication, other treatment and advise the follow-up.",
+          "code": [
+            {
+              "coding": [
+                {
+                  "system": "http://example.org/ccc-dak-jaundice/CodeSystem/dak-data-elements",
+                  "code": "CHE.B23.DE93",
+                  "display": "No jaundice"
+                }
+              ]
+            }
+          ],
+          "condition": [
+            {
+              "kind": "applicability",
+              "expression": {
+                "description": "CHE.DT.02.CL27",
+                "language": "text/cql-identifier",
+                "expression": "No jaundice"
+              }
+            }
+          ],
+          "documentation": [
+            {
+              "type": "documentation",
+              "display": "Complete \"Treatment\" for age <2 months",
+              "url": "https://www.who.int/publications/i/item/9789241516365"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

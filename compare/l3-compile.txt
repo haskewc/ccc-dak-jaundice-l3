@@ -1,0 +1,104 @@
+Ccczscore: 9 errors, 0 warnings/info
+  error line 67: Could not resolve call to operator ToDate with signature (FHIR.date).
+  error line 74: Could not validate reference to expression ageatpastweight because its definition contains errors.
+  error line 80: Could not validate reference to expression pastweightzscore because its definition contains errors.
+  error line 108: Error processing unit 'mnm': The unit 'mnm' is unknown' at position 0
+  error line 116: Could not validate reference to expression pastweightactualised because its definition contains errors.
+  error line 133: Could not validate reference to expression zscorefrommuac because its definition contains errors.
+  error line 136: Could not validate reference to expression zscorefrommuac because its definition contains errors.
+  error line 139: Could not validate reference to expression zscorefrommuac because its definition contains errors.
+  error line 147: Could not validate reference to expression zscorefrommuac because its definition contains errors.
+Cccbase: 0 errors, 6 warnings/info
+  warning line None: An operand identifier id is hiding another identifier of the same name.
+  warning line None: An operand identifier id is hiding another identifier of the same name.
+  warning line None: An operand identifier id is hiding another identifier of the same name.
+  warning line None: An operand identifier nbdays is hiding another identifier of the same name.
+  warning line None: An operand identifier id is hiding another identifier of the same name.
+  warning line None: An operand identifier nbdays is hiding another identifier of the same name.
+Ccccombineddataelements: 23 errors, 0 warnings/info
+  error line 8: Could not load source for library Cccbase, version 1.0.1.rc12.build.457, namespace uri null.
+  error line 27: Could not resolve identifier child in the current library.
+  error line 33: Identifier none is already in use in this library.
+  error line 38: Could not resolve identifier yi in the current library.
+  error line 44: Identifier none is already in use in this library.
+  error line 49: Could not resolve identifier vyi in the current library.
+  error line 55: Identifier none is already in use in this library.
+  error line 60: Could not resolve identifier nb in the current library.
+  error line 66: Identifier none is already in use in this library.
+  error line 71: Could not resolve identifier nnb in the current library.
+  error line 77: Identifier none is already in use in this library.
+  error line 82: Could not resolve identifier Ccc.b.g.de01 in the current library.
+  error line 86: Could not resolve identifier Ccc.b.g.de05 in the current library.
+  error line 92: Identifier none is already in use in this library.
+  error line 97: Could not resolve identifier dl-g-cl1-23-30 in the current library.
+  error line 103: Identifier none is already in use in this library.
+  error line 108: Could not resolve identifier dl-g-cl1-24-32 in the current library.
+  error line 114: Identifier none is already in use in this library.
+  error line 121: Identifier none is already in use in this library.
+  error line 128: Identifier none is already in use in this library.
+  error line 135: Identifier none is already in use in this library.
+  error line 142: Identifier none is already in use in this library.
+  error line 147: Could not resolve identifier Ccc.b12s1.de01 in the current library.
+WeightForHeight: 0 errors, 0 warnings/info
+WHOCommon: 0 errors, 0 warnings/info
+FHIRHelpers: 0 errors, 3 warnings/info
+  warning line None: An operand identifier reference is hiding another identifier of the same name.
+  warning line None: An operand identifier reference is hiding another identifier of the same name.
+  warning line None: An operand identifier reference is hiding another identifier of the same name.
+anthrobase: 0 errors, 0 warnings/info
+Cccb23classificationm: 50 errors, 0 warnings/info
+  error line 8: Could not load source for library Cccbase, version 1.0.1.rc12.build.457, namespace uri null.
+  error line 11: Could not load source for library Ccczscore, version 1.0.1.rc12.build.457, namespace uri null.
+  error line 8: Could not load source for library Cccbase, version 1.0.1.rc12.build.457, namespace uri null.
+  error line 27: Could not resolve identifier child in the current library.
+  error line 33: Identifier none is already in use in this library.
+  error line 38: Could not resolve identifier yi in the current library.
+  error line 44: Identifier none is already in use in this library.
+  error line 49: Could not resolve identifier vyi in the current library.
+  error line 55: Identifier none is already in use in this library.
+  error line 60: Could not resolve identifier nb in the current library.
+  error line 66: Identifier none is already in use in this library.
+  error line 71: Could not resolve identifier nnb in the current library.
+  error line 77: Identifier none is already in use in this library.
+  error line 82: Could not resolve identifier Ccc.b.g.de01 in the current library.
+  error line 86: Could not resolve identifier Ccc.b.g.de05 in the current library.
+  error line 92: Identifier none is already in use in this library.
+  error line 97: Could not resolve identifier dl-g-cl1-23-30 in the current library.
+  error line 103: Identifier none is already in use in this library.
+  error line 108: Could not resolve identifier dl-g-cl1-24-32 in the current library.
+  error line 114: Identifier none is already in use in this library.
+  error line 121: Identifier none is already in use in this library.
+  error line 128: Identifier none is already in use in this library.
+  error line 135: Identifier none is already in use in this library.
+  error line 142: Identifier none is already in use in this library.
+  error line 147: Could not resolve identifier Ccc.b12s1.de01 in the current library.
+  error line 31: Identifier none is already in use in this library.
+  error line 38: Identifier none is already in use in this library.
+  error line 43: Could not resolve identifier dl-g-cl2-04-08 in the current library.
+  error line 49: Identifier none is already in use in this library.
+  error line 54: Could not resolve identifier dl-g-cl2-10 in the current library.
+  error line 60: Identifier none is already in use in this library.
+  error line 65: Could not resolve identifier dl-g-cl2-11 in the current library.
+  error line 71: Identifier none is already in use in this library.
+  error line 78: Identifier none is already in use in this library.
+  error line 85: Identifier none is already in use in this library.
+  error line 90: Could not resolve identifier dl-g-cl2-13-14 in the current library.
+  error line 96: Identifier none is already in use in this library.
+  error line 103: Identifier none is already in use in this library.
+  error line 110: Identifier none is already in use in this library.
+  error line 117: Identifier none is already in use in this library.
+  error line 122: Could not resolve identifier dl-g-cl2-18 in the current library.
+  error line 128: Identifier none is already in use in this library.
+  error line 133: Could not resolve identifier dl-g-cl2-19 in the current library.
+  error line 139: Identifier none is already in use in this library.
+  error line 144: Could not resolve identifier dl-g-cl2-25 in the current library.
+  error line 150: Identifier none is already in use in this library.
+  error line 157: Identifier none is already in use in this library.
+  error line 164: Identifier none is already in use in this library.
+  error line 169: Could not resolve identifier dl-i-cl2-04-42 in the current library.
+  error line 175: Identifier none is already in use in this library.
+FHIRCommon: 0 errors, 0 warnings/info
+Cccobservation: 0 errors, 0 warnings/info
+WeightForLength: 0 errors, 0 warnings/info
+WeightForAge: 0 errors, 0 warnings/info
+Cccvalueset: 0 errors, 0 warnings/info

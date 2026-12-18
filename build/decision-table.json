@@ -1,0 +1,442 @@
+{
+  "source": {
+    "dak": "WHO SMART Guidelines DAK - Clinical Care in Crisis (CCC), v1.0.0",
+    "file": "https://smart.who.int/dak-ccc/v1.0.0/CCC%20DAK_decision-support%20logic.xlsx",
+    "dictionary": "https://smart.who.int/dak-ccc/v1.0.0/CCC%20DAK_core%20data%20dictionary.xlsx",
+    "sheet": "CHE.B23.Classifications <2m",
+    "block": "Jaundice"
+  },
+  "decisionId": "CHE.DT.02",
+  "businessRule": "Classify – Young infant",
+  "trigger": "\"Health prevention\" Completed",
+  "ageElement": {
+    "id": "CHE.A.DE07",
+    "label": "Age",
+    "type": "Quantity",
+    "derivedFrom": [
+      "CHE.A.DE05 Date of birth",
+      "CHE.A.DE06 Time of birth"
+    ]
+  },
+  "scope": {
+    "cell": "C7",
+    "text": "<2 months",
+    "element": "CHE.A.DE07",
+    "type": "age",
+    "band": {
+      "high": {
+        "value": 2,
+        "unit": "months",
+        "inclusive": false
+      }
+    }
+  },
+  "rules": [
+    {
+      "id": "CHE.DT.02.CL21",
+      "row": 30,
+      "conditions": [
+        {
+          "cell": "B30",
+          "text": "\"Age\" = \"<21 days\"",
+          "label": "Age",
+          "op": "=",
+          "element": "CHE.A.DE07",
+          "type": "age",
+          "band": {
+            "high": {
+              "value": 21,
+              "unit": "days",
+              "inclusive": false
+            }
+          }
+        },
+        {
+          "cell": "C30",
+          "text": "\"Yellow skin\" = \"TRUE\"",
+          "label": "Yellow skin",
+          "op": "=",
+          "element": "CHE.B19S2.DE01",
+          "elementLabel": "Yellow skin",
+          "type": "boolean",
+          "value": true
+        },
+        {
+          "cell": "D30",
+          "text": "\"When did the jaundice first appear?\" = \"Within less than 24 hours of birth\"",
+          "label": "When did the jaundice first appear?",
+          "op": "=",
+          "element": "CHE.B19S2.DE04",
+          "elementLabel": "When did the jaundice first appear?",
+          "type": "coding",
+          "value": {
+            "code": "CHE.B19S2.DE05",
+            "display": "Within less than 24 hours of birth"
+          }
+        }
+      ],
+      "outputCell": "G30",
+      "outputText": "Identify \"Classification\" = \"CHE.B23.DE90 – Severe jaundice\"",
+      "outputs": [
+        {
+          "role": "classification",
+          "codeAsWritten": "CHE.B23.DE90",
+          "label": "Severe jaundice",
+          "code": "CHE.B23.DE90"
+        }
+      ],
+      "action": "Complete \"Treatment\" for age <2 months",
+      "annotation": "Health worker to use the proposed treatment to treat the child. In case of severe classifications, the child is to be referred to a nearby hospital.",
+      "reference": "https://www.who.int/publications/i/item/9789241516365"
+    },
+    {
+      "id": "CHE.DT.02.CL22",
+      "row": 31,
+      "conditions": [
+        {
+          "cell": "B31",
+          "text": "\"Age\" = \"<24 hours\"",
+          "label": "Age",
+          "op": "=",
+          "element": "CHE.A.DE07",
+          "type": "age",
+          "band": {
+            "high": {
+              "value": 24,
+              "unit": "hours",
+              "inclusive": false
+            }
+          }
+        },
+        {
+          "cell": "C31",
+          "text": "\"Yellow skin\" = \"TRUE\"",
+          "label": "Yellow skin",
+          "op": "=",
+          "element": "CHE.B19S2.DE01",
+          "elementLabel": "Yellow skin",
+          "type": "boolean",
+          "value": true
+        }
+      ],
+      "outputCell": "G30",
+      "outputText": "Identify \"Classification\" = \"CHE.B23.DE90 – Severe jaundice\"",
+      "outputs": [
+        {
+          "role": "classification",
+          "codeAsWritten": "CHE.B23.DE90",
+          "label": "Severe jaundice",
+          "code": "CHE.B23.DE90"
+        }
+      ],
+      "action": "Complete \"Treatment\" for age <2 months",
+      "annotation": "Health worker to use the proposed treatment to treat the child. In case of severe classifications, the child is to be referred to a nearby hospital.",
+      "reference": "https://www.who.int/publications/i/item/9789241516365"
+    },
+    {
+      "id": "CHE.DT.02.CL23",
+      "row": 32,
+      "conditions": [
+        {
+          "cell": "B32",
+          "text": "\"Age\" = \"<2 months\"",
+          "label": "Age",
+          "op": "=",
+          "element": "CHE.A.DE07",
+          "type": "age",
+          "band": {
+            "high": {
+              "value": 2,
+              "unit": "months",
+              "inclusive": false
+            }
+          }
+        },
+        {
+          "cell": "C32",
+          "text": "\"Yellow palms or yellow soles\" = \"TRUE\"",
+          "label": "Yellow palms or yellow soles",
+          "op": "=",
+          "element": "CHE.B19S2.DE02",
+          "elementLabel": "Yellow palms or yellow soles",
+          "type": "boolean",
+          "value": true
+        }
+      ],
+      "outputCell": "G30",
+      "outputText": "Identify \"Classification\" = \"CHE.B23.DE90 – Severe jaundice\"",
+      "outputs": [
+        {
+          "role": "classification",
+          "codeAsWritten": "CHE.B23.DE90",
+          "label": "Severe jaundice",
+          "code": "CHE.B23.DE90"
+        }
+      ],
+      "action": "Complete \"Treatment\" for age <2 months",
+      "annotation": "Health worker to use the proposed treatment to treat the child. In case of severe classifications, the child is to be referred to a nearby hospital.",
+      "reference": "https://www.who.int/publications/i/item/9789241516365"
+    },
+    {
+      "id": "CHE.DT.02.CL24",
+      "row": 33,
+      "conditions": [
+        {
+          "cell": "B33",
+          "text": "\"Age\" = \"≥24 hours to <21 days\"",
+          "label": "Age",
+          "op": "=",
+          "element": "CHE.A.DE07",
+          "type": "age",
+          "band": {
+            "low": {
+              "value": 24,
+              "unit": "hours",
+              "inclusive": true
+            },
+            "high": {
+              "value": 21,
+              "unit": "days",
+              "inclusive": false
+            }
+          }
+        },
+        {
+          "cell": "C33",
+          "text": "\"Yellow skin\" = \"TRUE\"",
+          "label": "Yellow skin",
+          "op": "=",
+          "element": "CHE.B19S2.DE01",
+          "elementLabel": "Yellow skin",
+          "type": "boolean",
+          "value": true
+        },
+        {
+          "cell": "D33",
+          "text": "\"Yellow palms or yellow soles\" = \"FALSE\"",
+          "label": "Yellow palms or yellow soles",
+          "op": "=",
+          "element": "CHE.B19S2.DE02",
+          "elementLabel": "Yellow palms or yellow soles",
+          "type": "boolean",
+          "value": false
+        },
+        {
+          "cell": "E33",
+          "text": "\"When did the jaundice first appear?\" = \"24 hours or more after birth\"",
+          "label": "When did the jaundice first appear?",
+          "op": "=",
+          "element": "CHE.B19S2.DE04",
+          "elementLabel": "When did the jaundice first appear?",
+          "type": "coding",
+          "value": {
+            "code": "CHE.B19S2.DE06",
+            "display": "24 hours or more after birth"
+          }
+        }
+      ],
+      "outputCell": "G33",
+      "outputText": "Identify \"Classification\" = \"CHE.B23.DE9 – Jaundice\"",
+      "outputs": [
+        {
+          "role": "classification",
+          "codeAsWritten": "CHE.B23.DE9",
+          "label": "Jaundice",
+          "code": "CHE.B23.DE91"
+        }
+      ],
+      "action": "Complete \"Treatment\" for age <2 months",
+      "annotation": "Health worker to use the proposed treatment to treat the child. Explain the caregiver about the medication, other treatment and advise the follow-up.",
+      "reference": "https://www.who.int/publications/i/item/9789241516365"
+    },
+    {
+      "id": "CHE.DT.02.CL25",
+      "row": 34,
+      "conditions": [
+        {
+          "cell": "B34",
+          "text": "\"Age\" = \"≥24 hours to <21 days\"",
+          "label": "Age",
+          "op": "=",
+          "element": "CHE.A.DE07",
+          "type": "age",
+          "band": {
+            "low": {
+              "value": 24,
+              "unit": "hours",
+              "inclusive": true
+            },
+            "high": {
+              "value": 21,
+              "unit": "days",
+              "inclusive": false
+            }
+          },
+          "mergedFrom": "B33"
+        },
+        {
+          "cell": "C34",
+          "text": "\"Yellow skin\" = \"TRUE\"",
+          "label": "Yellow skin",
+          "op": "=",
+          "element": "CHE.B19S2.DE01",
+          "elementLabel": "Yellow skin",
+          "type": "boolean",
+          "value": true,
+          "mergedFrom": "C33"
+        },
+        {
+          "cell": "D34",
+          "text": "\"Yellow palms or yellow soles\" = \"FALSE\"",
+          "label": "Yellow palms or yellow soles",
+          "op": "=",
+          "element": "CHE.B19S2.DE02",
+          "elementLabel": "Yellow palms or yellow soles",
+          "type": "boolean",
+          "value": false,
+          "mergedFrom": "D33"
+        },
+        {
+          "cell": "E34",
+          "text": "\"When did the jaundice first appear?\" = \"Unknown when jaundice first appeared\"",
+          "label": "When did the jaundice first appear?",
+          "op": "=",
+          "element": "CHE.B19S2.DE04",
+          "elementLabel": "When did the jaundice first appear?",
+          "type": "coding",
+          "value": {
+            "code": "CHE.B19S2.DE07",
+            "display": "Unknown when jaundice first appeared"
+          }
+        }
+      ],
+      "outputCell": "G33",
+      "outputText": "Identify \"Classification\" = \"CHE.B23.DE9 – Jaundice\"",
+      "outputs": [
+        {
+          "role": "classification",
+          "codeAsWritten": "CHE.B23.DE9",
+          "label": "Jaundice",
+          "code": "CHE.B23.DE91"
+        }
+      ],
+      "action": "Complete \"Treatment\" for age <2 months",
+      "annotation": "Health worker to use the proposed treatment to treat the child. Explain the caregiver about the medication, other treatment and advise the follow-up.",
+      "reference": "https://www.who.int/publications/i/item/9789241516365"
+    },
+    {
+      "id": "CHE.DT.02.CL26",
+      "row": 35,
+      "conditions": [
+        {
+          "cell": "B35",
+          "text": "\"Age\" = \"≥21 days\"",
+          "label": "Age",
+          "op": "=",
+          "element": "CHE.A.DE07",
+          "type": "age",
+          "band": {
+            "low": {
+              "value": 21,
+              "unit": "days",
+              "inclusive": true
+            }
+          }
+        },
+        {
+          "cell": "C35",
+          "text": "\"Yellow skin\" = \"TRUE\"",
+          "label": "Yellow skin",
+          "op": "=",
+          "element": "CHE.B19S2.DE01",
+          "elementLabel": "Yellow skin",
+          "type": "boolean",
+          "value": true
+        },
+        {
+          "cell": "D35",
+          "text": "\"Yellow palms or yellow soles\" = \"FALSE\"",
+          "label": "Yellow palms or yellow soles",
+          "op": "=",
+          "element": "CHE.B19S2.DE02",
+          "elementLabel": "Yellow palms or yellow soles",
+          "type": "boolean",
+          "value": false
+        }
+      ],
+      "outputCell": "G35",
+      "outputText": "Identify \"Classification\" = \"CHE.B23.DE91 – Jaundice\" \nWITH\n\"Classification – Qualifier\" = \"CHE.B23.DE92 – Prolonged jaundice\"",
+      "outputs": [
+        {
+          "role": "classification",
+          "codeAsWritten": "CHE.B23.DE91",
+          "label": "Jaundice",
+          "code": "CHE.B23.DE91"
+        },
+        {
+          "role": "qualifier",
+          "codeAsWritten": "CHE.B23.DE92",
+          "label": "Prolonged jaundice",
+          "code": "CHE.B23.DE92"
+        }
+      ],
+      "action": "Complete \"Treatment\" for age <2 months",
+      "annotation": "Health worker to use the proposed treatment to treat the child. Explain the caregiver about the medication, other treatment and advise the follow-up.",
+      "reference": "https://www.who.int/publications/i/item/9789241516365"
+    },
+    {
+      "id": "CHE.DT.02.CL27",
+      "row": 36,
+      "conditions": [
+        {
+          "cell": "B36",
+          "text": "\"Age\" = \"<2 months\"",
+          "label": "Age",
+          "op": "=",
+          "element": "CHE.A.DE07",
+          "type": "age",
+          "band": {
+            "high": {
+              "value": 2,
+              "unit": "months",
+              "inclusive": false
+            }
+          }
+        },
+        {
+          "cell": "C36",
+          "text": "\"Yellow skin\" = \"FALSE\"",
+          "label": "Yellow skin",
+          "op": "=",
+          "element": "CHE.B19S2.DE01",
+          "elementLabel": "Yellow skin",
+          "type": "boolean",
+          "value": false
+        },
+        {
+          "cell": "D36",
+          "text": "\"Yellow palms or yellow soles\" = \"FALSE\"",
+          "label": "Yellow palms or yellow soles",
+          "op": "=",
+          "element": "CHE.B19S2.DE02",
+          "elementLabel": "Yellow palms or yellow soles",
+          "type": "boolean",
+          "value": false
+        }
+      ],
+      "outputCell": "G36",
+      "outputText": "Identify \"Classification\" = \"CHE.B23.DE92 – No jaundice\"",
+      "outputs": [
+        {
+          "role": "classification",
+          "codeAsWritten": "CHE.B23.DE92",
+          "label": "No jaundice",
+          "code": "CHE.B23.DE93"
+        }
+      ],
+      "action": "Complete \"Treatment\" for age <2 months",
+      "annotation": "Health worker to use the proposed treatment to treat the child. Explain the caregiver about the medication, other treatment and advise the follow-up.",
+      "reference": "https://www.who.int/publications/i/item/9789241516365"
+    }
+  ]
+}
