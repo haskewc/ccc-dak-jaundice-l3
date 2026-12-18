@@ -1,3 +1,9 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Try the WHO CCC DAK young-infant jaundice rules as generated CQL, see which DAK row fires, and how the logic was built and checked.">
 <title>Jaundice Rule Check</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,6 +46,10 @@
   color-scheme: dark; }
 
 * { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+[hidden] { display: none !important; }
+img { max-width: 100%; }
 body { background: var(--paper); color: var(--ink); font: 400 1rem/1.6 var(--f-body); }
 .wrap { max-width: 72rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 2.5rem 4rem; display: grid; gap: 3.5rem; }
 h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.15; }
@@ -143,6 +153,8 @@ footer .links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; }
   .band, .verdict { transition: background-color .2s, border-color .2s; }
 }
 </style>
+</head>
+<body>
 
 <div class="wrap">
   <header>
@@ -429,3 +441,5 @@ $("ageRange").addEventListener("input", e => {
 $("birthTime").addEventListener("change", e => { state.bt = e.target.checked; render(); });
 render();
 </script>
+</body>
+</html>

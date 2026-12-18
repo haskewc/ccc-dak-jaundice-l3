@@ -4,6 +4,8 @@ One decision table from the WHO SMART Guidelines **Clinical Care in Crisis (CCC)
 executable CQL and a FHIR R4 PlanDefinition, checked against the source, and compared with the
 published CCC L3 implementation guide.
 
+**Try it:** <https://haskewc.github.io/ccc-dak-jaundice-l3/>. An interactive page where you set a baby's age and signs and see which DAK rule fires, with how the logic was built and checked. Source: [`docs/index.html`](docs/index.html).
+
 ## The problem
 
 A DAK (L2) states decision logic as spreadsheet rows: IF these inputs, THEN this classification. The
