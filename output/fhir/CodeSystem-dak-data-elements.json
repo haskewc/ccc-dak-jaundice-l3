@@ -1,0 +1,59 @@
+{
+  "resourceType": "CodeSystem",
+  "id": "dak-data-elements",
+  "text": {
+    "status": "generated",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>CCC DAK v1.0.0 data element IDs used by the young-infant jaundice logic: CHE.B19S2.DE01 Yellow skin; CHE.B19S2.DE02 Yellow palms or yellow soles; CHE.B19S2.DE04 When did the jaundice first appear?; CHE.B19S2.DE05 Within less than 24 hours of birth; CHE.B19S2.DE06 24 hours or more after birth; CHE.B19S2.DE07 Unknown when jaundice first appeared; CHE.B23.DE90 Severe jaundice; CHE.B23.DE91 Jaundice; CHE.B23.DE92 Prolonged jaundice; CHE.B23.DE93 No jaundice.</p></div>"
+  },
+  "url": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+  "version": "0.1.0",
+  "name": "CCCDAKDataElements",
+  "title": "CCC DAK data elements (jaundice subset)",
+  "status": "draft",
+  "experimental": true,
+  "description": "Data element IDs from the WHO CCC DAK v1.0.0 core data dictionary, limited to the codes this jaundice logic uses. The DAK does not publish a FHIR CodeSystem.",
+  "caseSensitive": true,
+  "content": "fragment",
+  "concept": [
+    {
+      "code": "CHE.B19S2.DE01",
+      "display": "Yellow skin"
+    },
+    {
+      "code": "CHE.B19S2.DE02",
+      "display": "Yellow palms or yellow soles"
+    },
+    {
+      "code": "CHE.B19S2.DE04",
+      "display": "When did the jaundice first appear?"
+    },
+    {
+      "code": "CHE.B19S2.DE05",
+      "display": "Within less than 24 hours of birth"
+    },
+    {
+      "code": "CHE.B19S2.DE06",
+      "display": "24 hours or more after birth"
+    },
+    {
+      "code": "CHE.B19S2.DE07",
+      "display": "Unknown when jaundice first appeared"
+    },
+    {
+      "code": "CHE.B23.DE90",
+      "display": "Severe jaundice"
+    },
+    {
+      "code": "CHE.B23.DE91",
+      "display": "Jaundice"
+    },
+    {
+      "code": "CHE.B23.DE92",
+      "display": "Prolonged jaundice"
+    },
+    {
+      "code": "CHE.B23.DE93",
+      "display": "No jaundice"
+    }
+  ]
+}

@@ -25,8 +25,9 @@ TABLE = json.loads((ROOT / "build/decision-table.json").read_text())
 
 LIB_NAME = "CCCYoungInfantJaundice"
 VERSION = "0.1.0"
-CANONICAL = "http://example.org/ccc-dak-jaundice"  # placeholder: not a WHO canonical
-CODESYSTEM = "http://example.org/ccc-dak-jaundice/CodeSystem/dak-data-elements"
+# This project's own canonical base (not a WHO canonical; the DAK publishes no FHIR CodeSystem).
+CANONICAL = "https://haskewc.github.io/ccc-dak-jaundice-l3"
+CODESYSTEM = f"{CANONICAL}/CodeSystem/dak-data-elements"
 BIRTH_TIME_EXT = "http://hl7.org/fhir/StructureDefinition/patient-birthTime"
 OBS_STATUSES = "{'final', 'amended', 'corrected', 'preliminary'}"
 
@@ -172,6 +173,35 @@ def build_cql():
 
 # ---------------------------------------------------------------- FHIR resources
 
+def narrative(*paras):
+    esc = lambda t: t.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
+    body = "".join(f"<p>{esc(p)}</p>" for p in paras)
+    return {"status": "generated", "div": f'<div xmlns="http://www.w3.org/1999/xhtml">{body}</div>'}
+
+
+def build_codesystem():
+    concepts = [{"code": de, "display": e["label"]} for de, e in sorted(elements.items())]
+    concepts += [{"code": c, "display": d} for c, d in sorted(answer_codes.items())]
+    concepts += [{"code": c, "display": o["label"]} for c, o in sorted(output_codes.items())]
+    return {
+        "resourceType": "CodeSystem",
+        "id": "dak-data-elements",
+        "text": narrative("CCC DAK v1.0.0 data element IDs used by the young-infant jaundice logic: "
+                          + "; ".join(f"{c['code']} {c['display']}" for c in concepts) + "."),
+        "url": CODESYSTEM,
+        "version": VERSION,
+        "name": "CCCDAKDataElements",
+        "title": "CCC DAK data elements (jaundice subset)",
+        "status": "draft",
+        "experimental": True,
+        "description": "Data element IDs from the WHO CCC DAK v1.0.0 core data dictionary, limited to the "
+                       "codes this jaundice logic uses. The DAK does not publish a FHIR CodeSystem.",
+        "caseSensitive": True,
+        "content": "fragment",
+        "concept": concepts,
+    }
+
+
 def build_library(cql_text):
     content = [{"contentType": "text/cql", "data": base64.b64encode(cql_text.encode()).decode()}]
     elm = ROOT / f"output/elm/{LIB_NAME}.json"
@@ -181,6 +211,9 @@ def build_library(cql_text):
     return {
         "resourceType": "Library",
         "id": LIB_NAME,
+        "text": narrative(f"CQL library {LIB_NAME} {VERSION}: jaundice classification for young infants "
+                          "(<2 months), generated from WHO CCC DAK v1.0.0 decision table CHE.DT.02, rules CL21-CL27.",
+                          "Content: CQL source and compiled ELM."),
         "url": f"{CANONICAL}/Library/{LIB_NAME}",
         "version": VERSION,
         "name": LIB_NAME,
@@ -232,6 +265,9 @@ def build_plandefinition():
     return {
         "resourceType": "PlanDefinition",
         "id": LIB_NAME,
+        "text": narrative(f"ECA rule for {TABLE['decisionId']} {TABLE['businessRule']} (jaundice, rules CL21-CL27).",
+                          "When the infant is under 2 months, show each classification whose CQL condition is true: "
+                          + "; ".join(f"{c} {o['label']}" for c, o in sorted(output_codes.items())) + "."),
         "url": f"{CANONICAL}/PlanDefinition/{LIB_NAME}",
         "version": VERSION,
         "name": LIB_NAME,
@@ -264,10 +300,10 @@ def main():
     (ROOT / "output/cql").mkdir(parents=True, exist_ok=True)
     (ROOT / "output/fhir").mkdir(parents=True, exist_ok=True)
     (ROOT / f"output/cql/{LIB_NAME}.cql").write_text(cql)
-    for res in (build_library(cql), build_plandefinition()):
+    for res in (build_library(cql), build_plandefinition(), build_codesystem()):
         path = ROOT / f"output/fhir/{res['resourceType']}-{res['id']}.json"
         path.write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n")
-    print(f"wrote output/cql/{LIB_NAME}.cql ({cql.count(chr(10))} lines), Library, PlanDefinition")
+    print(f"wrote output/cql/{LIB_NAME}.cql ({cql.count(chr(10))} lines), Library, PlanDefinition, CodeSystem")
 
 
 if __name__ == "__main__":

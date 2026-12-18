@@ -1,7 +1,11 @@
 {
   "resourceType": "PlanDefinition",
   "id": "CCCYoungInfantJaundice",
-  "url": "http://example.org/ccc-dak-jaundice/PlanDefinition/CCCYoungInfantJaundice",
+  "text": {
+    "status": "generated",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>ECA rule for CHE.DT.02 Classify – Young infant (jaundice, rules CL21-CL27).</p><p>When the infant is under 2 months, show each classification whose CQL condition is true: CHE.B23.DE90 Severe jaundice; CHE.B23.DE91 Jaundice; CHE.B23.DE92 Prolonged jaundice; CHE.B23.DE93 No jaundice.</p></div>"
+  },
+  "url": "https://haskewc.github.io/ccc-dak-jaundice-l3/PlanDefinition/CCCYoungInfantJaundice",
   "version": "0.1.0",
   "name": "CCCYoungInfantJaundice",
   "title": "CHE.DT.02 Classify – Young infant - jaundice",
@@ -28,7 +32,7 @@
     }
   ],
   "library": [
-    "http://example.org/ccc-dak-jaundice/Library/CCCYoungInfantJaundice"
+    "https://haskewc.github.io/ccc-dak-jaundice-l3/Library/CCCYoungInfantJaundice"
   ],
   "action": [
     {
@@ -62,7 +66,7 @@
             {
               "coding": [
                 {
-                  "system": "http://example.org/ccc-dak-jaundice/CodeSystem/dak-data-elements",
+                  "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
                   "code": "CHE.B23.DE90",
                   "display": "Severe jaundice"
                 }
@@ -96,7 +100,7 @@
             {
               "coding": [
                 {
-                  "system": "http://example.org/ccc-dak-jaundice/CodeSystem/dak-data-elements",
+                  "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
                   "code": "CHE.B23.DE91",
                   "display": "Jaundice"
                 }
@@ -130,7 +134,7 @@
             {
               "coding": [
                 {
-                  "system": "http://example.org/ccc-dak-jaundice/CodeSystem/dak-data-elements",
+                  "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
                   "code": "CHE.B23.DE92",
                   "display": "Prolonged jaundice"
                 }
@@ -164,7 +168,7 @@
             {
               "coding": [
                 {
-                  "system": "http://example.org/ccc-dak-jaundice/CodeSystem/dak-data-elements",
+                  "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
                   "code": "CHE.B23.DE93",
                   "display": "No jaundice"
                 }

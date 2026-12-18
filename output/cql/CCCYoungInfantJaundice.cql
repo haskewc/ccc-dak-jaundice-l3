@@ -12,7 +12,7 @@ using FHIR version '4.0.1'
 
 include FHIRHelpers version '4.0.1' called FHIRHelpers
 
-codesystem "DAK data elements": 'http://example.org/ccc-dak-jaundice/CodeSystem/dak-data-elements'
+codesystem "DAK data elements": 'https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements'
 
 code "CHE.B19S2.DE01 Yellow skin": 'CHE.B19S2.DE01' from "DAK data elements" display 'Yellow skin'
 code "CHE.B19S2.DE02 Yellow palms or yellow soles": 'CHE.B19S2.DE02' from "DAK data elements" display 'Yellow palms or yellow soles'

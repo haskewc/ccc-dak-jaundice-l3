@@ -129,10 +129,10 @@
    "def": [
     {
      "localId": "210",
-     "locator": "15:1-15:98",
+     "locator": "15:1-15:108",
      "resultTypeName": "{urn:hl7-org:elm-types:r1}CodeSystem",
      "name": "DAK data elements",
-     "id": "http://example.org/ccc-dak-jaundice/CodeSystem/dak-data-elements",
+     "id": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
      "accessLevel": "Public",
      "annotation": [
       {
@@ -147,7 +147,7 @@
            "codesystem ",
            "\"DAK data elements\"",
            ": ",
-           "'http://example.org/ccc-dak-jaundice/CodeSystem/dak-data-elements'"
+           "'https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements'"
           ]
          }
         ]

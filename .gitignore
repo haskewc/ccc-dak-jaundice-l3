@@ -6,3 +6,4 @@ build/actual.json
 compare/l3-elm/
 output/elm/FHIRHelpers.json
 .DS_Store
+.cache/

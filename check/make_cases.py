@@ -16,7 +16,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 TABLE = json.loads((ROOT / "build/decision-table.json").read_text())
 NOW = datetime(2026, 12, 18, 12, 0, tzinfo=timezone.utc)  # fixed evaluation time, passed to the engine
-CODESYSTEM = "http://example.org/ccc-dak-jaundice/CodeSystem/dak-data-elements"
+CODESYSTEM = "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements"
 BIRTH_TIME_EXT = "http://hl7.org/fhir/StructureDefinition/patient-birthTime"
 
 

@@ -30,7 +30,9 @@ with a qualifier.
 DAK xlsx ──extract.py──▶ build/decision-table.json ──generate.py──▶ output/cql/*.cql
    │                     (+ build/source-findings.json)              output/fhir/Library-*.json (CQL + ELM)
    └─ data dictionary ─┘                                             output/fhir/PlanDefinition-*.json
+                                                                     output/fhir/CodeSystem-*.json
                                                                           │
+scripts/validate.sh ── HL7 FHIR validator 7.0.8 (R4) on output/fhir ──────────────▶ check/VALIDATION.txt
 check/make_cases.py ── 475 synthetic infants + expected result ──▶ cql-execution ──▶ check/REPORT.md
 compare/            ── L3 CQL compiled; L3 logic scored on the same cases ─────────▶ compare/COMPARISON.md
 ```
@@ -47,7 +49,8 @@ compare/            ── L3 CQL compiled; L3 logic scored on the same cases �
    - a missing input never fires a rule;
    - the PlanDefinition is an `eca-rule` with one action per classification, whose applicability
      condition is the CQL definition, and the DAK annotation as `textEquivalent`;
-   - the Library carries the CQL and the compiled ELM.
+   - the Library carries the CQL and the compiled ELM;
+   - a CodeSystem lists the 10 DAK data element IDs the logic uses, so every code can be validated.
 3. **Check** (`check/`). Two sets of synthetic infants are generated from the extracted table. The
    first has one infant per rule, built to satisfy that rule. The second is a grid of 9 ages × yellow
    skin × palms/soles × onset, including "not recorded", with and without a time of birth. A small
@@ -59,6 +62,15 @@ compare/            ── L3 CQL compiled; L3 logic scored on the same cases �
 ## Results
 
 - **Generated CQL vs DAK table: 475 of 475 cases agree.** The CQL compiles with 0 errors and 0 warnings, and every rule fires somewhere in the grid. See [`check/REPORT.md`](check/REPORT.md).
+- **FHIR validation: 0 errors, 0 warnings** on the CodeSystem, Library and PlanDefinition (HL7 FHIR
+  validator 7.0.8, FHIR R4, terminology checked against tx.fhir.org). One information note remains: the
+  validator cannot find a definition for the FHIRHelpers library canonical, which is not part of base
+  FHIR. Output: [`check/VALIDATION.txt`](check/VALIDATION.txt).
+
+  The first run reported 7 errors, all "Example URLs are not allowed": the codes used a placeholder
+  `http://example.org` code system. There were also 2 warnings for missing narrative. Fixed by moving
+  the canonicals to this project's own base (`https://haskewc.github.io/ccc-dak-jaundice-l3`),
+  generating a real CodeSystem for the DAK codes, and adding narrative to each resource.
 - **The DAK table itself has errors** (`build/source-findings.json`):
   - CL24/25 output code `CHE.B23.DE9` does not exist; the label "Jaundice" is `DE91`.
   - CL27 output "No jaundice" is coded `CHE.B23.DE92`, which the dictionary defines as "Prolonged jaundice"; "No jaundice" is `DE93`.
@@ -94,13 +106,10 @@ compare/            ── L3 CQL compiled; L3 logic scored on the same cases �
 - **Hours.** "<24 hours" needs a time of birth. FHIR `Patient.birthDate` is a date, so the CQL reads
   the `patient-birthTime` extension (DAK `CHE.A.DE06`). Without it, age in hours is left null on
   day 0-1 instead of guessed.
-- **No DAK code system.** The DAK has data element IDs but publishes no FHIR CodeSystem. The output
-  uses a placeholder system (`http://example.org/ccc-dak-jaundice/...`). A real L3 needs the
-  canonical one.
+- **No DAK code system.** The DAK has data element IDs but publishes no FHIR CodeSystem. This repo
+  generates its own (`CodeSystem-dak-data-elements.json`, a fragment with only the codes used) under
+  this project's canonical base. A real L3 needs a WHO canonical one.
 - **Not done here:**
-  - The generated Library and PlanDefinition have **not been run through the HL7 FHIR validator**.
-    The run was not permitted in the environment used. To run it yourself:
-    `java -jar validator_cli.jar output/fhir/*.json -version 4.0.1`
   - The PlanDefinition has not been `$apply`-ed on a FHIR server. The check runs the CQL directly.
   - Only the jaundice block of one table was converted. The extractor is general for this sheet
     format, but other blocks (e.g. "Classification != ..." rules) need operators it does not yet map.
@@ -119,7 +128,13 @@ Needs Python 3, Node 18+ and Docker.
 This fetches the sources (the DAK files are checksum-pinned), starts the CQL translator container,
 extracts, generates, compiles, runs the 475 cases, writes `check/REPORT.md`, compiles the L3 CQL, and
 scores it. Committed outputs: `build/decision-table.json`, `build/source-findings.json`, `output/`,
-`check/REPORT.md`, `compare/`.
+`check/REPORT.md`, `check/VALIDATION.txt`, `compare/`.
+
+To validate the FHIR resources (downloads the ~200 MB validator once into `.cache/`):
+
+```sh
+./scripts/validate.sh
+```
 
 ## Licence
 
