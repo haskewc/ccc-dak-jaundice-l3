@@ -71,11 +71,6 @@ compare/            ── L3 CQL compiled; L3 logic scored on the same cases �
   classified exactly once. Without one, a jaundiced infant on day 0-1 whose onset is not "<24 h" falls
   through every rule. The DAK has a time-of-birth element, but the tables don't say what to do when it
   is missing.
-- **Published L3: it can't run, and as written it disagrees with the DAK.** The published Library has
-  no CQL or ELM, and its CQL source has 50 compile errors (every definition is named `"none"`). The
-  L3 was built from an Iraq XLSForm, not the DAK. It uses different classification codes: L3
-  `DE87` = Severe jaundice, but DAK `DE87` = Pneumonia. Read literally, it agrees with the DAK on 24 of
-  96 test points. Details: [`compare/COMPARISON.md`](compare/COMPARISON.md).
 
 ## What worked
 
