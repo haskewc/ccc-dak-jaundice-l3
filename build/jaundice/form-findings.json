@@ -1,0 +1,22 @@
+[
+  {
+    "kind": "unparsed-conditional-logic",
+    "where": "CHE.A.DE02",
+    "text": "\"Child's identity unknown/prefer to remain anonymous\" != true"
+  },
+  {
+    "kind": "unparsed-conditional-logic",
+    "where": "CHE.A.DE04",
+    "text": "\"Child's identity unknown/prefer to remain anonymous\" != true"
+  },
+  {
+    "kind": "form-choice",
+    "where": "CHE.A.DE05",
+    "text": "Date of birth is optional in the DAK; required here because the decision tables need age"
+  },
+  {
+    "kind": "conditional-label-differs",
+    "where": "CHE.B19S2.DE04",
+    "text": "Conditional logic refers to \"Yellow palms or soles\"; the element is labelled \"Yellow palms or yellow soles\" (CHE.B19S2.DE02)"
+  }
+]

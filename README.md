@@ -7,6 +7,8 @@ compared with the published CCC L3 implementation guide.
 
 **Try it:** <https://haskewc.github.io/ccc-dak-jaundice-l3/>. An interactive page where you pick a table and describe a child. It shows which DAK rows fire, the exact FHIR Bundle an app would send, the `$apply` request, and the CarePlan that comes back. It also explains how CQL and PlanDefinitions divide the work. Source: [`docs/index.html`](docs/index.html).
 
+**Consultation emulator:** <https://haskewc.github.io/ccc-dak-jaundice-l3/emulator.html>. A tablet app of the kind a health worker would use during a consultation, built from the same DAK artefacts. A panel beside it shows what happens behind each tap. See [the emulator section](#consultation-emulator) below.
+
 ## The problem
 
 A DAK (L2) states decision logic as spreadsheet rows: IF these inputs, THEN this classification. The
@@ -54,7 +56,8 @@ DAK xlsx ─extract.py─▶ build/<key>/decision-table.json ─generate.py─�
 check/make_cases.py ─ test children (FHIR Bundles) + expected result ─┬▶ cql-execution ─▶ check/REPORT-<key>.md
                                                                       └▶ HAPI FHIR $apply ─▶ check/APPLY.md
 scripts/validate.sh ─ HL7 FHIR validator 7.0.8 (R4) ─▶ check/VALIDATION.txt
-scripts/build_site.py ─▶ docs/data/<key>.json ─▶ docs/index.html (GitHub Pages)
+scripts/questionnaire.py ─ data dictionary ─▶ output/fhir/Questionnaire-<Lib>.json (the consultation form)
+scripts/build_site.py ─▶ docs/data/ (+ slim ELM) ─▶ docs/index.html, docs/emulator.html (GitHub Pages)
 compare/ ─ L3 CQL compiled; L3 jaundice logic scored on the same cases ─▶ compare/COMPARISON.md
 ```
 
@@ -98,8 +101,8 @@ Reports: [`check/REPORT-jaundice.md`](check/REPORT-jaundice.md), [`check/REPORT-
 [`check/APPLY.md`](check/APPLY.md). The recorded server requests and responses for one test child
 per rule are in `build/<key>/apply.json` and on the page.
 
-- **FHIR validation: 0 errors, 0 warnings** on the CodeSystem, both Libraries and both
-  PlanDefinitions. This used HL7 FHIR validator 7.0.8 on FHIR R4, with terminology checked against
+- **FHIR validation: 0 errors, 0 warnings** on the CodeSystem, both Libraries, both
+  PlanDefinitions and both Questionnaires. This used HL7 FHIR validator 7.0.8 on FHIR R4, with terminology checked against
   tx.fhir.org. One information note remains: the validator cannot find a definition for the
   FHIRHelpers library canonical, which is not part of base FHIR. Output:
   [`check/VALIDATION.txt`](check/VALIDATION.txt).
@@ -129,6 +132,118 @@ per rule are in `build/<key>/apply.json` and on the page.
   - Mastoiditis and Chronic ear infection, because of the CL173/CL174 difference above;
   - Acute and Chronic ear infection, when the two duration questions disagree. The rules use both
     "Pus seen draining from the ear for how long?" (a sign) and "Ear discharge for how long?" (a symptom).
+
+## Consultation emulator
+
+[`docs/emulator.html`](docs/emulator.html) shows how the artefacts behave in use. On the left is a
+tablet (or phone) app taking a health worker through a consultation. On the right:
+
+- **Where things happen:** an architecture map with three lanes (design time, the tablet, the server).
+  Each box lights up and counts the events it handles.
+- **What just happened:** a timeline, grouped by consultation stage.
+- **Inspector:** the exact FHIR JSON for each event, or the value of every CQL definition.
+- **Where data is checked:** six validation checkpoints, which light up as the consultation reaches
+  them.
+
+### The form comes from the DAK
+
+`scripts/questionnaire.py` builds an SDC **Questionnaire** per table from the DAK core data
+dictionary (`output/fhir/Questionnaire-*.json`). It takes:
+
+- the question wording and help text;
+- the answer options, with their DAK codes;
+- the required/optional/conditional flags;
+- the dictionary's "Conditional logic", which becomes `enableWhen`. Age conditions use hidden age
+  items for the DAK's calculated element `CHE.A.DE07`.
+- the name validation rule, which becomes a regex.
+
+The app renders this Questionnaire and does not hard-code any question. The Questionnaire also marks
+how answers become FHIR resources:
+- registration fields go into **Patient** (definition-based extraction);
+- each clinical answer becomes an **Observation** coded with its DAK data element ID
+  (observation-based extraction).
+
+Those Observations are exactly what the CQL reads.
+
+### A consultation, step by step
+
+1. **Answer entered.** The form engine (SDC) checks it: required, type, allowed options, regex. It
+   updates the in-memory QuestionnaireResponse, and shows or hides dependent questions (`enableWhen`).
+   Nothing is saved yet.
+2. **Screen saved.** The QuestionnaireResponse is checked against the Questionnaire. The answers are
+   extracted to Patient/Encounter or Observations and written to the on-device FHIR store, with a
+   change queued for sync. In on-tablet mode the CQL then re-runs in the background as a preview, so
+   you can watch rules move from "unknown" (missing data) to true/false.
+3. **Classification.** The PlanDefinition is applied, and **where depends on the setting**:
+   - **On the tablet** (the Android FHIR SDK pattern): the workflow library applies it to the local
+     data. This works offline.
+   - **On the server:** the tablet must first sync, then call `PlanDefinition/$apply` over the
+     network. Offline, classification fails.
+
+   Either way, the CQL decides which actions hold and a CarePlan (with a RequestGroup) comes back.
+4. **Confirmation.** Each confirmed classification becomes a **Condition**, coded with its DAK
+   classification code, with the Observations as evidence. The CarePlan is stored.
+5. **Finish.** The Encounter is closed and the queued changes go to the server as one transaction
+   Bundle. The server validates and stores them. Offline, they wait on the tablet until "Sync now".
+
+### Is the FHIR server the Android FHIR SDK?
+
+No. They are different pieces, and the emulator shows both:
+
+- **Android FHIR SDK (on the device):**
+  - the form engine is its *SDC library*;
+  - the local FHIR store is its *FHIR Engine*, a database on the tablet;
+  - its *workflow library* runs CQL and `PlanDefinition/$apply` on the device;
+  - it syncs to a server when it can.
+- **FHIR server (e.g. HAPI FHIR):** the shared record that devices sync to. With its clinical
+  reasoning module it can also run `$apply`. The repository's tests used a HAPI FHIR server
+  (`check/apply.py`, 2,912 test children). The emulator's tablet path was not tested on an Android
+  device.
+
+### What is real and what is simulated
+
+- **Real:**
+  - the Questionnaires, CQL (compiled ELM), PlanDefinitions and CodeSystem are the generated
+    artefacts;
+  - the CQL runs in the page using `cql-execution` 3.3.2 and `cql-exec-fhir` 2.1.6, bundled into
+    `docs/vendor/cql-engine.js` from `check/engine-entry.cjs`;
+  - in the browser, that engine gives the expected classification for all 2,912 test children.
+- **Simulated in memory:** the device store, the network and the server. Real HAPI FHIR `$apply` runs
+  are in `check/APPLY.md`; the emulator builds its CarePlans in the same shape.
+
+### Checks
+
+- **All 10 example consultations end with the expected classification and finish synced.** This was
+  tested by driving the page in headless Chromium. The test also covered server mode offline
+  (classification refused), server mode online, and tablet mode offline (classified, changes queued).
+- **All 7 generated resources validate with 0 errors and 0 warnings:** both Questionnaires (with SDC
+  3.0.0 loaded), the CodeSystem, both Libraries and both PlanDefinitions.
+- **The resources the emulator creates were validated too** ([`check/EMULATOR-VALIDATION.txt`](check/EMULATOR-VALIDATION.txt)):
+  - Patient, Encounter, Observations, Conditions and the QuestionnaireResponse (checked against its
+    Questionnaire) have 0 errors. The only warnings are best-practice ones: no narrative, no
+    Observation performer.
+  - **The CarePlan fails FHIR invariant rqg-1** ("must have resource or action but not both"). This is
+    the same shape HAPI's `$apply` returns. The PlanDefinition's classification actions have no
+    ActivityDefinition, so the RequestGroup's leaf actions carry neither a resource nor sub-actions.
+    The emulator shows it as a warning at the server-validation checkpoint. The proper fix is an
+    ActivityDefinition per classification, so `$apply` creates a resource for each action.
+  - The CPG extension `$apply` adds was not recognised because the CPG implementation guide was not
+    loaded for this check.
+
+### More DAK findings from building the form
+
+These are in `build/<key>/form-findings.json`:
+- The jaundice onset question's conditional logic refers to "Yellow palms or soles". The element is
+  "Yellow palms or yellow soles".
+- "Pus seen draining from the ear for how long?" lists the option "Fewer than 14 days", but that
+  option's own row is labelled "Less than 14 days".
+- The Symptoms option "Fever reported" has no row of its own in the dictionary.
+- The dictionary's conditional logic resolves one earlier finding. "Pus seen draining… for how long?"
+  is only asked when the caregiver did **not** report ear discharge, so in a real form the two
+  duration questions cannot both be answered. The "Acute + Chronic" double classification therefore
+  cannot occur, but "Mastoiditis + Chronic" still can (example "DAK edge case" in the emulator).
+- Date of birth is optional in the DAK. The emulator requires it, because the decision tables need
+  age; the DAK's estimated-age alternative is not modelled.
 
 ## What worked
 
@@ -189,7 +304,7 @@ Needs Python 3, Node 18+ and Docker.
 - extracts, generates and compiles both tables;
 - runs every test child through the CQL engine and through `$apply`;
 - compiles and scores the L3;
-- rebuilds `docs/data/`.
+- rebuilds `docs/data/` and the browser CQL engine (`docs/vendor/cql-engine.js`).
 
 Committed outputs: `build/<key>/decision-table.json`, `build/<key>/source-findings.json`,
 `build/<key>/apply.json`, `output/`, `check/*.md`, `check/VALIDATION.txt`, `compare/`, `docs/`.

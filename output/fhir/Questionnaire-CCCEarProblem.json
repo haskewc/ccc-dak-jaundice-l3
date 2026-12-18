@@ -1,0 +1,737 @@
+{
+  "resourceType": "Questionnaire",
+  "id": "CCCEarProblem",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-extr-defn",
+      "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-extr-obsn"
+    ]
+  },
+  "text": {
+    "status": "generated",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Consultation form for Ear problem (2 to 59 months), built from the WHO CCC DAK v1.0.0 core data dictionary: Register the child; Ask about symptoms; Ask about the ear problem; Look and feel: the ear.</p></div>"
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-itemExtractionContext",
+      "valueExpression": {
+        "language": "application/x-fhir-query",
+        "expression": "Patient"
+      }
+    }
+  ],
+  "url": "https://haskewc.github.io/ccc-dak-jaundice-l3/Questionnaire/CCCEarProblem",
+  "version": "0.1.0",
+  "name": "CCCEarProblem",
+  "title": "Ear problem consultation (2 to 59 months)",
+  "status": "draft",
+  "experimental": true,
+  "subjectType": [
+    "Patient"
+  ],
+  "description": "Questions for CHE.DT.01 Ear problem, from the CCC DAK data dictionary. Answers become Observations coded with DAK data element IDs, the input to PlanDefinition/CCCEarProblem. Each top-level group is one screen of the consultation.",
+  "item": [
+    {
+      "linkId": "page-1",
+      "text": "Register the child",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "CHE.A.DE02",
+          "code": [
+            {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.A.DE02",
+              "display": "First name"
+            }
+          ],
+          "text": "First name",
+          "type": "string",
+          "required": true,
+          "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.name.given",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/regex",
+              "valueString": "^[\\p{L} .\\-]+$"
+            }
+          ],
+          "item": [
+            {
+              "linkId": "CHE.A.DE02.help",
+              "text": "Child's first name",
+              "type": "display",
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "help"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "CHE.A.DE04",
+          "code": [
+            {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.A.DE04",
+              "display": "Last name"
+            }
+          ],
+          "text": "Last name",
+          "type": "string",
+          "required": true,
+          "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.name.family",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/regex",
+              "valueString": "^[\\p{L} .\\-]+$"
+            }
+          ],
+          "item": [
+            {
+              "linkId": "CHE.A.DE04.help",
+              "text": "Child's family name or last name",
+              "type": "display",
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "help"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "CHE.A.DE16",
+          "code": [
+            {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.A.DE16",
+              "display": "Sex"
+            }
+          ],
+          "text": "Sex",
+          "type": "choice",
+          "required": true,
+          "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.gender",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+                "code": "CHE.A.DE17",
+                "display": "Female"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+                "code": "CHE.A.DE18",
+                "display": "Male"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+                "code": "CHE.A.DE19",
+                "display": "Not specified"
+              }
+            }
+          ],
+          "item": [
+            {
+              "linkId": "CHE.A.DE16.help",
+              "text": "Sex of the child",
+              "type": "display",
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "help"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "CHE.A.DE05",
+          "code": [
+            {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.A.DE05",
+              "display": "Date of birth"
+            }
+          ],
+          "text": "Date of birth",
+          "type": "date",
+          "required": true,
+          "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.birthDate",
+          "item": [
+            {
+              "linkId": "CHE.A.DE05.help",
+              "text": "Child's date of birth, if known",
+              "type": "display",
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "help"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "CHE.A.DE07.hours",
+          "code": [
+            {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.A.DE07",
+              "display": "Age"
+            }
+          ],
+          "text": "Age in hours (calculated by the app from date and time of birth)",
+          "type": "integer",
+          "readOnly": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
+              "valueBoolean": true
+            }
+          ]
+        },
+        {
+          "linkId": "CHE.A.DE07.days",
+          "code": [
+            {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.A.DE07",
+              "display": "Age"
+            }
+          ],
+          "text": "Age in days (calculated by the app from date and time of birth)",
+          "type": "integer",
+          "readOnly": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
+              "valueBoolean": true
+            }
+          ]
+        },
+        {
+          "linkId": "CHE.A.DE06",
+          "code": [
+            {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.A.DE06",
+              "display": "Time of birth"
+            }
+          ],
+          "text": "Time of birth",
+          "type": "time",
+          "required": true,
+          "enableWhen": [
+            {
+              "question": "CHE.A.DE07.days",
+              "operator": "<=",
+              "answerInteger": 1
+            }
+          ],
+          "item": [
+            {
+              "linkId": "CHE.A.DE06.help",
+              "text": "Child's time of birth (if <1 day old)",
+              "type": "display",
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "help"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "page-2",
+      "text": "Ask about symptoms",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "CHE.B10S1.DE05",
+          "code": [
+            {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.B10S1.DE05",
+              "display": "Symptoms"
+            }
+          ],
+          "text": "Symptoms",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+              "valueBoolean": true
+            },
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+              "valueCodeableConcept": {
+                "coding": [
+                  {
+                    "system": "http://hl7.org/fhir/questionnaire-item-control",
+                    "code": "check-box"
+                  }
+                ]
+              }
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+                "code": "CHE.B10S1.DE05A",
+                "display": "Cough"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+                "code": "CHE.B10S1.DE01",
+                "display": "Difficulty breathing"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+                "code": "CHE.B11S1.DE01",
+                "display": "Diarrhoea"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+                "code": "CHE.B13S1.DE01",
+                "display": "Ear problem"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+                "code": "CHE.B14S1.DE01",
+                "display": "Eye problem"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+                "code": "CHE.B14S1.DE02",
+                "display": "Skin problem"
+              }
+            }
+          ],
+          "repeats": true,
+          "item": [
+            {
+              "linkId": "CHE.B10S1.DE05.help",
+              "text": "The symptoms that are observed/reported by the caregiver",
+              "type": "display",
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "help"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "page-3",
+      "text": "Ask about the ear problem",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "CHE.B13S1.DE02",
+          "code": [
+            {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.B13S1.DE02",
+              "display": "Ear pain"
+            }
+          ],
+          "text": "Ear pain",
+          "type": "boolean",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+              "valueBoolean": true
+            }
+          ],
+          "enableWhen": [
+            {
+              "question": "CHE.B10S1.DE05",
+              "operator": "=",
+              "answerCoding": {
+                "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+                "code": "CHE.B13S1.DE01",
+                "display": "Ear problem"
+              }
+            }
+          ],
+          "item": [
+            {
+              "linkId": "CHE.B13S1.DE02.help",
+              "text": "Ear pain can mean that the child has an ear infection. If the caregiver is not sure that the child has ear pain, ask if the child has been irritable and rubbing his ear.",
+              "type": "display",
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "help"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "CHE.B13S1.DE03",
+          "code": [
+            {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.B13S1.DE03",
+              "display": "Ear discharge"
+            }
+          ],
+          "text": "Ear discharge",
+          "type": "boolean",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+              "valueBoolean": true
+            }
+          ],
+          "enableWhen": [
+            {
+              "question": "CHE.B10S1.DE05",
+              "operator": "=",
+              "answerCoding": {
+                "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+                "code": "CHE.B13S1.DE01",
+                "display": "Ear problem"
+              }
+            }
+          ],
+          "item": [
+            {
+              "linkId": "CHE.B13S1.DE03.help",
+              "text": "The child is reported or appears to have pus discharging from the ear. Use words the caregiver understands.",
+              "type": "display",
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "help"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "CHE.B13S1.DE04",
+          "code": [
+            {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.B13S1.DE04",
+              "display": "Ear discharge for how long?"
+            }
+          ],
+          "text": "Ear discharge for how long?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+              "valueBoolean": true
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+                "code": "CHE.B13S1.DE05",
+                "display": "Less than 14 days"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+                "code": "CHE.B13S1.DE06",
+                "display": "14 days or more"
+              }
+            }
+          ],
+          "enableWhen": [
+            {
+              "question": "CHE.B13S1.DE03",
+              "operator": "=",
+              "answerBoolean": true
+            }
+          ],
+          "item": [
+            {
+              "linkId": "CHE.B13S1.DE04.help",
+              "text": "How long the child has had the discharge from the ear. \n- Less than 14 days (less than 2 weeks)\n- 14 days or more (2 weeks or more)",
+              "type": "display",
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "help"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "page-4",
+      "text": "Look and feel: the ear",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "CHE.B13S2.DE01",
+          "code": [
+            {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.B13S2.DE01",
+              "display": "Tender swelling behind the ear"
+            }
+          ],
+          "text": "Tender swelling behind the ear",
+          "type": "boolean",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+              "valueBoolean": true
+            }
+          ],
+          "enableWhen": [
+            {
+              "question": "CHE.B10S1.DE05",
+              "operator": "=",
+              "answerCoding": {
+                "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+                "code": "CHE.B13S1.DE01",
+                "display": "Ear problem"
+              }
+            }
+          ],
+          "item": [
+            {
+              "linkId": "CHE.B13S2.DE01.help",
+              "text": "If both tenderness and swelling are present, the child may have mastoiditis, a deep infection in the mastoid bone. Feel behind both ears. Compare them and decide if there is tender swelling of the mastoid bone. In infants, the swelling may be above the ear. Do not confuse this swelling of the bone with swollen lymph nodes.",
+              "type": "display",
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "help"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "CHE.B13S2.DE02",
+          "code": [
+            {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.B13S2.DE02",
+              "display": "Pus seen draining from the ear"
+            }
+          ],
+          "text": "Pus seen draining from the ear",
+          "type": "boolean",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+              "valueBoolean": true
+            }
+          ],
+          "enableWhen": [
+            {
+              "question": "CHE.B10S1.DE05",
+              "operator": "=",
+              "answerCoding": {
+                "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+                "code": "CHE.B13S1.DE01",
+                "display": "Ear problem"
+              }
+            }
+          ],
+          "item": [
+            {
+              "linkId": "CHE.B13S2.DE02.help",
+              "text": "Look inside the child’s ear to see if pus is draining. this is a sign of infection, even if the child is not feeling any pain. Draining pus is a sign of infection.",
+              "type": "display",
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "help"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "CHE.B13S2.DE03",
+          "code": [
+            {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.B13S2.DE03",
+              "display": "Pus seen draining from the ear for how long?"
+            }
+          ],
+          "text": "Pus seen draining from the ear for how long?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+              "valueBoolean": true
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+                "code": "CHE.B13S2.DE04",
+                "display": "Less than 14 days"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+                "code": "CHE.B13S2.DE05",
+                "display": "14 days or more"
+              }
+            }
+          ],
+          "enableWhen": [
+            {
+              "question": "CHE.B13S2.DE02",
+              "operator": "=",
+              "answerBoolean": true
+            },
+            {
+              "question": "CHE.B13S1.DE03",
+              "operator": "=",
+              "answerBoolean": false
+            }
+          ],
+          "enableBehavior": "all",
+          "item": [
+            {
+              "linkId": "CHE.B13S2.DE03.help",
+              "text": "How long the child has had the discharge from the ear? \n- Fewer than 14 days (fewer than 2 weeks)\n- 14 days or more (2 weeks or more)",
+              "type": "display",
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "help"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

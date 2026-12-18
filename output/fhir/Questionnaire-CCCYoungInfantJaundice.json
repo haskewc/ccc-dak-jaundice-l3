@@ -1,0 +1,461 @@
+{
+  "resourceType": "Questionnaire",
+  "id": "CCCYoungInfantJaundice",
+  "meta": {
+    "profile": [
+      "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-extr-defn",
+      "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-extr-obsn"
+    ]
+  },
+  "text": {
+    "status": "generated",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Consultation form for Jaundice (under 2 months), built from the WHO CCC DAK v1.0.0 core data dictionary: Register the child; Look for jaundice.</p></div>"
+  },
+  "extension": [
+    {
+      "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-itemExtractionContext",
+      "valueExpression": {
+        "language": "application/x-fhir-query",
+        "expression": "Patient"
+      }
+    }
+  ],
+  "url": "https://haskewc.github.io/ccc-dak-jaundice-l3/Questionnaire/CCCYoungInfantJaundice",
+  "version": "0.1.0",
+  "name": "CCCYoungInfantJaundice",
+  "title": "Jaundice consultation (under 2 months)",
+  "status": "draft",
+  "experimental": true,
+  "subjectType": [
+    "Patient"
+  ],
+  "description": "Questions for CHE.DT.02 Jaundice, from the CCC DAK data dictionary. Answers become Observations coded with DAK data element IDs, the input to PlanDefinition/CCCYoungInfantJaundice. Each top-level group is one screen of the consultation.",
+  "item": [
+    {
+      "linkId": "page-1",
+      "text": "Register the child",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "CHE.A.DE02",
+          "code": [
+            {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.A.DE02",
+              "display": "First name"
+            }
+          ],
+          "text": "First name",
+          "type": "string",
+          "required": true,
+          "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.name.given",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/regex",
+              "valueString": "^[\\p{L} .\\-]+$"
+            }
+          ],
+          "item": [
+            {
+              "linkId": "CHE.A.DE02.help",
+              "text": "Child's first name",
+              "type": "display",
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "help"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "CHE.A.DE04",
+          "code": [
+            {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.A.DE04",
+              "display": "Last name"
+            }
+          ],
+          "text": "Last name",
+          "type": "string",
+          "required": true,
+          "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.name.family",
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/regex",
+              "valueString": "^[\\p{L} .\\-]+$"
+            }
+          ],
+          "item": [
+            {
+              "linkId": "CHE.A.DE04.help",
+              "text": "Child's family name or last name",
+              "type": "display",
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "help"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "CHE.A.DE16",
+          "code": [
+            {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.A.DE16",
+              "display": "Sex"
+            }
+          ],
+          "text": "Sex",
+          "type": "choice",
+          "required": true,
+          "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.gender",
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+                "code": "CHE.A.DE17",
+                "display": "Female"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+                "code": "CHE.A.DE18",
+                "display": "Male"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+                "code": "CHE.A.DE19",
+                "display": "Not specified"
+              }
+            }
+          ],
+          "item": [
+            {
+              "linkId": "CHE.A.DE16.help",
+              "text": "Sex of the child",
+              "type": "display",
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "help"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "CHE.A.DE05",
+          "code": [
+            {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.A.DE05",
+              "display": "Date of birth"
+            }
+          ],
+          "text": "Date of birth",
+          "type": "date",
+          "required": true,
+          "definition": "http://hl7.org/fhir/StructureDefinition/Patient#Patient.birthDate",
+          "item": [
+            {
+              "linkId": "CHE.A.DE05.help",
+              "text": "Child's date of birth, if known",
+              "type": "display",
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "help"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "CHE.A.DE07.hours",
+          "code": [
+            {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.A.DE07",
+              "display": "Age"
+            }
+          ],
+          "text": "Age in hours (calculated by the app from date and time of birth)",
+          "type": "integer",
+          "readOnly": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
+              "valueBoolean": true
+            }
+          ]
+        },
+        {
+          "linkId": "CHE.A.DE07.days",
+          "code": [
+            {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.A.DE07",
+              "display": "Age"
+            }
+          ],
+          "text": "Age in days (calculated by the app from date and time of birth)",
+          "type": "integer",
+          "readOnly": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-hidden",
+              "valueBoolean": true
+            }
+          ]
+        },
+        {
+          "linkId": "CHE.A.DE06",
+          "code": [
+            {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.A.DE06",
+              "display": "Time of birth"
+            }
+          ],
+          "text": "Time of birth",
+          "type": "time",
+          "required": true,
+          "enableWhen": [
+            {
+              "question": "CHE.A.DE07.days",
+              "operator": "<=",
+              "answerInteger": 1
+            }
+          ],
+          "item": [
+            {
+              "linkId": "CHE.A.DE06.help",
+              "text": "Child's time of birth (if <1 day old)",
+              "type": "display",
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "help"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "linkId": "page-2",
+      "text": "Look for jaundice",
+      "type": "group",
+      "item": [
+        {
+          "linkId": "CHE.B19S2.DE01",
+          "code": [
+            {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.B19S2.DE01",
+              "display": "Yellow skin"
+            }
+          ],
+          "text": "Yellow skin",
+          "type": "boolean",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+              "valueBoolean": true
+            }
+          ],
+          "item": [
+            {
+              "linkId": "CHE.B19S2.DE01.help",
+              "text": "Jaundice is a yellow discoloration of skin and mucus membranes. It is important to look for jaundice in natural light. To look for jaundice, press the infant’s skin over the forehead with your fingers to blanch, remove your fingers and look for yellow discolouration. If there is yellow discoloration, the infant has jaundice.",
+              "type": "display",
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "help"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "CHE.B19S2.DE02",
+          "code": [
+            {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.B19S2.DE02",
+              "display": "Yellow palms or yellow soles"
+            }
+          ],
+          "text": "Yellow palms or yellow soles",
+          "type": "boolean",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+              "valueBoolean": true
+            }
+          ],
+          "item": [
+            {
+              "linkId": "CHE.B19S2.DE02.help",
+              "text": "Jaundice is a yellow discolouration of skin and mucus membranes. Jaundice in the palms of the hands or soles of the feet is a sign of severe jaundice.  It is important to look for jaundice in natural light. To assess for severe jaundice, press the infant's skin in the palm of their hand and then in the sole of their feet with your fingers to blanch, remove your fingers and look for yellow dicoulouration in the palm or the sole. If there is yellow discolouration of the palm or sole, the infant has severe jaundice.",
+              "type": "display",
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "help"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "linkId": "CHE.B19S2.DE04",
+          "code": [
+            {
+              "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+              "code": "CHE.B19S2.DE04",
+              "display": "When did the jaundice first appear?"
+            }
+          ],
+          "text": "When did the jaundice first appear?",
+          "type": "choice",
+          "required": true,
+          "extension": [
+            {
+              "url": "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract",
+              "valueBoolean": true
+            }
+          ],
+          "answerOption": [
+            {
+              "valueCoding": {
+                "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+                "code": "CHE.B19S2.DE05",
+                "display": "Within less than 24 hours of birth"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+                "code": "CHE.B19S2.DE06",
+                "display": "24 hours or more after birth"
+              }
+            },
+            {
+              "valueCoding": {
+                "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+                "code": "CHE.B19S2.DE07",
+                "display": "Unknown when jaundice first appeared"
+              }
+            }
+          ],
+          "enableWhen": [
+            {
+              "question": "CHE.B19S2.DE01",
+              "operator": "=",
+              "answerBoolean": true
+            },
+            {
+              "question": "CHE.B19S2.DE02",
+              "operator": "=",
+              "answerBoolean": false
+            },
+            {
+              "question": "CHE.A.DE07.hours",
+              "operator": ">=",
+              "answerInteger": 24
+            },
+            {
+              "question": "CHE.A.DE07.days",
+              "operator": "<",
+              "answerInteger": 21
+            }
+          ],
+          "enableBehavior": "all",
+          "item": [
+            {
+              "linkId": "CHE.B19S2.DE04.help",
+              "text": "Ask the caregiver when the baby's skin first turned yellowish. If the caregiver did not notice the yellow discolouration or cannot remember when it started, select \"don't know\". \nJaundice that appears in less than 24 hours after birth is always due to an underlying disease. These infants should be referred urgently. \nMany normal infants, particularly small infants, may have jaundice during the first week of life. This jaundice usually appears on the third or fourth day of life and is mild and disappears before the age of 2–3 weeks. It does not need any treatment.",
+              "type": "display",
+              "extension": [
+                {
+                  "url": "http://hl7.org/fhir/StructureDefinition/questionnaire-itemControl",
+                  "valueCodeableConcept": {
+                    "coding": [
+                      {
+                        "system": "http://hl7.org/fhir/questionnaire-item-control",
+                        "code": "help"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,84 @@
+# HL7 FHIR validator 7.0.8 (R4, SDC 3.0.0, this repo's Questionnaires and CodeSystem loaded) on the resources the emulator creates
+# Consultations: jaundice example 'Kofi, 10 days' and ear example 'DAK edge case: two classifications' (resource ids vary per run)
+-- ear-CarePlan-cp-14.json ----------------------------------------
+*FAILURE*: 8 errors, 1 warnings, 1 notes
+  Error @ CarePlan.contained[0]/*RequestGroup/CCCEarProblem*/.action[0].condition[0].extension[0] : The extension http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-action-condition-result could not be found so is not allowed here, validating against Base FHIR Standard
+  Error @ CarePlan.contained[0]/*RequestGroup/CCCEarProblem*/.action[0].condition[0].extension[0].url : No definition could be found for URL value 'http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-action-condition-result', validating against Base FHIR Standard
+  Error @ CarePlan.contained[0]/*RequestGroup/CCCEarProblem*/.action[0].action[0] : Constraint failed: rqg-1: 'Must have resource or action but not both', validating against Base FHIR Standard
+  Error @ CarePlan.contained[0]/*RequestGroup/CCCEarProblem*/.action[0].action[0].condition[0].extension[0] : The extension http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-action-condition-result could not be found so is not allowed here, validating against Base FHIR Standard
+  Error @ CarePlan.contained[0]/*RequestGroup/CCCEarProblem*/.action[0].action[0].condition[0].extension[0].url : No definition could be found for URL value 'http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-action-condition-result', validating against Base FHIR Standard
+  Error @ CarePlan.contained[0]/*RequestGroup/CCCEarProblem*/.action[0].action[1] : Constraint failed: rqg-1: 'Must have resource or action but not both', validating against Base FHIR Standard
+  Error @ CarePlan.contained[0]/*RequestGroup/CCCEarProblem*/.action[0].action[1].condition[0].extension[0] : The extension http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-action-condition-result could not be found so is not allowed here, validating against Base FHIR Standard
+  Error @ CarePlan.contained[0]/*RequestGroup/CCCEarProblem*/.action[0].action[1].condition[0].extension[0].url : No definition could be found for URL value 'http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-action-condition-result', validating against Base FHIR Standard
+  Warning @ CarePlan : Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation), validating against Base FHIR Standard
+-- ear-Condition-cond-12.json ----------------------------------------
+Success: 0 errors, 1 warnings, 0 notes
+  Warning @ Condition : Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation), validating against Base FHIR Standard
+-- ear-Condition-cond-13.json ----------------------------------------
+Success: 0 errors, 1 warnings, 0 notes
+  Warning @ Condition : Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation), validating against Base FHIR Standard
+-- ear-Encounter-enc-mxtgmjtt.json -------------------------------------------
+Success: 0 errors, 1 warnings, 0 notes
+  Warning @ Encounter : Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation), validating against Base FHIR Standard
+-- ear-Observation-obs-10.json ----------------------------------------
+Success: 0 errors, 2 warnings, 0 notes
+  Warning @ Observation : Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation), validating against Base FHIR Standard
+  Warning @ Observation : Best Practice Recommendation: In general, all observations should have a performer
+-- ear-Observation-obs-11.json ----------------------------------------
+Success: 0 errors, 2 warnings, 0 notes
+  Warning @ Observation : Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation), validating against Base FHIR Standard
+  Warning @ Observation : Best Practice Recommendation: In general, all observations should have a performer
+-- ear-Observation-obs-6.json ----------------------------------------
+Success: 0 errors, 2 warnings, 0 notes
+  Warning @ Observation : Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation), validating against Base FHIR Standard
+  Warning @ Observation : Best Practice Recommendation: In general, all observations should have a performer
+-- ear-Observation-obs-7.json ----------------------------------------
+Success: 0 errors, 2 warnings, 0 notes
+  Warning @ Observation : Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation), validating against Base FHIR Standard
+  Warning @ Observation : Best Practice Recommendation: In general, all observations should have a performer
+-- ear-Observation-obs-8.json ----------------------------------------
+Success: 0 errors, 2 warnings, 0 notes
+  Warning @ Observation : Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation), validating against Base FHIR Standard
+  Warning @ Observation : Best Practice Recommendation: In general, all observations should have a performer
+-- ear-Observation-obs-9.json ----------------------------------------
+Success: 0 errors, 2 warnings, 0 notes
+  Warning @ Observation : Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation), validating against Base FHIR Standard
+  Warning @ Observation : Best Practice Recommendation: In general, all observations should have a performer
+-- ear-Patient-pat-mxtgmjtt.json -----------------------------------------
+Success: 0 errors, 1 warnings, 0 notes
+  Warning @ Patient : Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation), validating against Base FHIR Standard
+-- ear-QuestionnaireResponse-qr-mxtgmick.json ------------------------------------------------------
+Success: 0 errors, 1 warnings, 0 notes
+  Warning @ QuestionnaireResponse : Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation), validating against Base FHIR Standard
+-- jaundice-CarePlan-cp-5.json ----------------------------------------
+*FAILURE*: 5 errors, 1 warnings, 1 notes
+  Error @ CarePlan.contained[0]/*RequestGroup/CCCYoungInfantJaundice*/.action[0].condition[0].extension[0] : The extension http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-action-condition-result could not be found so is not allowed here, validating against Base FHIR Standard
+  Error @ CarePlan.contained[0]/*RequestGroup/CCCYoungInfantJaundice*/.action[0].condition[0].extension[0].url : No definition could be found for URL value 'http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-action-condition-result', validating against Base FHIR Standard
+  Error @ CarePlan.contained[0]/*RequestGroup/CCCYoungInfantJaundice*/.action[0].action[0] : Constraint failed: rqg-1: 'Must have resource or action but not both', validating against Base FHIR Standard
+  Error @ CarePlan.contained[0]/*RequestGroup/CCCYoungInfantJaundice*/.action[0].action[0].condition[0].extension[0] : The extension http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-action-condition-result could not be found so is not allowed here, validating against Base FHIR Standard
+  Error @ CarePlan.contained[0]/*RequestGroup/CCCYoungInfantJaundice*/.action[0].action[0].condition[0].extension[0].url : No definition could be found for URL value 'http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-action-condition-result', validating against Base FHIR Standard
+  Warning @ CarePlan : Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation), validating against Base FHIR Standard
+-- jaundice-Condition-cond-4.json ------------------------------------------
+Success: 0 errors, 1 warnings, 0 notes
+  Warning @ Condition : Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation), validating against Base FHIR Standard
+-- jaundice-Encounter-enc-mxtgme0x.json ------------------------------------------------
+Success: 0 errors, 1 warnings, 0 notes
+  Warning @ Encounter : Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation), validating against Base FHIR Standard
+-- jaundice-Observation-obs-1.json -------------------------------------------
+Success: 0 errors, 2 warnings, 0 notes
+  Warning @ Observation : Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation), validating against Base FHIR Standard
+  Warning @ Observation : Best Practice Recommendation: In general, all observations should have a performer
+-- jaundice-Observation-obs-2.json -------------------------------------------
+Success: 0 errors, 2 warnings, 0 notes
+  Warning @ Observation : Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation), validating against Base FHIR Standard
+  Warning @ Observation : Best Practice Recommendation: In general, all observations should have a performer
+-- jaundice-Observation-obs-3.json -------------------------------------------
+Success: 0 errors, 2 warnings, 0 notes
+  Warning @ Observation : Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation), validating against Base FHIR Standard
+  Warning @ Observation : Best Practice Recommendation: In general, all observations should have a performer
+-- jaundice-Patient-pat-mxtgme0x.json ----------------------------------------------
+Success: 0 errors, 1 warnings, 0 notes
+  Warning @ Patient : Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation), validating against Base FHIR Standard
+-- jaundice-QuestionnaireResponse-qr-mxtgmcjj.json -----------------------------------------------------------
+Success: 0 errors, 1 warnings, 0 notes
+  Warning @ QuestionnaireResponse : Constraint failed: dom-6: 'A resource should have narrative for robust management' (defined in http://hl7.org/fhir/StructureDefinition/DomainResource) (Best Practice Recommendation), validating against Base FHIR Standard

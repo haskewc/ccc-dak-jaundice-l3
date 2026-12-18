@@ -34,6 +34,15 @@ def cql_defines(cql):
     return out
 
 
+def slim_elm(o):
+    """ELM without annotations, locators and local IDs: the browser engine does not need them."""
+    if isinstance(o, dict):
+        return {k: slim_elm(v) for k, v in o.items() if k not in ("annotation", "locator", "localId")}
+    if isinstance(o, list):
+        return [slim_elm(i) for i in o]
+    return o
+
+
 def band_for(output, rules):
     if output["role"] == "qualifier":
         return "yellow"
@@ -45,7 +54,9 @@ def band_for(output, rules):
 
 def main():
     out_dir = ROOT / "docs/data"
-    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "elm").mkdir(parents=True, exist_ok=True)
+    for name in ["FHIRHelpers"] + [c["library"] for c in CONFIG]:
+        (out_dir / f"elm/{name}.json").write_text(json.dumps(slim_elm(read(f"output/elm/{name}.json")), separators=(",", ":")))
     index = []
     for cfg in CONFIG:
         key, lib = cfg["key"], cfg["library"]
@@ -106,10 +117,14 @@ def main():
             "apply": {"summary": apply["summary"],
                       "runs": [r for r in apply["results"] if r["kind"] == "rule"]},
             "planDefinition": pd,
+            "questionnaire": read(f"output/fhir/Questionnaire-{lib}.json"),
+            "formFindings": read(f"build/{key}/form-findings.json"),
+            "elm": f"data/elm/{lib}.json",
             "files": {"cql": f"{REPO}/output/cql/{lib}.cql",
                       "planDefinition": f"{REPO}/output/fhir/PlanDefinition-{lib}.json",
                       "library": f"{REPO}/output/fhir/Library-{lib}.json",
-                      "report": f"{REPO}/check/REPORT-{key}.md"},
+                      "report": f"{REPO}/check/REPORT-{key}.md",
+                      "questionnaire": f"{REPO}/output/fhir/Questionnaire-{lib}.json"},
         }
         (out_dir / f"{key}.json").write_text(json.dumps(data, ensure_ascii=False))
         index.append({"key": key, "title": cfg["title"], "ageGroup": cfg["ageGroup"]})

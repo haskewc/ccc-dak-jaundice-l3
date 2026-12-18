@@ -15,8 +15,43 @@
     "annotationCol": "I",
     "referenceCol": "J",
     "scopeCell": "C7",
-    "gridAgesHours": {"6h": 6, "23h": 23, "25h": 25, "10d": 240, "20d": 481, "21d": 505, "40d": 960, "58d": 1392, "70d": 1680},
-    "noBirthTimeAges": ["6h", "23h", "25h", "10d"]
+    "gridAgesHours": {
+      "6h": 6,
+      "23h": 23,
+      "25h": 25,
+      "10d": 240,
+      "20d": 481,
+      "21d": 505,
+      "40d": 960,
+      "58d": 1392,
+      "70d": 1680
+    },
+    "noBirthTimeAges": [
+      "6h",
+      "23h",
+      "25h",
+      "10d"
+    ],
+    "form": [
+      {
+        "title": "Register the child",
+        "items": [
+          "CHE.A.DE02",
+          "CHE.A.DE04",
+          "CHE.A.DE16",
+          "CHE.A.DE05",
+          "CHE.A.DE06"
+        ]
+      },
+      {
+        "title": "Look for jaundice",
+        "items": [
+          "CHE.B19S2.DE01",
+          "CHE.B19S2.DE02",
+          "CHE.B19S2.DE04"
+        ]
+      }
+    ]
   },
   {
     "key": "ear",
@@ -34,7 +69,47 @@
     "annotationCol": "K",
     "referenceCol": "L",
     "scopeCell": "J177",
-    "gridAgesHours": {"1m": 720, "2m": 1488, "6m": 4380, "58m": 42340, "61m": 44640},
-    "noBirthTimeAges": []
+    "gridAgesHours": {
+      "1m": 720,
+      "2m": 1488,
+      "6m": 4380,
+      "58m": 42340,
+      "61m": 44640
+    },
+    "noBirthTimeAges": [],
+    "form": [
+      {
+        "title": "Register the child",
+        "items": [
+          "CHE.A.DE02",
+          "CHE.A.DE04",
+          "CHE.A.DE16",
+          "CHE.A.DE05",
+          "CHE.A.DE06"
+        ]
+      },
+      {
+        "title": "Ask about symptoms",
+        "items": [
+          "CHE.B10S1.DE05"
+        ]
+      },
+      {
+        "title": "Ask about the ear problem",
+        "items": [
+          "CHE.B13S1.DE02",
+          "CHE.B13S1.DE03",
+          "CHE.B13S1.DE04"
+        ]
+      },
+      {
+        "title": "Look and feel: the ear",
+        "items": [
+          "CHE.B13S2.DE01",
+          "CHE.B13S2.DE02",
+          "CHE.B13S2.DE03"
+        ]
+      }
+    ]
   }
 ]

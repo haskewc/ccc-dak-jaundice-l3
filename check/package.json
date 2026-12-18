@@ -5,5 +5,14 @@
   "dependencies": {
     "cql-exec-fhir": "2.1.6",
     "cql-execution": "3.3.2"
+  },
+  "devDependencies": {
+    "buffer": "6.0.3",
+    "esbuild": "0.28.2",
+    "events": "3.3.0",
+    "stream-browserify": "3.0.0",
+    "string_decoder": "1.3.0",
+    "timers-browserify": "2.0.12",
+    "util": "0.12.5"
   }
 }

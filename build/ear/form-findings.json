@@ -1,0 +1,32 @@
+[
+  {
+    "kind": "unparsed-conditional-logic",
+    "where": "CHE.A.DE02",
+    "text": "\"Child's identity unknown/prefer to remain anonymous\" != true"
+  },
+  {
+    "kind": "unparsed-conditional-logic",
+    "where": "CHE.A.DE04",
+    "text": "\"Child's identity unknown/prefer to remain anonymous\" != true"
+  },
+  {
+    "kind": "form-choice",
+    "where": "CHE.A.DE05",
+    "text": "Date of birth is optional in the DAK; required here because the decision tables need age"
+  },
+  {
+    "kind": "answer-option-not-in-dictionary",
+    "where": "CHE.B10S1.DE05",
+    "text": "Fever reported"
+  },
+  {
+    "kind": "dictionary-type-mismatch",
+    "where": "CHE.B13S1.DE04",
+    "text": "CHE.B13S1.DE04 \"Ear discharge for how long?\" is typed Boolean but its options are coded; rendered as a choice"
+  },
+  {
+    "kind": "answer-label-differs",
+    "where": "CHE.B13S2.DE03",
+    "text": "Option \"Fewer than 14 days\" is the row CHE.B13S2.DE04, labelled \"Less than 14 days\""
+  }
+]

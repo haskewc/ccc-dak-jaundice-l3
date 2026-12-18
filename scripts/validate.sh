@@ -9,7 +9,7 @@ mkdir -p .cache
 docker run --rm -v "$PWD/.cache:/v:ro" -v "$PWD/output/fhir:/in:ro" eclipse-temurin:21-jre \
   java -jar /v/validator_cli.jar \
     $(cd output/fhir && ls *.json | sed "s|^|/in/|") \
-    -version 4.0.1 -ig /in/CodeSystem-dak-data-elements.json > .cache/validate.log 2>&1 || status=$?
+    -version 4.0.1 -ig hl7.fhir.uv.sdc#3.0.0 -ig /in/CodeSystem-dak-data-elements.json > .cache/validate.log 2>&1 || status=$?
 grep -E "^FHIR Validation tool|^-- |^Success|^\*FAILURE|Error @|Warning @|Information @" .cache/validate.log \
   | sed -E 's/\(Git# [0-9a-f]+\)\. Built .*$//' > check/VALIDATION.txt
 cat check/VALIDATION.txt

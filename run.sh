@@ -25,11 +25,11 @@ curl -sSfL -o sources/FHIRHelpers-4.0.1.cql \
   https://raw.githubusercontent.com/cqframework/clinical_quality_language/v5.8.0/quick/src/main/resources/org/hl7/fhir/FHIRHelpers-4.0.1.cql
 
 .venv/bin/python -I scripts/extract.py
-python3 scripts/generate.py                       # CQL first (no ELM yet)
+.venv/bin/python -I scripts/generate.py                       # CQL first (no ELM yet)
 for lib in $(python3 -c "import json;print(' '.join(t['library'] for t in json.load(open('tables.json'))))"); do
   python3 scripts/compile.py output/elm output/cql/$lib.cql sources/FHIRHelpers-4.0.1.cql
 done
-python3 scripts/generate.py                       # again, to embed the ELM in each Library
+.venv/bin/python -I scripts/generate.py                       # again, to embed the ELM in each Library
 python3 check/make_cases.py
 for k in $KEYS; do node check/run_cql.mjs $k; python3 check/compare.py $k; done
 
@@ -43,3 +43,7 @@ python3 scripts/compile.py compare/l3-elm sources/l3/cql/Cccb23classificationm.c
 python3 compare/l3_reading.py
 
 python3 scripts/build_site.py
+# the CQL engine for the emulator page: the same cql-execution/cql-exec-fhir the tests use, bundled for the browser
+(cd check && npx esbuild engine-entry.cjs --bundle --minify --platform=browser --format=iife --alias:fs=./empty.cjs \
+  --alias:timers=timers-browserify --alias:stream=stream-browserify --inject:./node-globals.js --log-level=warning \
+  --outfile=../docs/vendor/cql-engine.js)

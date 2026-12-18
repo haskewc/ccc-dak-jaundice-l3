@@ -4,6 +4,7 @@ Outputs (for each table in tables.json):
   output/cql/<Library>.cql
   output/fhir/Library-<Library>.json          (CQL, plus ELM if output/elm has it)
   output/fhir/PlanDefinition-<Library>.json
+  output/fhir/Questionnaire-<Library>.json    (the consultation form, from the DAK data dictionary)
 and, shared by all tables:
   output/fhir/CodeSystem-dak-data-elements.json
 
@@ -20,7 +21,11 @@ Usage: python3 scripts/generate.py
 import base64
 import json
 import re
+import sys
 from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import questionnaire as Q  # noqa: E402
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "tables.json").read_text())
@@ -295,8 +300,8 @@ def build_plandefinition(table):
     }
 
 
-def build_codesystem(tables):
-    concepts = {}
+def build_codesystem(tables, extra=None):
+    concepts = dict(extra or {})
     for t in tables:
         elements, answers, outputs = collect(t)
         for de, e in elements.items():
@@ -333,13 +338,19 @@ def main():
     (ROOT / "output/cql").mkdir(parents=True, exist_ok=True)
     (ROOT / "output/fhir").mkdir(parents=True, exist_ok=True)
     tables = [json.loads((ROOT / f"build/{c['key']}/decision-table.json").read_text()) for c in CONFIG]
-    for t in tables:
+    form_codes = {}
+    for cfg, t in zip(CONFIG, tables):
         cql = build_cql(t)
         (ROOT / f"output/cql/{t['library']}.cql").write_text(cql)
         write(build_library(t, cql))
         write(build_plandefinition(t))
-        print(f"{t['key']}: output/cql/{t['library']}.cql ({cql.count(chr(10))} lines), Library, PlanDefinition")
-    write(build_codesystem(tables))
+        q, codes, findings = Q.questionnaire(cfg, t, CANONICAL, CODESYSTEM, VERSION, narrative)
+        write(q)
+        form_codes.update(codes)
+        (ROOT / f"build/{t['key']}/form-findings.json").write_text(json.dumps(findings, indent=2, ensure_ascii=False) + "\n")
+        print(f"{t['key']}: output/cql/{t['library']}.cql ({cql.count(chr(10))} lines), Library, PlanDefinition, "
+              f"Questionnaire ({len(findings)} form findings)")
+    write(build_codesystem(tables, form_codes))
     print("CodeSystem-dak-data-elements")
 
 

@@ -70,6 +70,9 @@ header { display: grid; gap: 1rem; }
 .tabs button small { font: 400 0.78rem/1.2 var(--f-mono); color: var(--muted); }
 .tabs button[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--sheet); }
 .tabs button[aria-selected="true"] small { color: var(--sheet); opacity: 0.85; }
+.emu { display: grid; gap: 0.2rem; padding: 0.85rem 1rem; border: 1px solid var(--accent); border-radius: 10px; background: var(--accent-soft); color: var(--ink); text-decoration: none; max-width: 48rem; }
+.emu b { color: var(--accent); font-family: var(--f-display); font-size: 1.05rem; }
+.emu span { font-size: 0.9rem; color: var(--muted); }
 .meta { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; font-size: 0.9rem; color: var(--muted); }
 
 /* assess */
@@ -176,6 +179,7 @@ footer .links { display: flex; flex-wrap: wrap; gap: 0.4rem 1.25rem; }
     <p class="lede">Decision tables from the CCC DAK were turned into CQL and FHIR PlanDefinitions, tested against the spreadsheet, and run on a real FHIR server. Pick a table, describe a child, and follow the data.</p>
     <div class="tabs" role="tablist" id="tabs" aria-label="Decision table"></div>
     <div class="meta" id="meta"></div>
+    <a class="emu" href="emulator.html"><b>Open the consultation emulator →</b><span>A tablet app a health worker might use, built from the same DAK artefacts, with a live view of the FHIR resources, CQL, PlanDefinition, sync and validation behind each tap.</span></a>
   </header>
 
   <div id="loaderr" class="loaderr" hidden>The data files did not load. Open this page from its web address (https://haskewc.github.io/ccc-dak-jaundice-l3/), not as a local file.</div>

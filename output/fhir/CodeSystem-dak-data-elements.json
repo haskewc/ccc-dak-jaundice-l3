@@ -3,7 +3,7 @@
   "id": "dak-data-elements",
   "text": {
     "status": "generated",
-    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>CCC DAK v1.0.0 data element IDs used by the generated logic: CHE.B10S1.DE05 Symptoms; CHE.B13S1.DE01 Ear problem; CHE.B13S1.DE02 Ear pain; CHE.B13S1.DE04 Ear discharge for how long?; CHE.B13S1.DE05 Less than 14 days; CHE.B13S1.DE06 14 days or more; CHE.B13S2.DE01 Tender swelling behind the ear; CHE.B13S2.DE02 Pus seen draining from the ear; CHE.B13S2.DE03 Pus seen draining from the ear for how long?; CHE.B13S2.DE04 Less than 14 days; CHE.B13S2.DE05 14 days or more; CHE.B19S2.DE01 Yellow skin; CHE.B19S2.DE02 Yellow palms or yellow soles; CHE.B19S2.DE04 When did the jaundice first appear?; CHE.B19S2.DE05 Within less than 24 hours of birth; CHE.B19S2.DE06 24 hours or more after birth; CHE.B19S2.DE07 Unknown when jaundice first appeared; CHE.B23.DE33 Mastoiditis; CHE.B23.DE34 Acute ear infection; CHE.B23.DE35 Chronic ear infection; CHE.B23.DE36 No ear infection; CHE.B23.DE90 Severe jaundice; CHE.B23.DE91 Jaundice; CHE.B23.DE92 Prolonged jaundice; CHE.B23.DE93 No jaundice.</p></div>"
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>CCC DAK v1.0.0 data element IDs used by the generated logic: CHE.A.DE02 First name; CHE.A.DE04 Last name; CHE.A.DE05 Date of birth; CHE.A.DE06 Time of birth; CHE.A.DE07 Age; CHE.A.DE16 Sex; CHE.A.DE17 Female; CHE.A.DE18 Male; CHE.A.DE19 Not specified; CHE.B10S1.DE01 Difficulty breathing; CHE.B10S1.DE05 Symptoms; CHE.B10S1.DE05A Cough; CHE.B11S1.DE01 Diarrhoea; CHE.B13S1.DE01 Ear problem; CHE.B13S1.DE02 Ear pain; CHE.B13S1.DE03 Ear discharge; CHE.B13S1.DE04 Ear discharge for how long?; CHE.B13S1.DE05 Less than 14 days; CHE.B13S1.DE06 14 days or more; CHE.B13S2.DE01 Tender swelling behind the ear; CHE.B13S2.DE02 Pus seen draining from the ear; CHE.B13S2.DE03 Pus seen draining from the ear for how long?; CHE.B13S2.DE04 Less than 14 days; CHE.B13S2.DE05 14 days or more; CHE.B14S1.DE01 Eye problem; CHE.B14S1.DE02 Skin problem; CHE.B19S2.DE01 Yellow skin; CHE.B19S2.DE02 Yellow palms or yellow soles; CHE.B19S2.DE04 When did the jaundice first appear?; CHE.B19S2.DE05 Within less than 24 hours of birth; CHE.B19S2.DE06 24 hours or more after birth; CHE.B19S2.DE07 Unknown when jaundice first appeared; CHE.B23.DE33 Mastoiditis; CHE.B23.DE34 Acute ear infection; CHE.B23.DE35 Chronic ear infection; CHE.B23.DE36 No ear infection; CHE.B23.DE90 Severe jaundice; CHE.B23.DE91 Jaundice; CHE.B23.DE92 Prolonged jaundice; CHE.B23.DE93 No jaundice.</p></div>"
   },
   "url": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
   "version": "0.1.0",
@@ -16,8 +16,56 @@
   "content": "fragment",
   "concept": [
     {
+      "code": "CHE.A.DE02",
+      "display": "First name"
+    },
+    {
+      "code": "CHE.A.DE04",
+      "display": "Last name"
+    },
+    {
+      "code": "CHE.A.DE05",
+      "display": "Date of birth"
+    },
+    {
+      "code": "CHE.A.DE06",
+      "display": "Time of birth"
+    },
+    {
+      "code": "CHE.A.DE07",
+      "display": "Age"
+    },
+    {
+      "code": "CHE.A.DE16",
+      "display": "Sex"
+    },
+    {
+      "code": "CHE.A.DE17",
+      "display": "Female"
+    },
+    {
+      "code": "CHE.A.DE18",
+      "display": "Male"
+    },
+    {
+      "code": "CHE.A.DE19",
+      "display": "Not specified"
+    },
+    {
+      "code": "CHE.B10S1.DE01",
+      "display": "Difficulty breathing"
+    },
+    {
       "code": "CHE.B10S1.DE05",
       "display": "Symptoms"
+    },
+    {
+      "code": "CHE.B10S1.DE05A",
+      "display": "Cough"
+    },
+    {
+      "code": "CHE.B11S1.DE01",
+      "display": "Diarrhoea"
     },
     {
       "code": "CHE.B13S1.DE01",
@@ -26,6 +74,10 @@
     {
       "code": "CHE.B13S1.DE02",
       "display": "Ear pain"
+    },
+    {
+      "code": "CHE.B13S1.DE03",
+      "display": "Ear discharge"
     },
     {
       "code": "CHE.B13S1.DE04",
@@ -58,6 +110,14 @@
     {
       "code": "CHE.B13S2.DE05",
       "display": "14 days or more"
+    },
+    {
+      "code": "CHE.B14S1.DE01",
+      "display": "Eye problem"
+    },
+    {
+      "code": "CHE.B14S1.DE02",
+      "display": "Skin problem"
     },
     {
       "code": "CHE.B19S2.DE01",
