@@ -230,7 +230,7 @@ table.defs th { font: 600 0.68rem/1.2 var(--f-mono); text-transform: uppercase; 
 
     <div class="backstage">
       <div class="panel">
-        <div class="panelhead"><h2>Where things happen</h2><span class="hint">Boxes light up as events happen; the badge counts events.</span></div>
+        <div class="panelhead"><h2>Where things happen</h2><span class="hint">Blue: boxes involved in the selected event. Red: where it went wrong. Numbers: events per box so far. Click an event to replay where it happened.</span></div>
         <div class="map">
           <div class="lane design"><span class="lt">Design time · before deployment</span>
             <div class="node" data-node="dak"><b>DAK spreadsheets</b><span>Decision tables and data dictionary (L2)</span></div>
@@ -813,17 +813,19 @@ async function sync() { await pushToServer("Sync after reconnecting"); renderApp
 
 /* ---------------------------------------------------------------- backstage rendering */
 function renderBackstage() {
-  const last = S.events[S.events.length - 1];
+  // the map shows the selected event (the newest one unless you click another in the timeline)
+  const last = S.events.find(e => e.id === S.selected) || S.events[S.events.length - 1];
   document.querySelectorAll(".node").forEach(n => {
     const id = n.dataset.node, c = S.counts[id] || 0;
-    n.classList.toggle("active", !!last && (last.nodes || []).includes(id));
-    n.classList.toggle("fail", !!last && last.bad && (last.nodes || []).includes(id));
+    const involved = Boolean(last && (last.nodes || []).includes(id));
+    n.classList.toggle("active", involved && !(last && last.bad));
+    n.classList.toggle("fail", involved && Boolean(last && last.bad));
     let b = n.querySelector(".cnt"); if (c && !b) { b = document.createElement("span"); b.className = "cnt"; n.appendChild(b); }
     if (b) { b.textContent = c; b.hidden = !c; }
   });
   $("netLane").classList.toggle("down", !online());
   $("netLabel").textContent = online() ? "Network · online" : "Network · offline";
-  $("netLane").classList.toggle("active", !!last && (last.nodes || []).includes("net"));
+  $("netLane").classList.toggle("active", Boolean(last && (last.nodes || []).includes("net")));
   $("evCount").textContent = `${S.events.length} events`;
   let h = "", stage = null;
   for (const ev of [...S.events].reverse()) {
