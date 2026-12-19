@@ -149,7 +149,9 @@ side by side:
   - the FHIR JSON or logic for that step, with what changed highlighted. CQL rows show
     true/false/unknown, and PlanDefinition actions show kept ✓ or dropped ✗.
 
-"Pace" sets the speed: step by step (press "Next step"), slow, normal or fast. The tablet waits while
+"Pace" sets the speed: step by step (press "Next step"), slow, normal or fast. While "Play it through"
+runs, **Pause** (next to the Play button or in the narration box, or the Space bar) holds the current
+step until you press Continue. The tablet waits while
 the steps play, so each tap lines up with what it causes. "All steps so far" lets you go back to any
 step.
 

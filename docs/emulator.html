@@ -227,7 +227,7 @@ details.hist summary { cursor: pointer; font-weight: 600; font-size: 0.88rem; }
 <body>
 <div class="wrap">
   <header class="top">
-    <span class="eyebrow">WHO CCC DAK v1.0.0 · <a href="./">back to DAK Rule Check</a> · page version 19 Dec 2026 (e)</span>
+    <span class="eyebrow">WHO CCC DAK v1.0.0 · <a href="./">back to DAK Rule Check</a> · page version 19 Dec 2026 (f)</span>
     <h1>Consultation emulator</h1>
     <p>Left: the tablet a health worker uses. Right: what each tap does in FHIR, one step at a time. Answers first go into the form’s answer sheet; saving a screen turns them into clinical FHIR resources; “Run decision support” applies the PlanDefinition, which runs the CQL and returns a CarePlan; confirming saves Conditions; finishing syncs everything to the server.</p>
   </header>
@@ -237,7 +237,7 @@ details.hist summary { cursor: pointer; font-weight: 600; font-size: 0.88rem; }
   <div class="controls" role="group" aria-label="Emulator settings">
     <label class="ctl"><span>Consultation</span><select id="tableSel"></select></label>
     <label class="ctl"><span>Example child (fictional)</span><select id="exSel"></select></label>
-    <div class="ctl"><span>&nbsp;</span><div style="display:flex;gap:.45rem"><button class="btn primary" type="button" id="playBtn">Play it through</button><button class="btn" type="button" id="fillBtn">Fill answers</button><button class="btn" type="button" id="resetBtn">Restart</button></div></div>
+    <div class="ctl"><span>&nbsp;</span><div style="display:flex;gap:.45rem"><button class="btn primary" type="button" id="playBtn">Play it through</button><button class="btn" type="button" id="pauseBtnTop" hidden>Pause</button><button class="btn" type="button" id="fillBtn">Fill answers</button><button class="btn" type="button" id="resetBtn">Restart</button></div></div>
     <div class="ctl"><span>Pace</span><div class="seg" id="paceSeg"><button type="button" data-v="step" aria-pressed="false">Step by step</button><button type="button" data-v="slow" aria-pressed="true">Slow</button><button type="button" data-v="normal" aria-pressed="false">Normal</button><button type="button" data-v="fast" aria-pressed="false">Fast</button></div></div>
     <div class="ctl"><span>Decision support runs</span><div class="seg" id="cdsSeg"><button type="button" data-v="device" aria-pressed="true">On the tablet</button><button type="button" data-v="server" aria-pressed="false">On the server</button></div></div>
     <div class="ctl"><span>Network</span><div class="seg" id="netSeg"><button type="button" data-v="on" aria-pressed="true">Online</button><button type="button" data-v="off" aria-pressed="false">Offline</button></div></div>
@@ -282,7 +282,7 @@ details.hist summary { cursor: pointer; font-weight: 600; font-size: 0.88rem; }
         <h3 id="narrTitle">Start a consultation on the tablet</h3>
         <p id="narrText">Or choose an example child and press “Play it through”. Each step will appear here, with the FHIR data it produces below.</p>
         <span class="check" id="narrCheck" hidden></span>
-        <div class="narrbar"><button class="btn primary" type="button" id="nextStep" hidden>Next step</button><button class="btn" type="button" id="skipSteps" hidden>Show the rest at once</button><span class="hint" id="queueInfo"></span></div>
+        <div class="narrbar"><button class="btn" type="button" id="pauseBtn" hidden aria-keyshortcuts="Space">Pause</button><button class="btn primary" type="button" id="nextStep" hidden>Next step</button><button class="btn" type="button" id="skipSteps" hidden>Show the rest at once</button><span class="hint" id="queueInfo"></span></div>
       </div>
 
       <div class="view" id="view"></div>
@@ -557,11 +557,12 @@ function makeCarePlan(pd, pid, inScope, codes) {
 }
 
 /* ---------------------------------------------------------------- the story: one step at a time */
-let nextResolve = null, skipping = false, pendingSteps = 0;
+let nextResolve = null, skipping = false, pendingSteps = 0, paused = false, aborting = false;
 async function tell(steps) {
   playingSteps(true);
   pendingSteps += steps.length;
   for (const st of steps) {
+    if (aborting) break;
     if (st.before) { await st.before(); delete st.before; }
     S.history.push(st); st.n = S.history.length;
     showStep(st, true);
@@ -573,16 +574,33 @@ async function tell(steps) {
   playingSteps(false);
 }
 async function waitStep(st) {
-  if (skipping) return;
+  if (skipping || aborting) return;
   if (pace() === "step") {
     $("nextStep").hidden = false; $("skipSteps").hidden = !pendingSteps;
     await new Promise(r => nextResolve = r);
     $("nextStep").hidden = true; $("skipSteps").hidden = true;
-  } else await sleep(PACE[pace()] * (st.weight || 1));
+  } else {
+    let left = PACE[pace()] * (st.weight || 1);
+    while (left > 0 || paused) {            // Pause holds the current step until Continue
+      if (skipping || aborting || pace() === "step") break;
+      await sleep(100);
+      if (!paused) left -= 100;
+    }
+    if (pace() === "step" && !skipping) return waitStep(st);
+  }
+}
+function setPaused(on) {
+  paused = on;
+  for (const id of ["pauseBtn", "pauseBtnTop"]) { $(id).textContent = on ? "Continue" : "Pause"; $(id).classList.toggle("primary", on); }
+  $("busyText").textContent = on ? "Paused. Press Continue (or Space) when you are ready" : "Showing what happens behind the scenes…";
+  $("queueInfo").textContent = on ? "Paused" : ($("queueInfo").textContent === "Paused" ? "" : $("queueInfo").textContent);
 }
 function playingSteps(on) {
   $("screen").classList.toggle("locked", on);
   $("busy").hidden = !on;
+  const showPause = (on || playing) && pace() !== "step";
+  $("pauseBtn").hidden = !showPause; $("pauseBtnTop").hidden = !(playing && pace() !== "step");
+  if (!on && !playing) setPaused(false);
   $("busyText").textContent = pace() === "step" ? "Press “Next step” on the right to continue" : "Showing what happens behind the scenes…";
 }
 function stageStatus() {
@@ -880,6 +898,7 @@ async function savePage() {
       view: { kind: "cql", defs: r.defs, animate: true, note: "Green rows are true" } });
   }
   await tell(steps);
+  if (aborting) return;
   if (S.page < pages().length - 1) S.page++; else { S.screen = "classify"; S.classified = false; }
   renderApp();
 }
@@ -940,6 +959,7 @@ async function classify() {
     text: "The <b>CarePlan</b> holds a RequestGroup with the kept actions: each has the classification code and the DAK’s advice. It is a proposal: nothing is in the child’s record until the health worker confirms.",
     view: { kind: "json", stage: "cp", label: "CarePlan (proposal)", note: "Highlighted: the kept actions", obj: carePlan, hl: hlSet(kept) } });
   await tell(steps);
+  if (aborting) return;
   renderApp();
 }
 
@@ -1002,30 +1022,38 @@ function fill() {
   if (S.screen === "home") start().then(go); else go();
 }
 async function play() {
-  if (playing) return; playing = true; $("playBtn").disabled = true;
+  if (playing) return; playing = true; $("playBtn").disabled = true; setPaused(false);
+  $("pauseBtnTop").hidden = pace() === "step";
   try {
     const ex = EXAMPLES[T.key][Number($("exSel").value)];
     loadTable(T.key); await sleep(150);
-    await start();
+    const stop = () => aborting;
+    await start(); if (stop()) return;
     const birth = new Date(Date.now() - ex.ageHours * 3600000);
-    for (const [k, v] of [["CHE.A.DE02", ex.given], ["CHE.A.DE04", ex.family], ["CHE.A.DE16", ex.gender], ["CHE.A.DE05", localDate(birth)]]) await setAnswer(k, v, false);
+    for (const [k, v] of [["CHE.A.DE02", ex.given], ["CHE.A.DE04", ex.family], ["CHE.A.DE16", ex.gender], ["CHE.A.DE05", localDate(birth)]]) { await setAnswer(k, v, false); if (stop()) return; }
     if (ages().days <= 1) await setAnswer("CHE.A.DE06", `${pad(birth.getHours())}:${pad(birth.getMinutes())}`, false);
     for (let p = 0; p < pages().length; p++) {
       if (p > 0) for (const it of pages()[p].item) {
         if (!(it.linkId in ex.a) || !enabled(it)) continue;
         const v = ex.a[it.linkId];
-        if (Array.isArray(v)) { for (const x of v) await setAnswer(it.linkId, x, true); } else await setAnswer(it.linkId, v, false);
+        if (Array.isArray(v)) { for (const x of v) { await setAnswer(it.linkId, x, true); if (stop()) return; } } else await setAnswer(it.linkId, v, false);
+        if (stop()) return;
       }
-      await savePage();
+      await savePage(); if (stop()) return;
     }
-    await classify();
-    if (S.carePlan) { await confirmClass(); S.screen = "done"; renderApp(); await finish(); }
-  } finally { playing = false; $("playBtn").disabled = false; }
+    await classify(); if (stop()) return;
+    if (S.carePlan) { await confirmClass(); if (stop()) return; S.screen = "done"; renderApp(); await finish(); }
+  } finally {
+    const wasAborted = aborting;
+    playing = false; aborting = false; $("playBtn").disabled = false; setPaused(false); $("pauseBtnTop").hidden = true; $("pauseBtn").hidden = true;
+    if (wasAborted) loadTable(pendingKey || T.key);
+  }
 }
 function segWire(id, after) {
   $(id).querySelectorAll("button").forEach(b => b.onclick = () => { $(id).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); if (after) after(b.dataset.v); });
 }
 function loadTable(key) {
+  pendingKey = null;
   const sameTable = T && T.key === key, keepEx = $("exSel").value;
   T = tables[key];
   if (!sameTable) $("exSel").innerHTML = EXAMPLES[key].map((e, i) => `<option value="${i}">${esc(e.name)}</option>`).join("");
@@ -1046,13 +1074,27 @@ function loadTable(key) {
 segWire("cdsSeg", () => { document.querySelectorAll("[data-loc]").forEach(l => l.textContent = cdsWhere() === "device" ? "on the tablet" : "on the server"); $("where").innerHTML = `Decision support runs <b>${cdsWhere() === "device" ? "on the tablet" : "on the server"}</b> · network <b>${online() ? "online" : "offline"}</b>`; renderApp(); });
 segWire("netSeg", () => { $("where").innerHTML = `Decision support runs <b>${cdsWhere() === "device" ? "on the tablet" : "on the server"}</b> · network <b>${online() ? "online" : "offline"}</b>`; renderApp(); });
 segWire("devSeg", v => { $("device").className = "device " + v; });
-segWire("paceSeg", () => { if (pace() !== "step" && nextResolve) { const r = nextResolve; nextResolve = null; r(); } });
+segWire("paceSeg", () => {
+  if (pace() !== "step" && nextResolve) { const r = nextResolve; nextResolve = null; r(); }
+  if (pace() === "step") setPaused(false);
+  $("pauseBtnTop").hidden = !(playing && pace() !== "step"); $("pauseBtn").hidden = !(playing || !$("busy").hidden) || pace() === "step";
+});
+for (const id of ["pauseBtn", "pauseBtnTop"]) $(id).onclick = () => setPaused(!paused);
+document.addEventListener("keydown", e => {
+  if (e.code !== "Space" || /INPUT|SELECT|TEXTAREA|BUTTON/.test(document.activeElement.tagName)) return;
+  if (!$("pauseBtn").hidden || !$("pauseBtnTop").hidden) { e.preventDefault(); setPaused(!paused); }
+});
 $("nextStep").onclick = () => { if (nextResolve) { const r = nextResolve; nextResolve = null; r(); } };
 $("skipSteps").onclick = () => { skipping = true; if (nextResolve) { const r = nextResolve; nextResolve = null; r(); } };
-$("tableSel").onchange = e => loadTable(e.target.value);
+let pendingKey = null;
+function userLoad(key) {
+  if (playing) { pendingKey = key; aborting = true; skipping = true; setPaused(false); if (nextResolve) { const r = nextResolve; nextResolve = null; r(); } return; }
+  loadTable(key);
+}
+$("tableSel").onchange = e => userLoad(e.target.value);
 $("fillBtn").onclick = fill;
 $("playBtn").onclick = play;
-$("resetBtn").onclick = () => loadTable(T.key);
+$("resetBtn").onclick = () => userLoad(T.key);
 
 (async () => {
   try {
