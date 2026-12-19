@@ -253,6 +253,53 @@ These are in `build/<key>/form-findings.json`:
 - Date of birth is optional in the DAK. The emulator requires it, because the decision tables need
   age; the DAK's estimated-age alternative is not modelled.
 
+## Terminology: SNOMED CT, ICD-11, ICD-10, LOINC
+
+The DAK data dictionary maps every data element to ICD-11, ICD-10, LOINC and SNOMED CT. For each
+mapping it gives the code(s), a title, a stated equivalence ("Equivalent", "Inexact", "Unmatched")
+and comments. `scripts/terminology.py` reads these columns, and the generator then:
+
+- publishes all of them as **`ConceptMap-dak-to-standard-terminologies`**, including inexact and
+  ambiguous matches;
+- puts a code **on the records** only when the DAK calls it *equivalent* and gives a single code:
+  - LOINC and SNOMED CT codes go into the Questionnaire's `item.code`, so each extracted
+    Observation carries them next to the DAK ID;
+  - SNOMED CT, ICD-11 and ICD-10 codes go into the PlanDefinition's action `code`, so they reach
+    the CarePlan from `$apply` (HAPI returns them) and then the Condition.
+
+What the classifications end up with:
+
+| Classification | Codes on the Condition | Why not more |
+|---|---|---|
+| Mastoiditis | SNOMED 52404001, ICD-11 AB11.3, ICD-10 H70.9 | — |
+| Acute ear infection | SNOMED 3110003, ICD-11 AB00, ICD-10 H66.9 | — |
+| Chronic ear infection | SNOMED 21186006, ICD-11 AB01, ICD-10 H66.9 | — |
+| Severe jaundice | DAK code only | No SNOMED in the DAK; ICD-11 has two alternatives (ME10.1&XS25, KA87.Z&XS25); ICD-10 P59.9 and LOINC are inexact |
+| Jaundice | DAK code only | No SNOMED; ICD-11 and ICD-10 each give two codes |
+| Prolonged jaundice, No jaundice, No ear infection | DAK code only | No mapping in the DAK / not classifiable |
+
+The HL7 validator checked the codes against tx.fhir.org ([`check/VALIDATION.txt`](check/VALIDATION.txt)).
+These are DAK mapping findings:
+
+- **SNOMED CT 16001004** (the DAK's code for "Ear pain") is **inactive** in current SNOMED CT.
+- **ICD-11 AB11.3:** the DAK's title ("Mastoiditis, not elsewhere classified", ICD-11 2022-02) no
+  longer matches the current display. The generator uses the current one.
+- The DAK calls mappings **equivalent** that cannot all be equivalent:
+  - Acute and Chronic ear infection share **ICD-10 H66.9** (the DAK's comment acknowledges it).
+  - "Jaundice" has two ICD-11 and two ICD-10 codes.
+  - "Yellow skin" and the "Jaundice" classification share **LOINC LA7450-5** (an answer code).
+  - "Yellow skin" is also mapped to a LOINC answer *list* (LL3918-1).
+- **ICD-10 and ICD-11 codes could not be checked**, because tx.fhir.org does not hold their content.
+  SNOMED CT and LOINC codes were checked.
+
+All 9 generated resources pass with 0 errors. These findings remain as warnings on the ConceptMap and
+on the ear Questionnaire (the inactive code).
+
+The emulator shows this in a **Codes (ConceptMap)** stage. When a classification is confirmed, a
+table shows, per terminology, what the DAK maps it to, the DAK's equivalence and comment, the
+terminology server's notes, and whether the code goes on the Condition and why not. The Condition then
+appears with the codes highlighted. Observations with standard codes are shown the same way.
+
 ## What worked
 
 - **Treating the spreadsheet as data.** Following merged cells and resolving labels through the
