@@ -638,6 +638,23 @@ function start() {
   renderApp();
 }
 
+// Where an answer ends up when its screen is saved, read from the Questionnaire item itself
+function destination(it) {
+  if (it.definition) {
+    const path = it.definition.split("#")[1];
+    const extra = it.linkId === "CHE.A.DE16" ? " (DAK answer mapped to the FHIR gender code)" : "";
+    return { short: `On save it goes into ${path}${extra}.`,
+      long: `Definition-based extraction: the item's "definition" is ${it.definition}, so when this screen is saved the answer is copied into ${path} of a new Patient resource${extra}. Until then no Patient exists; the answer lives only in the QuestionnaireResponse.` };
+  }
+  if (it.linkId === "CHE.A.DE06")
+    return { short: "On save it goes into the patient-birthTime extension on Patient.birthDate.",
+      long: "Time of birth has no plain Patient element, so the app writes it into the standard patient-birthTime extension on Patient.birthDate. The CQL reads it to work out age in hours." };
+  if ((it.extension || []).some(e => e.url === OBS_EXTRACT))
+    return { short: `On save it becomes an Observation coded ${it.linkId}.`,
+      long: `Observation-based extraction: the item is marked sdc-questionnaire-observationExtract, so when this screen is saved the answer becomes an Observation with code ${it.linkId} (${it.text}), subject = the Patient, encounter = this Encounter, value = the answer. That Observation is what the CQL reads.` };
+  return { short: "It stays in the QuestionnaireResponse only.", long: "This item is not extracted to another resource; it is kept in the QuestionnaireResponse." };
+}
+
 function setAnswer(link, value, multi) {
   const it = itemById(link);
   const before = new Map(allItems().map(i => [i.linkId, enabled(i)]));
@@ -648,9 +665,10 @@ function setAnswer(link, value, multi) {
   const qrItem = qrItems([it])[0] || { linkId: link, answer: [] };
   emit({ nodes: ["ui", "sdc"], check: 2, bad: probs.length > 0 && !(probs.length === 1 && probs[0].startsWith("An answer")),
     msg: probs.length ? `Answer recorded, with a problem: ${it.text}` : `Answer recorded: ${it.text}`,
-    sub: "Held in the QuestionnaireResponse in memory. Nothing is saved yet.",
-    what: `The form engine checks the answer against the Questionnaire item (type${it.required ? ", required" : ""}${it.answerOption ? ", allowed options" : ""}${(it.extension || []).some(e => e.url.endsWith("/regex")) ? ", regex" : ""}). ${probs.length ? "Problems: " + probs.join(" ") : "No problems."}`,
-    payload: { questionnaireItem: { linkId: it.linkId, code: it.code, type: it.type, required: it.required, answerOption: it.answerOption, enableWhen: it.enableWhen }, questionnaireResponseItem: qrItem } });
+    sub: `Held in the QuestionnaireResponse in memory. ${destination(it).short}`,
+    what: `${destination(it).long} The form engine checks the answer against the Questionnaire item (type${it.required ? ", required" : ""}${it.answerOption ? ", allowed options" : ""}${(it.extension || []).some(e => e.url.endsWith("/regex")) ? ", regex" : ""}). ${probs.length ? "Problems: " + probs.join(" ") : "No problems."}`,
+    payload: { questionnaireItem: { linkId: it.linkId, code: it.code, definition: it.definition, extension: it.extension, type: it.type, required: it.required, answerOption: it.answerOption, enableWhen: it.enableWhen },
+      questionnaireResponseItem: qrItem, onSave: destination(it).long } });
   // answers that no longer apply are removed, as SDC does
   for (const i of allItems()) {
     const was = before.get(i.linkId), now = enabled(i);
