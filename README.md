@@ -135,15 +135,23 @@ per rule are in `build/<key>/apply.json` and on the page.
 
 ## Consultation emulator
 
-[`docs/emulator.html`](docs/emulator.html) shows how the artefacts behave in use. On the left is a
-tablet (or phone) app taking a health worker through a consultation. On the right:
+[`docs/emulator.html`](docs/emulator.html) shows how the artefacts behave in use. It has two halves
+side by side:
 
-- **Where things happen:** an architecture map with three lanes (design time, the tablet, the server).
-  Each box lights up and counts the events it handles.
-- **What just happened:** a timeline, grouped by consultation stage.
-- **Inspector:** the exact FHIR JSON for each event, or the value of every CQL definition.
-- **Where data is checked:** six validation checkpoints, which light up as the consultation reaches
-  them.
+- **Left:** a tablet (or phone) app taking a health worker through a consultation.
+- **Right: "behind the scenes"**, one step at a time:
+  - a fixed strip of eight stages, each with its own colour:
+    - **the form:** Questionnaire → QuestionnaireResponse;
+    - **the record:** Patient/Encounter/Observation;
+    - **decision support:** PlanDefinition → CQL → CarePlan → Condition;
+    - **sync:** the FHIR server;
+  - one plain sentence saying what just happened, with the check that ran;
+  - the FHIR JSON or logic for that step, with what changed highlighted. CQL rows show
+    true/false/unknown, and PlanDefinition actions show kept ✓ or dropped ✗.
+
+"Pace" sets the speed: step by step (press "Next step"), slow, normal or fast. The tablet waits while
+the steps play, so each tap lines up with what it causes. "All steps so far" lets you go back to any
+step.
 
 ### The form comes from the DAK
 

@@ -3,26 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="A tablet consultation app built from the WHO CCC DAK, with a live view of the FHIR resources, CQL, PlanDefinitions, CarePlans, sync and validation behind each step.">
+<meta name="description" content="A tablet consultation app built from the WHO CCC DAK, side by side with the FHIR data behind each tap: Questionnaire, QuestionnaireResponse, Patient and Observations, CQL, PlanDefinition, CarePlan, Condition and sync.">
 <title>Consultation Emulator</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&family=JetBrains+Mono:wght@400;600&display=swap">
 <style>
-/* Layout: a working bench. The tablet on the left is the health worker's view; the right side is the
-   machine room: an architecture map that lights up, a timeline of events, an inspector, and the six
-   places where data is checked. */
+/* Layout: two things side by side. Left, the tablet the health worker uses. Right, "behind the scenes":
+   a fixed strip of eight stages (form -> record -> decision support -> server), one plain sentence for
+   the current step, and the FHIR JSON or logic for that step with what changed highlighted.
+   Each artefact type keeps one colour everywhere. */
 :root {
   --paper: #eef2f4; --sheet: #ffffff; --ink: #17262e; --muted: #56666f; --line: #d3dde2;
-  --accent: #1d5c78; --accent-soft: #e1eef4; --code-bg: #f1f5f7;
-  --bezel: #1b2329; --screen: #fbfcfc; --app-bar: #1d5c78; --app-bar-ink: #ffffff;
-  --l-design: #6b4fa3; --l-design-soft: #efe9fa; --l-device: #1d5c78; --l-device-soft: #e1eef4;
-  --l-net: #8a6d00; --l-net-soft: #fbf3d2; --l-server: #2f6b3f; --l-server-soft: #e3f2e7;
-  --pink: #f7d3dc; --pink-ink: #7a1834; --pink-edge: #d9748f;
-  --yellow: #fbefb4; --yellow-ink: #634d00; --yellow-edge: #d9b52a;
-  --green: #d3eedb; --green-ink: #1c5631; --green-edge: #5fb47b;
-  --none: #eceff1; --none-ink: #4b5960;
-  --bad: #a3242f; --bad-soft: #fbe3e5; --good: #1d6b3d; --good-soft: #def2e5; --warn: #8a5a00;
+  --accent: #1d5c78; --accent-soft: #e1eef4; --code-bg: #f4f7f8;
+  --bezel: #1b2329; --screen: #fbfcfc;
+  --c-form: #6b4fa3;   --c-form-soft: #efe9fa;    /* Questionnaire */
+  --c-ans: #9a6700;    --c-ans-soft: #fbf1d6;     /* QuestionnaireResponse */
+  --c-rec: #1d5c78;    --c-rec-soft: #e1eef4;     /* Patient, Encounter, Observation, Condition */
+  --c-logic: #0f7a6e;  --c-logic-soft: #dcf3ef;   /* CQL, PlanDefinition, CarePlan */
+  --c-srv: #4a5a66;    --c-srv-soft: #e7ecef;     /* FHIR server */
+  --hl: #fff1a8; --hl-ink: #17262e;
+  --bad: #a3242f; --bad-soft: #fbe3e5; --good: #1d6b3d; --good-soft: #def2e5; --warn: #8a5a00; --warn-soft: #fbf0d6;
   --tok-key: #1d5c78; --tok-str: #8a3b12; --tok-num: #5b3d99; --tok-lit: #1d6b3d;
   --f-display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
   --f-body: "Public Sans", "Segoe UI", system-ui, sans-serif;
@@ -31,20 +32,20 @@
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
   --paper: #0d1418; --sheet: #15212a; --ink: #e3ecef; --muted: #98a9b1; --line: #2a3a43;
-  --accent: #79bfdc; --accent-soft: #1b3442; --code-bg: #101b21;
-  --bezel: #000000; --screen: #f7f9fa; --app-bar: #1d5c78; --app-bar-ink: #ffffff;
-  --l-design: #b9a2f0; --l-design-soft: #2a2140; --l-device: #79bfdc; --l-device-soft: #173241;
-  --l-net: #e4c45c; --l-net-soft: #3a3214; --l-server: #8fd6a2; --l-server-soft: #18321f;
-  --bad: #ff8f97; --bad-soft: #3d1b20; --good: #7fdca1; --good-soft: #163423; --warn: #f2c66b;
+  --accent: #79bfdc; --accent-soft: #1b3442; --code-bg: #101b21; --bezel: #000000;
+  --c-form: #b9a2f0; --c-form-soft: #2a2140; --c-ans: #f0c45a; --c-ans-soft: #3a2f12;
+  --c-rec: #79bfdc; --c-rec-soft: #173241; --c-logic: #6fd6c6; --c-logic-soft: #123a35;
+  --c-srv: #b0c0ca; --c-srv-soft: #26323a; --hl: #5a4d10; --hl-ink: #fff4c2;
+  --bad: #ff8f97; --bad-soft: #3d1b20; --good: #7fdca1; --good-soft: #163423; --warn: #f2c66b; --warn-soft: #3a2f12;
   --tok-key: #8fd0ea; --tok-str: #f3b38c; --tok-num: #c7b2ff; --tok-lit: #8fe3ae;
   color-scheme: dark; } }
 :root[data-theme="dark"] {
   --paper: #0d1418; --sheet: #15212a; --ink: #e3ecef; --muted: #98a9b1; --line: #2a3a43;
-  --accent: #79bfdc; --accent-soft: #1b3442; --code-bg: #101b21;
-  --bezel: #000000; --screen: #f7f9fa; --app-bar: #1d5c78; --app-bar-ink: #ffffff;
-  --l-design: #b9a2f0; --l-design-soft: #2a2140; --l-device: #79bfdc; --l-device-soft: #173241;
-  --l-net: #e4c45c; --l-net-soft: #3a3214; --l-server: #8fd6a2; --l-server-soft: #18321f;
-  --bad: #ff8f97; --bad-soft: #3d1b20; --good: #7fdca1; --good-soft: #163423; --warn: #f2c66b;
+  --accent: #79bfdc; --accent-soft: #1b3442; --code-bg: #101b21; --bezel: #000000;
+  --c-form: #b9a2f0; --c-form-soft: #2a2140; --c-ans: #f0c45a; --c-ans-soft: #3a2f12;
+  --c-rec: #79bfdc; --c-rec-soft: #173241; --c-logic: #6fd6c6; --c-logic-soft: #123a35;
+  --c-srv: #b0c0ca; --c-srv-soft: #26323a; --hl: #5a4d10; --hl-ink: #fff4c2;
+  --bad: #ff8f97; --bad-soft: #3d1b20; --good: #7fdca1; --good-soft: #163423; --warn: #f2c66b; --warn-soft: #3a2f12;
   --tok-key: #8fd0ea; --tok-str: #f3b38c; --tok-num: #c7b2ff; --tok-lit: #8fe3ae;
   color-scheme: dark; }
 
@@ -52,58 +53,63 @@
 html { -webkit-text-size-adjust: 100%; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
 body { margin: 0; background: var(--paper); color: var(--ink); font: 400 0.95rem/1.55 var(--f-body); }
 [hidden] { display: none !important; }
-.wrap { max-width: 96rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 1.5rem 3rem; display: grid; gap: 1.25rem; }
+.wrap { max-width: 100rem; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 1.25rem 3rem; display: grid; gap: 1rem; }
 h1, h2, h3 { font-family: var(--f-display); margin: 0; line-height: 1.15; text-wrap: balance; }
-h1 { font-size: clamp(1.6rem, 3vw, 2.3rem); font-weight: 800; }
-h2 { font-size: 1.15rem; font-weight: 800; }
+h1 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 800; }
+h2 { font-size: 1.1rem; font-weight: 800; }
 h3 { font-size: 0.98rem; font-weight: 600; }
 p { margin: 0; }
 a { color: var(--accent); text-underline-offset: 2px; }
 button, select, input { font: inherit; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-code, .mono { font-family: var(--f-mono); font-size: 0.85em; }
+code { font-family: var(--f-mono); font-size: 0.85em; }
 .hint { color: var(--muted); font-size: 0.84rem; }
 .eyebrow { font: 600 0.72rem/1 var(--f-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
-header.top { display: grid; gap: 0.5rem; }
-header.top p { max-width: 80ch; color: var(--muted); }
+header.top { display: grid; gap: 0.4rem; }
+header.top p { max-width: 90ch; color: var(--muted); }
 
-/* controls */
-.controls { display: flex; flex-wrap: wrap; gap: 0.75rem 1.25rem; align-items: end; background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 0.85rem 1rem; }
+/* settings */
+.controls { display: flex; flex-wrap: wrap; gap: 0.7rem 1.1rem; align-items: end; background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 0.75rem 0.9rem; }
 .ctl { display: grid; gap: 0.3rem; }
-.ctl > span { font: 600 0.72rem/1 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.ctl > span { font: 600 0.68rem/1 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
 .seg { display: inline-flex; border: 1px solid var(--line); border-radius: 7px; overflow: hidden; }
-.seg button { border: 0; border-left: 1px solid var(--line); background: var(--paper); color: var(--muted); font-weight: 600; font-size: 0.84rem; padding: 0.42rem 0.7rem; cursor: pointer; }
+.seg button { border: 0; border-left: 1px solid var(--line); background: var(--paper); color: var(--muted); font-weight: 600; font-size: 0.83rem; padding: 0.4rem 0.65rem; cursor: pointer; }
 .seg button:first-child { border-left: 0; }
 .seg button[aria-pressed="true"] { background: var(--accent); color: var(--sheet); }
-.ctl select { padding: 0.42rem 0.55rem; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); color: var(--ink); max-width: 100%; }
-.btn { border: 1px solid var(--line); background: var(--sheet); color: var(--ink); border-radius: 7px; padding: 0.42rem 0.8rem; font-weight: 600; font-size: 0.86rem; cursor: pointer; }
+.ctl select { padding: 0.4rem 0.5rem; border: 1px solid var(--line); border-radius: 7px; background: var(--paper); color: var(--ink); max-width: 100%; }
+.btn { border: 1px solid var(--line); background: var(--sheet); color: var(--ink); border-radius: 7px; padding: 0.4rem 0.8rem; font-weight: 600; font-size: 0.85rem; cursor: pointer; }
 .btn.primary { background: var(--accent); color: var(--sheet); border-color: var(--accent); }
-.spacer { flex: 1 1 auto; }
+.btn:disabled { opacity: 0.5; cursor: default; }
 
-/* bench */
+/* the two halves */
 .bench { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 1.25rem; align-items: start; }
-.devicecol { display: grid; gap: 0.6rem; justify-items: center; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 0.75rem); }
-.device { background: var(--bezel); border-radius: 28px; padding: 18px; box-shadow: 0 10px 30px rgba(0,0,0,0.18); }
-.device.tablet { width: min(34rem, calc(100vw - 32px)); }
-.device.phone { width: min(23.5rem, calc(100vw - 32px)); border-radius: 36px; padding: 14px; }
-.screen { background: var(--screen); color: #17262e; border-radius: 12px; overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr); height: min(44rem, 78vh); }
-.device.phone .screen { border-radius: 24px; height: min(46rem, 80vh); }
-.devcap { font-size: 0.8rem; color: var(--muted); text-align: center; max-width: 34rem; }
+.devicecol { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 0.75rem); display: grid; gap: 0.5rem; justify-items: center; }
+.device { background: var(--bezel); border-radius: 28px; padding: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.18); position: relative; }
+.device.tablet { width: min(30rem, calc(100vw - 32px)); }
+.device.phone { width: min(23rem, calc(100vw - 32px)); border-radius: 36px; padding: 13px; }
+.screen { background: var(--screen); color: #17262e; border-radius: 12px; overflow: hidden; display: grid; grid-template-rows: auto minmax(0, 1fr); height: min(46rem, 82vh); position: relative; }
+.device.phone .screen { border-radius: 24px; }
+.busy { position: absolute; left: 0.75rem; right: 0.75rem; bottom: 0.75rem; background: #17262e; color: #fff; border-radius: 10px; padding: 0.55rem 0.75rem; font-size: 0.82rem; display: flex; gap: 0.5rem; align-items: center; box-shadow: 0 6px 18px rgba(0,0,0,0.25); }
+.busy .dotp { width: 0.6rem; height: 0.6rem; border-radius: 50%; background: #f0c45a; flex: none; animation: blink 1s ease-in-out infinite; }
+@keyframes blink { 50% { opacity: 0.25; } }
+.screen.locked .appbody { pointer-events: none; }
 
 /* the app (always light, like a real device screen) */
-.appbar { background: var(--app-bar); color: var(--app-bar-ink); padding: 0.65rem 0.9rem; display: flex; align-items: center; gap: 0.6rem; }
+.appbar { background: #1d5c78; color: #fff; padding: 0.6rem 0.85rem; display: flex; align-items: center; gap: 0.5rem; }
 .appbar b { font-family: var(--f-display); font-size: 1rem; flex: 1 1 auto; }
-.pill { font-size: 0.72rem; font-weight: 600; padding: 0.2rem 0.5rem; border-radius: 999px; background: rgba(255,255,255,0.16); white-space: nowrap; }
+.pill { font-size: 0.7rem; font-weight: 600; padding: 0.2rem 0.5rem; border-radius: 999px; background: rgba(255,255,255,0.16); white-space: nowrap; }
 .pill.off { background: #a3242f; }
-.appbody { overflow: auto; padding: 1rem; display: grid; gap: 0.9rem; align-content: start; }
+.appbody { overflow: auto; padding: 1rem 1rem 4.5rem; display: grid; gap: 0.85rem; align-content: start; }
 .appbody h2 { color: #17262e; font-size: 1.15rem; }
 .steps { display: flex; gap: 0.3rem; }
 .steps i { flex: 1; height: 5px; border-radius: 3px; background: #d3dde2; }
 .steps i.on { background: #1d5c78; }
-.q { display: grid; gap: 0.35rem; padding: 0.7rem 0.8rem; border: 1px solid #d3dde2; border-radius: 10px; background: #fff; }
+.q { display: grid; gap: 0.35rem; padding: 0.7rem 0.8rem; border: 1px solid #d3dde2; border-radius: 10px; background: #fff; transition: box-shadow .3s, border-color .3s; }
 .q.err { border-color: #a3242f; background: #fdf1f2; }
+.q.focus { border-color: #6b4fa3; box-shadow: 0 0 0 3px #e6dcfa; }
+.q.appear { animation: appear .6s ease-out; }
+@keyframes appear { from { background: #efe9fa; } to { background: #fff; } }
 .q .qt { font-weight: 600; display: flex; gap: 0.5rem; align-items: start; justify-content: space-between; }
-.q .qt code { font-weight: 400; color: #6a7a83; font-size: 0.72rem; }
 .q .help { font-size: 0.82rem; color: #4a5960; background: #f1f5f7; border-radius: 7px; padding: 0.5rem 0.6rem; white-space: pre-line; }
 .helpbtn { border: 1px solid #c4d1d7; background: #fff; color: #1d5c78; border-radius: 999px; width: 1.6rem; height: 1.6rem; font-weight: 700; cursor: pointer; flex: none; }
 .opts { display: flex; flex-wrap: wrap; gap: 0.4rem; }
@@ -127,162 +133,158 @@ header.top p { max-width: 80ch; color: var(--muted); }
 .homecard { display: grid; gap: 0.6rem; padding: 1rem; border: 1px dashed #c4d1d7; border-radius: 12px; background: #fff; }
 .kv { display: grid; grid-template-columns: auto 1fr; gap: 0.2rem 0.8rem; font-size: 0.86rem; }
 .kv dt { color: #6a7a83; } .kv dd { margin: 0; font-weight: 600; }
-.spinner { width: 1.2rem; height: 1.2rem; border-radius: 50%; border: 3px solid #c4d1d7; border-top-color: #1d5c78; animation: spin 0.8s linear infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) { .spinner { animation: none; } .node.active { animation: none !important; } }
 
-/* backstage */
-.backstage { display: grid; gap: 1rem; min-width: 0; }
-.panel { background: var(--sheet); border: 1px solid var(--line); border-radius: 10px; padding: 1rem; display: grid; gap: 0.75rem; min-width: 0; }
-.panelhead { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
-.map { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.6fr) auto minmax(0, 1.2fr); gap: 0.6rem; align-items: stretch; }
-.lane { border-radius: 9px; padding: 0.6rem; display: grid; gap: 0.45rem; align-content: start; min-width: 0; }
-.lane > .lt { font: 600 0.68rem/1.2 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; }
-.lane.design { background: var(--l-design-soft); } .lane.design > .lt { color: var(--l-design); }
-.lane.device { background: var(--l-device-soft); } .lane.device > .lt { color: var(--l-device); }
-.lane.net { background: var(--l-net-soft); display: grid; place-items: center; writing-mode: vertical-rl; padding: 0.6rem 0.35rem; }
-.lane.net > .lt { color: var(--l-net); }
-.lane.server { background: var(--l-server-soft); } .lane.server > .lt { color: var(--l-server); }
-.node { background: var(--sheet); border: 1px solid var(--line); border-radius: 7px; padding: 0.45rem 0.55rem; display: grid; gap: 0.1rem; position: relative; transition: border-color .25s, box-shadow .25s; }
-.node b { font-size: 0.82rem; }
-.node span { font-size: 0.72rem; color: var(--muted); line-height: 1.3; }
-.node .cnt { position: absolute; top: -0.45rem; right: -0.35rem; background: var(--accent); color: var(--sheet); font: 600 0.66rem/1 var(--f-mono); padding: 0.2rem 0.35rem; border-radius: 999px; }
-.node.active { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); animation: pulse 1.2s ease-out 1; }
-.node.fail { border-color: var(--bad); box-shadow: 0 0 0 3px var(--bad-soft); }
-.lane.net.active { outline: 3px solid var(--l-net); }
-.lane.net.down { background: var(--bad-soft); } .lane.net.down > .lt { color: var(--bad); }
-@keyframes pulse { 0% { box-shadow: 0 0 0 0 var(--accent-soft); } 60% { box-shadow: 0 0 0 7px var(--accent-soft); } 100% { box-shadow: 0 0 0 3px var(--accent-soft); } }
-.lower { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 1rem; align-items: start; }
-.timeline { display: grid; gap: 0.35rem; max-height: 34rem; overflow: auto; padding-right: 0.25rem; }
-.ev { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 0.15rem 0.6rem; text-align: left; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); border-radius: 8px; padding: 0.5rem 0.6rem; cursor: pointer; border-left-width: 4px; }
-.ev[aria-pressed="true"] { background: var(--accent-soft); }
-.ev .t { font: 400 0.7rem/1.4 var(--f-mono); color: var(--muted); grid-row: span 2; }
-.ev .m { font-size: 0.85rem; font-weight: 600; }
-.ev .s { font-size: 0.76rem; color: var(--muted); }
-.ev.design { border-left-color: var(--l-design); } .ev.device { border-left-color: var(--l-device); }
-.ev.net { border-left-color: var(--l-net); } .ev.server { border-left-color: var(--l-server); }
-.ev.bad { border-left-color: var(--bad); } .ev.bad .m { color: var(--bad); }
-.stagehdr { font: 600 0.7rem/1 var(--f-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); padding: 0.5rem 0 0.15rem; }
-.inspector { display: grid; gap: 0.6rem; min-width: 0; }
-.inspector .what { font-size: 0.88rem; }
-.tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
-.tag { font: 600 0.68rem/1 var(--f-mono); padding: 0.28rem 0.45rem; border-radius: 4px; background: var(--accent-soft); color: var(--accent); }
-.tag.design { background: var(--l-design-soft); color: var(--l-design); } .tag.device { background: var(--l-device-soft); color: var(--l-device); }
-.tag.net { background: var(--l-net-soft); color: var(--l-net); } .tag.server { background: var(--l-server-soft); color: var(--l-server); }
-.tag.cp { background: var(--good-soft); color: var(--good); } .tag.cpbad { background: var(--bad-soft); color: var(--bad); }
-pre { margin: 0; background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 0.75rem 0.85rem; overflow: auto; max-height: 30rem; font: 400 0.74rem/1.55 var(--f-mono); color: var(--ink); }
+/* behind the scenes */
+.scenes { background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; display: grid; gap: 0.9rem; min-width: 0; }
+.scenehead { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
+.where { font-size: 0.82rem; color: var(--muted); }
+.where b { color: var(--ink); }
+.pipe { display: grid; grid-template-columns: 2fr 1fr 4fr 1fr; gap: 0.5rem; }
+.grp { display: grid; gap: 0.35rem; min-width: 0; }
+.grp > .gl { font: 600 0.66rem/1.2 var(--f-mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); padding-left: 0.1rem; }
+.grp > .chips { display: grid; gap: 0.35rem; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+.chip { border: 2px solid var(--line); border-radius: 9px; padding: 0.45rem 0.5rem; display: grid; gap: 0.05rem; background: var(--sheet); min-width: 0; transition: border-color .25s, background-color .25s, transform .25s; position: relative; }
+.chip b { font-size: 0.8rem; line-height: 1.2; }
+.chip .ty { font: 600 0.64rem/1.25 var(--f-mono); overflow-wrap: break-word; hyphens: manual; }
+.chip .st { font-size: 0.7rem; color: var(--muted); line-height: 1.25; }
+.chip .loc { font: 600 0.6rem/1 var(--f-mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.chip.form .ty { color: var(--c-form); } .chip.ans .ty { color: var(--c-ans); } .chip.rec .ty { color: var(--c-rec); } .chip.logic .ty { color: var(--c-logic); } .chip.srv .ty { color: var(--c-srv); }
+.chip.on { transform: translateY(-2px); }
+.chip.form.on { border-color: var(--c-form); background: var(--c-form-soft); } .chip.ans.on { border-color: var(--c-ans); background: var(--c-ans-soft); }
+.chip.rec.on { border-color: var(--c-rec); background: var(--c-rec-soft); } .chip.logic.on { border-color: var(--c-logic); background: var(--c-logic-soft); }
+.chip.srv.on { border-color: var(--c-srv); background: var(--c-srv-soft); }
+.chip.bad.on { border-color: var(--bad); background: var(--bad-soft); }
+.chip.done:not(.on) { border-style: solid; border-color: color-mix(in srgb, var(--line) 50%, var(--ink) 20%); }
+.narr { border-radius: 10px; padding: 0.85rem 1rem; display: grid; gap: 0.4rem; border-left: 6px solid var(--line); background: var(--paper); }
+.narr.form { border-left-color: var(--c-form); } .narr.ans { border-left-color: var(--c-ans); } .narr.rec { border-left-color: var(--c-rec); }
+.narr.logic { border-left-color: var(--c-logic); } .narr.srv { border-left-color: var(--c-srv); } .narr.bad { border-left-color: var(--bad); }
+.narr .step { font: 600 0.7rem/1 var(--f-mono); color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; }
+.narr h3 { font-size: 1.15rem; font-weight: 800; }
+.narr p { font-size: 0.95rem; max-width: 80ch; }
+.check { font-size: 0.84rem; font-weight: 600; padding: 0.3rem 0.55rem; border-radius: 6px; justify-self: start; }
+.check.ok { background: var(--good-soft); color: var(--good); } .check.bad { background: var(--bad-soft); color: var(--bad); } .check.warn { background: var(--warn-soft); color: var(--warn); }
+.narrbar { display: flex; gap: 0.5rem; align-items: center; flex-wrap: wrap; }
+.view { display: grid; gap: 0.6rem; min-width: 0; }
+.viewhead { display: flex; gap: 0.5rem; align-items: baseline; flex-wrap: wrap; }
+.badge { font: 600 0.7rem/1 var(--f-mono); padding: 0.3rem 0.5rem; border-radius: 5px; }
+.badge.form { background: var(--c-form-soft); color: var(--c-form); } .badge.ans { background: var(--c-ans-soft); color: var(--c-ans); }
+.badge.rec { background: var(--c-rec-soft); color: var(--c-rec); } .badge.logic { background: var(--c-logic-soft); color: var(--c-logic); } .badge.srv { background: var(--c-srv-soft); color: var(--c-srv); }
+pre { margin: 0; background: var(--code-bg); border: 1px solid var(--line); border-radius: 8px; padding: 0.75rem 0.85rem; overflow: auto; max-height: 32rem; font: 400 0.75rem/1.55 var(--f-mono); color: var(--ink); }
 .tk { color: var(--tok-key); } .ts { color: var(--tok-str); } .tn { color: var(--tok-num); } .tl { color: var(--tok-lit); font-weight: 600; }
-table.defs { border-collapse: collapse; width: 100%; font-size: 0.8rem; }
-table.defs td, table.defs th { padding: 0.3rem 0.45rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
-table.defs th { font: 600 0.68rem/1.2 var(--f-mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.hlj { background: var(--hl); color: var(--hl-ink); border-radius: 3px; box-shadow: 0 0 0 2px var(--hl); animation: flash 1.6s ease-out; }
+.hlj .tk, .hlj .ts, .hlj .tn, .hlj .tl { color: inherit; }
+@keyframes flash { 0% { box-shadow: 0 0 0 6px var(--hl); } 100% { box-shadow: 0 0 0 2px var(--hl); } }
+.reslist { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+.res { border: 1px solid var(--line); background: var(--sheet); color: var(--ink); border-radius: 7px; padding: 0.3rem 0.55rem; font: 600 0.74rem/1.3 var(--f-mono); cursor: pointer; }
+.res.new { border-color: var(--c-rec); background: var(--c-rec-soft); color: var(--c-rec); animation: pop .5s ease-out; }
+.res[aria-pressed="true"] { outline: 2px solid var(--accent); }
+@keyframes pop { from { transform: scale(0.8); opacity: 0; } to { transform: none; opacity: 1; } }
+table.defs { border-collapse: collapse; width: 100%; font-size: 0.82rem; }
+table.defs td, table.defs th { padding: 0.32rem 0.5rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+table.defs th { font: 600 0.66rem/1.2 var(--f-mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+table.defs tr.row { animation: rowin .35s ease-out both; }
+@keyframes rowin { from { opacity: 0; transform: translateX(-6px); } to { opacity: 1; transform: none; } }
 .v-true { color: var(--good); font-weight: 700; } .v-false { color: var(--muted); } .v-null { color: var(--warn); font-weight: 600; }
-.checks { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.6rem; }
-.chk { border: 1px solid var(--line); border-radius: 9px; padding: 0.65rem 0.7rem; display: grid; gap: 0.3rem; align-content: start; background: var(--sheet); border-top-width: 4px; }
-.chk .n { font: 600 0.7rem/1 var(--f-mono); color: var(--muted); }
-.chk b { font-size: 0.86rem; }
-.chk p { font-size: 0.76rem; color: var(--muted); overflow-wrap: anywhere; }
-.chk .st { font: 600 0.72rem/1.3 var(--f-mono); }
-.chk.idle { border-top-color: var(--line); } .chk.ok { border-top-color: var(--good); } .chk.ok .st { color: var(--good); }
-.chk.bad { border-top-color: var(--bad); } .chk.bad .st { color: var(--bad); }
-.chk.warn { border-top-color: var(--warn); } .chk.warn .st { color: var(--warn); }
-.chk.design { border-top-color: var(--l-design); }
-.explain { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+tr.fired td { background: var(--good-soft); }
+.acts { display: grid; gap: 0.45rem; }
+.act { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.2rem 0.75rem; border: 1px solid var(--line); border-radius: 9px; padding: 0.55rem 0.7rem; align-items: center; transition: opacity .4s, background-color .4s; }
+.act .cond { font: 400 0.76rem/1.4 var(--f-mono); color: var(--muted); }
+.act .res2 { font: 600 0.8rem/1 var(--f-mono); grid-row: span 2; }
+.act.kept { border-color: var(--c-logic); background: var(--c-logic-soft); } .act.kept .res2 { color: var(--c-logic); }
+.act.dropped { opacity: 0.45; } .act.pending .res2 { color: var(--muted); }
+.flowline { display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center; font-size: 0.82rem; }
+.flowline .badge { font-size: 0.66rem; }
+details.hist summary { cursor: pointer; font-weight: 600; font-size: 0.88rem; }
+.histlist { display: grid; gap: 0.25rem; margin-top: 0.5rem; max-height: 18rem; overflow: auto; }
+.hi { display: flex; gap: 0.5rem; align-items: baseline; text-align: left; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); border-radius: 7px; padding: 0.35rem 0.55rem; cursor: pointer; font-size: 0.82rem; }
+.hi[aria-pressed="true"] { background: var(--accent-soft); }
+.hi .n { font: 600 0.7rem/1 var(--f-mono); color: var(--muted); min-width: 2rem; }
+.explain { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; }
 .explain > div { display: grid; gap: 0.35rem; align-content: start; }
 .explain p { font-size: 0.86rem; color: var(--muted); }
 .loaderr { padding: 1rem; border: 1px solid var(--bad); color: var(--bad); border-radius: 8px; }
 
-@media (max-width: 1180px) { .bench { grid-template-columns: minmax(0, 1fr); } .devicecol { position: static; } .checks { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (max-width: 760px) {
-  .map { grid-template-columns: minmax(0, 1fr); } .lane.net { writing-mode: horizontal-tb; }
-  .lower, .explain { grid-template-columns: minmax(0, 1fr); } .checks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 1200px) { .pipe { grid-template-columns: 1fr 1fr; } .grp.dec { grid-column: 1 / -1; } }
+@media (max-width: 1000px) { .bench { grid-template-columns: minmax(0, 1fr); } .devicecol { position: static; } }
+@media (max-width: 640px) {
+  .pipe { grid-template-columns: minmax(0, 1fr); } .grp > .chips { grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-columns: auto; }
+  .explain { grid-template-columns: minmax(0, 1fr); }
 }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
 </style>
 </head>
 <body>
 <div class="wrap">
   <header class="top">
-    <span class="eyebrow">WHO CCC DAK v1.0.0 · <a href="./">back to DAK Rule Check</a> · page version 19 Dec 2026 (b)</span>
+    <span class="eyebrow">WHO CCC DAK v1.0.0 · <a href="./">back to DAK Rule Check</a> · page version 19 Dec 2026 (d)</span>
     <h1>Consultation emulator</h1>
-    <p>The tablet is what a health worker sees during a consultation. The panel beside it shows what happens underneath: which FHIR resources each answer becomes, where they are stored, when the CQL and PlanDefinition run, what CarePlan comes back, how data reaches the server, and where each check happens. The form, CQL and PlanDefinition are the real generated artefacts; the CQL runs in your browser with the same engine the tests use.</p>
+    <p>Left: the tablet a health worker uses. Right: what each tap does in FHIR, one step at a time. Answers first go into the form’s answer sheet; saving a screen turns them into clinical FHIR resources; “Run decision support” applies the PlanDefinition, which runs the CQL and returns a CarePlan; confirming saves Conditions; finishing syncs everything to the server.</p>
   </header>
 
   <div id="loaderr" class="loaderr" hidden>The data files did not load. Open this page from its web address (https://haskewc.github.io/ccc-dak-jaundice-l3/emulator.html), not as a local file.</div>
 
   <div class="controls" role="group" aria-label="Emulator settings">
     <label class="ctl"><span>Consultation</span><select id="tableSel"></select></label>
-    <div class="ctl"><span>Decision support runs</span><div class="seg" id="cdsSeg"><button type="button" data-v="device" aria-pressed="true">On the tablet</button><button type="button" data-v="server" aria-pressed="false">On the FHIR server</button></div></div>
+    <label class="ctl"><span>Example child (fictional)</span><select id="exSel"></select></label>
+    <div class="ctl"><span>&nbsp;</span><div style="display:flex;gap:.45rem"><button class="btn primary" type="button" id="playBtn">Play it through</button><button class="btn" type="button" id="fillBtn">Fill answers</button><button class="btn" type="button" id="resetBtn">Restart</button></div></div>
+    <div class="ctl"><span>Pace</span><div class="seg" id="paceSeg"><button type="button" data-v="step" aria-pressed="false">Step by step</button><button type="button" data-v="slow" aria-pressed="true">Slow</button><button type="button" data-v="normal" aria-pressed="false">Normal</button><button type="button" data-v="fast" aria-pressed="false">Fast</button></div></div>
+    <div class="ctl"><span>Decision support runs</span><div class="seg" id="cdsSeg"><button type="button" data-v="device" aria-pressed="true">On the tablet</button><button type="button" data-v="server" aria-pressed="false">On the server</button></div></div>
     <div class="ctl"><span>Network</span><div class="seg" id="netSeg"><button type="button" data-v="on" aria-pressed="true">Online</button><button type="button" data-v="off" aria-pressed="false">Offline</button></div></div>
     <div class="ctl"><span>Device</span><div class="seg" id="devSeg"><button type="button" data-v="tablet" aria-pressed="true">Tablet</button><button type="button" data-v="phone" aria-pressed="false">Phone</button></div></div>
-    <label class="ctl"><span>Example child (fictional)</span><select id="exSel"></select></label>
-    <div class="ctl"><span>&nbsp;</span><div style="display:flex;gap:.5rem"><button class="btn primary" type="button" id="playBtn">Play it through</button><button class="btn" type="button" id="fillBtn">Fill answers</button><button class="btn" type="button" id="resetBtn">Restart</button></div></div>
   </div>
 
   <div class="bench">
     <div class="devicecol">
       <div class="device tablet" id="device">
-        <div class="screen">
-          <div class="appbar"><b>CCC consultation</b><span class="pill" id="netPill">Online</span><span class="pill" id="syncPill">Nothing to sync</span></div>
+        <div class="screen" id="screen">
+          <div class="appbar"><b>CCC consultation</b><span class="pill" id="netPill">Online</span><span class="pill" id="syncPill">All synced</span></div>
           <div class="appbody" id="app" aria-live="polite"></div>
+          <div class="busy" id="busy" hidden><span class="dotp"></span><span id="busyText">Showing what happens behind the scenes…</span></div>
         </div>
       </div>
-      <p class="devcap" id="devcap"></p>
     </div>
 
-    <div class="backstage">
-      <div class="panel">
-        <div class="panelhead"><h2>Where things happen</h2><span class="hint">Blue: boxes involved in the selected event. Red: where it went wrong. Numbers: events per box so far. Click an event to replay where it happened.</span></div>
-        <div class="map">
-          <div class="lane design"><span class="lt">Design time · before deployment</span>
-            <div class="node" data-node="dak"><b>DAK spreadsheets</b><span>Decision tables and data dictionary (L2)</span></div>
-            <div class="node" data-node="pipe"><b>Conversion pipeline</b><span>Extract, generate, compile CQL, run 2,912 test children</span></div>
-            <div class="node" data-node="ig"><b>Validated artefacts (L3)</b><span>Questionnaire, PlanDefinition, Library (CQL + ELM), CodeSystem</span></div>
-          </div>
-          <div class="lane device"><span class="lt">On the tablet · Android FHIR SDK pattern</span>
-            <div class="node" data-node="ui"><b>App screens</b><span>What the health worker sees and taps</span></div>
-            <div class="node" data-node="sdc"><b>Form engine (SDC)</b><span>Renders the Questionnaire, checks answers, builds the QuestionnaireResponse, extracts resources</span></div>
-            <div class="node" data-node="store"><b>Local FHIR store</b><span>FHIR Engine database on the device; keeps working offline; queues changes</span></div>
-            <div class="node" data-node="cds"><b>Decision support (Workflow)</b><span>CQL engine + PlanDefinition $apply, on the device</span></div>
-            <div class="node" data-node="sync"><b>Sync</b><span>Uploads queued changes when there is a connection</span></div>
-          </div>
-          <div class="lane net" id="netLane"><span class="lt" id="netLabel">Network</span></div>
-          <div class="lane server"><span class="lt">Server · e.g. HAPI FHIR</span>
-            <div class="node" data-node="api"><b>FHIR REST API</b><span>Receives transactions and operation calls</span></div>
-            <div class="node" data-node="sval"><b>Server validation</b><span>Parses every resource; checks profiles if configured</span></div>
-            <div class="node" data-node="db"><b>FHIR database</b><span>The shared record; feeds reporting (e.g. DHIS2)</span></div>
-            <div class="node" data-node="scr"><b>Clinical reasoning</b><span>CQL engine + PlanDefinition $apply, on the server</span></div>
-          </div>
-        </div>
+    <section class="scenes" aria-labelledby="scenes-h">
+      <div class="scenehead"><h2 id="scenes-h">Behind the scenes</h2><span class="where" id="where"></span></div>
+      <div class="pipe" id="pipe">
+        <div class="grp"><span class="gl">The form</span><div class="chips">
+          <div class="chip form" data-stage="form"><b>Form definition</b><span class="ty">Questionnaire</span><span class="st" data-st="form"></span><span class="loc">on the tablet</span></div>
+          <div class="chip ans" data-stage="ans"><b>Answer sheet</b><span class="ty">Questionnaire&shy;Response</span><span class="st" data-st="ans"></span><span class="loc">on the tablet</span></div>
+        </div></div>
+        <div class="grp"><span class="gl">The record</span><div class="chips">
+          <div class="chip rec" data-stage="rec"><b>Clinical data</b><span class="ty">Patient · Encounter · Observation</span><span class="st" data-st="rec"></span><span class="loc">on the tablet</span></div>
+        </div></div>
+        <div class="grp dec"><span class="gl">Decision support</span><div class="chips">
+          <div class="chip logic" data-stage="pd"><b>Plan</b><span class="ty">Plan&shy;Definition</span><span class="st" data-st="pd"></span><span class="loc" data-loc>on the tablet</span></div>
+          <div class="chip logic" data-stage="cql"><b>Logic</b><span class="ty">CQL Library</span><span class="st" data-st="cql"></span><span class="loc" data-loc>on the tablet</span></div>
+          <div class="chip logic" data-stage="cp"><b>Proposal</b><span class="ty">CarePlan</span><span class="st" data-st="cp"></span><span class="loc" data-loc>on the tablet</span></div>
+          <div class="chip rec" data-stage="cond"><b>Result saved</b><span class="ty">Condition</span><span class="st" data-st="cond"></span><span class="loc">on the tablet</span></div>
+        </div></div>
+        <div class="grp"><span class="gl">Sync</span><div class="chips">
+          <div class="chip srv" data-stage="srv"><b>FHIR server</b><span class="ty">transaction Bundle</span><span class="st" data-st="srv"></span><span class="loc">remote</span></div>
+        </div></div>
       </div>
 
-      <div class="lower">
-        <div class="panel">
-          <div class="panelhead"><h2>What just happened</h2><span class="hint" id="evCount"></span></div>
-          <div class="timeline" id="timeline"></div>
-        </div>
-        <div class="panel inspector">
-          <div class="panelhead"><h2 id="insTitle">Inspector</h2></div>
-          <div class="tags" id="insTags"></div>
-          <p class="what" id="insWhat">Select an event to see its data.</p>
-          <div id="insBody"></div>
-        </div>
+      <div class="narr" id="narr">
+        <span class="step" id="narrStep"></span>
+        <h3 id="narrTitle">Start a consultation on the tablet</h3>
+        <p id="narrText">Or choose an example child and press “Play it through”. Each step will appear here, with the FHIR data it produces below.</p>
+        <span class="check" id="narrCheck" hidden></span>
+        <div class="narrbar"><button class="btn primary" type="button" id="nextStep" hidden>Next step</button><button class="btn" type="button" id="skipSteps" hidden>Show the rest at once</button><span class="hint" id="queueInfo"></span></div>
       </div>
 
-      <div class="panel">
-        <div class="panelhead"><h2>Where data is checked</h2><span class="hint">Each check lights up when the consultation reaches it.</span></div>
-        <div class="checks" id="checks"></div>
-      </div>
-    </div>
+      <div class="view" id="view"></div>
+
+      <details class="hist" id="hist"><summary id="histSum">All steps so far</summary><div class="histlist" id="histList"></div></details>
+    </section>
   </div>
 
-  <div class="panel">
-    <h2>How to read this</h2>
-    <div class="explain">
-      <div><h3>The form is a FHIR Questionnaire</h3><p>Built from the DAK data dictionary: question wording, help text, answer options and their DAK codes, required flags, and when a question appears (the DAK’s “conditional logic”). The app does not hard-code questions; it renders the Questionnaire. Answers collect in a QuestionnaireResponse, and each clinical answer is extracted as an Observation coded with its DAK data element ID.</p></div>
-      <div><h3>CQL decides; the PlanDefinition acts</h3><p>The CQL Library reads the Patient and Observations and works out which DAK rows apply. The PlanDefinition’s actions each point at one CQL definition; applying it returns a CarePlan with only the actions that hold. The health worker confirms, and the app records a Condition for each classification.</p></div>
-      <div><h3>On the tablet or on the server</h3><p>With the Android FHIR SDK, forms, storage and decision support all run on the device, so a consultation works without a connection and syncs later. The alternative is to send the data and call <code>$apply</code> on the server, which needs a connection at the moment of classification. Switch “Decision support runs” and “Network” to compare.</p></div>
-    </div>
-    <p class="hint">What is real here: the Questionnaire, CQL (compiled ELM), PlanDefinition and CodeSystem are the generated artefacts, and the CQL executes in this page with cql-execution 3.3.2. What is simulated: the device store, the network and the server, which this page plays in memory. The repository’s tests ran the same PlanDefinitions through a real HAPI FHIR server for 2,912 test children, all matching. Not for clinical use.</p>
+  <div class="explain">
+    <div><h3>Questionnaire or FHIR resource?</h3><p>The <b>Questionnaire</b> is the form definition, built from the DAK data dictionary; it never changes during a consultation. The <b>QuestionnaireResponse</b> is the answer sheet; it fills up as you tap. Neither is the clinical record. When a screen is saved, the answers are copied into <b>Patient</b> and <b>Observation</b> resources, each Observation coded with its DAK data element ID. Those are what the logic reads.</p></div>
+    <div><h3>PlanDefinition → CQL → CarePlan</h3><p>The <b>PlanDefinition</b> lists the possible classifications as actions; each action’s condition is the name of a <b>CQL</b> definition. Applying it (<code>$apply</code>) runs the CQL against this child’s Observations and keeps only the actions whose condition is true. The result is a <b>CarePlan</b>: a proposal. Only when the health worker confirms is each classification saved as a <b>Condition</b>.</p></div>
+    <div><h3>Tablet or server</h3><p>With the Android FHIR SDK pattern, the form, the FHIR database and the decision support all run on the tablet, so a consultation works offline and syncs later. Choose “Decision support runs: On the server” to see the other pattern: the tablet must send the data and call <code>$apply</code> on the server, which needs a connection at that moment.</p></div>
   </div>
+  <p class="hint">Real: the Questionnaire, CQL (compiled ELM), PlanDefinition and CodeSystem are the generated artefacts, and the CQL runs in this page with cql-execution 3.3.2. Simulated: the tablet’s database, the network and the server, played in memory. The repository’s tests ran the same PlanDefinitions on a real HAPI FHIR server for 2,912 test children, all matching. Not for clinical use.</p>
 </div>
 
 <script src="vendor/cql-engine.js"></script>
@@ -292,16 +294,9 @@ const CS = "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-el
 const BIRTH_TIME_EXT = "http://hl7.org/fhir/StructureDefinition/patient-birthTime";
 const OBS_EXTRACT = "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract";
 const NOTE = { pink: "Refer urgently", yellow: "Treat and advise follow-up", green: "Home care advice" };
-const LANE = { dak: "design", pipe: "design", ig: "design", ui: "device", sdc: "device", store: "device", cds: "device", sync: "device", net: "net", api: "server", sval: "server", db: "server", scr: "server" };
-const NODE_NAME = { dak: "DAK spreadsheets", pipe: "Conversion pipeline", ig: "Validated artefacts", ui: "App screens", sdc: "Form engine (SDC)", store: "Local FHIR store", cds: "Decision support on the tablet", sync: "Sync", net: "Network", api: "FHIR REST API", sval: "Server validation", db: "FHIR database", scr: "Clinical reasoning on the server" };
-const CHECKS = [
-  { id: 1, lane: "design", name: "Before deployment", where: "Pipeline, HL7 validator", text: "Artefacts pass the HL7 FHIR validator (0 errors); CQL compiles; 2,912 test children give the spreadsheet’s answers." },
-  { id: 2, lane: "device", name: "As answers are entered", where: "Form engine (SDC)", text: "Required answers, answer types, allowed options, name format, and which questions apply (enableWhen)." },
-  { id: 3, lane: "device", name: "Before a screen is saved", where: "Form engine (SDC)", text: "The QuestionnaireResponse is checked against the Questionnaire." },
-  { id: 4, lane: "device", name: "Writing to the device", where: "Local FHIR store", text: "Resources are parsed as FHIR R4 before they are stored. Structure only: no profile checks by default." },
-  { id: 5, lane: "device", name: "When the logic runs", where: "CQL engine", text: "Rules only fire on recorded data. A missing answer leaves a rule unfired, never guessed." },
-  { id: 6, lane: "server", name: "When data reaches the server", where: "FHIR server", text: "The server parses each resource; it can also check IG profiles if configured. This page plays the server in memory." },
-];
+const STAGE = { form: "form", ans: "ans", rec: "rec", pd: "logic", cql: "logic", cp: "logic", cond: "rec", srv: "srv" };
+const STAGE_NAME = { form: "Questionnaire", ans: "QuestionnaireResponse", rec: "FHIR resources", pd: "PlanDefinition", cql: "CQL", cp: "CarePlan", cond: "Condition", srv: "FHIR server" };
+const PACE = { slow: 2600, normal: 1300, fast: 250 };
 const EXAMPLES = {
   jaundice: [
     { name: "Amina, 12 hours old, yellow skin", given: "Amina", family: "Osei", gender: "CHE.A.DE17", ageHours: 12, a: { "CHE.B19S2.DE01": true, "CHE.B19S2.DE02": false } },
@@ -323,17 +318,32 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const clone = o => JSON.parse(JSON.stringify(o));
 const pad = n => String(n).padStart(2, "0");
-function hl(obj) {
-  return esc(JSON.stringify(obj, null, 2)).replace(/(")((?:\\.|[^"\\])*?)(")(\s*:)?|\b(true|false|null)\b|(-?\d+(?:\.\d+)?)/g,
-    (m, q1, s, q2, colon, lit, num) => lit ? `<span class="tl">${lit}</span>` : num !== undefined ? `<span class="tn">${num}</span>`
-      : colon ? `<span class="tk">"${s}"</span>${colon}` : `<span class="ts">"${s}"</span>`);
-}
+const sleep = ms => new Promise(r => setTimeout(r, ms));
 function localIso(d) {
   const off = -d.getTimezoneOffset(), sign = off >= 0 ? "+" : "-", a = Math.abs(off);
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}:${pad(d.getSeconds())}${sign}${pad(Math.floor(a / 60))}:${pad(a % 60)}`;
 }
 const localDate = d => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+/* JSON with chosen sub-objects highlighted (hl = Set of object references, or of [object, key] marks) */
+function renderJson(v, hl, ind = 0) {
+  const sp = "  ".repeat(ind), sp1 = "  ".repeat(ind + 1);
+  const wrap = (obj, html) => hl && hl.has(obj) ? `<span class="hlj">${html}</span>` : html;
+  if (v === null) return `<span class="tl">null</span>`;
+  if (typeof v === "boolean") return `<span class="tl">${v}</span>`;
+  if (typeof v === "number") return `<span class="tn">${v}</span>`;
+  if (typeof v === "string") return `<span class="ts">"${esc(v)}"</span>`;
+  if (Array.isArray(v)) {
+    if (!v.length) return "[]";
+    return wrap(v, "[\n" + v.map(x => sp1 + wrap(x, renderJson(x, hl, ind + 1))).join(",\n") + "\n" + sp + "]");
+  }
+  const keys = Object.keys(v).filter(k => v[k] !== undefined);
+  if (!keys.length) return "{}";
+  return wrap(v, "{\n" + keys.map(k => { const inner = `<span class="tk">"${esc(k)}"</span>: ${renderJson(v[k], hl, ind + 1)}`;
+    const marked = hl && hl.marks && hl.marks.some(([o, kk]) => o === v && kk === k);  // highlight one key of this object
+    return sp1 + (marked ? `<span class="hlj">${inner}</span>` : inner); }).join(",\n") + "\n" + sp + "}");
+}
+function hlSet(objs = [], marks = []) { const s = new Set(objs); s.marks = marks; return s; }
 
 let tables = {}, elmCache = {}, T = null, S = null, seq = 0, playing = false;
 
@@ -341,12 +351,16 @@ let tables = {}, elmCache = {}, T = null, S = null, seq = 0, playing = false;
 function freshState() {
   return { screen: "home", page: 0, answers: {}, errors: {}, helpOpen: {}, store: {}, pending: [], server: {},
     pid: null, encId: null, qrId: null, carePlan: null, cds: null, classified: false, confirmed: false, finished: false,
-    events: [], selected: null, counts: {}, checks: {}, preview: null };
+    history: [], shown: null, newKeys: [], lastCql: null, appearing: null };
 }
 const q = () => T.questionnaire;
 const pages = () => q().item;
 function allItems(items = q().item, out = []) { for (const i of items) { if (i.type !== "display") out.push(i); if (i.item) allItems(i.item, out); } return out; }
 const itemById = id => allItems().find(i => i.linkId === id);
+const isHidden = it => (it.extension || []).some(e => e.url.endsWith("questionnaire-hidden") && e.valueBoolean);
+const online = () => $("netSeg").querySelector('[aria-pressed="true"]').dataset.v === "on";
+const cdsWhere = () => $("cdsSeg").querySelector('[aria-pressed="true"]').dataset.v;
+const pace = () => $("paceSeg").querySelector('[aria-pressed="true"]').dataset.v;
 
 /* ---------------------------------------------------------------- age, enableWhen, validation (SDC) */
 function birthInstant() {
@@ -390,7 +404,7 @@ function checkItem(item) {
   if (item.required && empty) probs.push("An answer is required.");
   if (!empty && item.type === "string") {
     const rx = (item.extension || []).find(e => e.url.endsWith("/regex"));
-    if (rx && !new RegExp(rx.valueString, "u").test(v)) probs.push("Only letters, spaces, full points and dashes are allowed (DAK validation condition).");
+    if (rx && !new RegExp(rx.valueString, "u").test(v)) probs.push("Only letters, spaces, full points and dashes are allowed (DAK validation rule).");
   }
   if (!empty && item.type === "date" && new Date(v) > new Date()) probs.push("Date of birth cannot be in the future.");
   if (!empty && item.type === "choice") {
@@ -399,6 +413,15 @@ function checkItem(item) {
   }
   if (!empty && item.type === "boolean" && typeof v !== "boolean") probs.push("Must be Yes or No.");
   return probs;
+}
+function destination(it) {
+  if (it.definition) {
+    const path = it.definition.split("#")[1];
+    return { short: `On save it is copied into ${path}.`, key: "definition" };
+  }
+  if (it.linkId === "CHE.A.DE06") return { short: "On save it goes into the patient-birthTime extension on Patient.birthDate.", key: null };
+  if ((it.extension || []).some(e => e.url === OBS_EXTRACT)) return { short: `On save it becomes an Observation coded ${it.linkId}.`, key: "extension" };
+  return { short: "It stays on the answer sheet only.", key: null };
 }
 
 /* ---------------------------------------------------------------- FHIR resources */
@@ -423,6 +446,10 @@ function makeQR(status) {
     subject: S.pid ? { reference: `Patient/${S.pid}` } : undefined, encounter: S.encId ? { reference: `Encounter/${S.encId}` } : undefined,
     authored: localIso(new Date()), item: qrItems(q().item) };
 }
+function findQrItem(qr, link) {
+  for (const g of qr.item || []) { if (g.linkId === link) return g; const x = findQrItem(g, link); if (x) return x; }
+  return null;
+}
 function makePatient() {
   const a = S.answers, g = q().item[0].item.find(i => i.linkId === "CHE.A.DE16");
   const gender = { Female: "female", Male: "male", "Not specified": "unknown" }[g.answerOption.find(o => o.valueCoding.code === a["CHE.A.DE16"])?.valueCoding.display] || "unknown";
@@ -446,12 +473,11 @@ function obsFromPage(group) {
   }
   return out;
 }
-function storeKey(r) { return `${r.resourceType}/${r.id}`; }
+const storeKey = r => `${r.resourceType}/${r.id}`;
 function structureCheck(r) {
   const probs = [];
   if (!r.resourceType || !r.id) probs.push("missing resourceType or id");
   if (r.resourceType === "Observation" && (!r.status || !r.code)) probs.push("Observation needs status and code");
-  if (r.resourceType === "Condition" && !r.subject) probs.push("Condition needs subject");
   if (r.resourceType === "Encounter" && (!r.status || !r.class)) probs.push("Encounter needs status and class");
   return probs;
 }
@@ -463,12 +489,11 @@ function rqg1(r) {  // FHIR R4 invariant rqg-1 on RequestGroup actions: resource
   return n;
 }
 function save(resources) {
-  const res = [];
-  for (const r of resources) { S.store[storeKey(r)] = clone(r); if (!S.pending.includes(storeKey(r))) S.pending.push(storeKey(r)); res.push(structureCheck(r)); }
-  return res;
+  S.newKeys = [];
+  for (const r of resources) { const k = storeKey(r); S.store[k] = clone(r); S.newKeys.push(k); if (!S.pending.includes(k)) S.pending.push(k); }
 }
 function patientBundle(store) {
-  const entries = Object.values(store).filter(r => (r.resourceType === "Patient" && r.id === S.pid) || (r.resourceType === "Observation" && r.status !== "entered-in-error"))
+  const entries = Object.values(store).filter(r => (r.resourceType === "Patient" && r.id === S.pid) || r.resourceType === "Observation")
     .sort((a, b) => a.resourceType === "Patient" ? -1 : b.resourceType === "Patient" ? 1 : 0)
     .map(r => ({ fullUrl: storeKey(r), resource: r }));
   return { resourceType: "Bundle", type: "collection", entry: entries };
@@ -485,17 +510,16 @@ async function runCql(bundle) {
   const now = new Date();
   const t = new cql.DateTime(now.getFullYear(), now.getMonth() + 1, now.getDate(), now.getHours(), now.getMinutes(), now.getSeconds(), 0, -now.getTimezoneOffset() / 60);
   const src = cqlfhir.PatientSource.FHIRv401(); src.loadBundles([bundle]);
-  const t0 = performance.now();
   const r = Object.values((await new cql.Executor(lib).exec(src, t)).patientResults)[0];
   const one = x => x == null ? null : x.codes ? x.codes.map(c => c.code).join(" | ") : x.code ? x.code : String(x);
   const show = v => v == null ? null : typeof v === "boolean" || typeof v === "number" ? v : Array.isArray(v) ? v.map(one) : one(v);
   const defs = [];
-  for (const n of ["Age in hours", "Age in days", "Age in months", "In scope"]) defs.push({ group: "Age", name: n, value: show(r[n]) });
-  for (const i of T.inputs) defs.push({ group: "Inputs", name: i.label, value: show(r[i.label]) });
+  for (const n of ["Age in days", "Age in months", "In scope"]) defs.push({ group: "Age", name: n, value: show(r[n]) });
+  if (T.usesHours) defs.splice(0, 0, { group: "Age", name: "Age in hours", value: show(r["Age in hours"]) });
+  for (const i of T.inputs) defs.push({ group: "Inputs: read from the Observations", name: i.label, value: show(r[i.label]) });
   for (const rule of T.rules) defs.push({ group: "DAK rows", name: `Rule ${rule.id}`, value: r[`Rule ${rule.id}`] ?? null });
-  for (const o of T.outputs) defs.push({ group: "Classifications", name: o.label, value: r[o.label] ?? null });
-  const codes = (r["Classifications"] || []).map(x => x.code);
-  return { defs, codes, inScope: r["In scope"] === true, fired: r["Rules fired"] || [], ms: Math.round(performance.now() - t0) };
+  for (const o of T.outputs) defs.push({ group: "Classifications (named by the PlanDefinition)", name: o.label, value: r[o.label] ?? null, output: true });
+  return { defs, codes: (r["Classifications"] || []).map(x => x.code), inScope: r["In scope"] === true, fired: r["Rules fired"] || [], values: r };
 }
 function withResult(cond) { return { extension: [{ url: "http://hl7.org/fhir/uv/cpg/StructureDefinition/cpg-action-condition-result", valueBoolean: true }], ...cond }; }
 function makeCarePlan(pd, pid, inScope, codes) {
@@ -517,22 +541,117 @@ function makeCarePlan(pd, pid, inScope, codes) {
     subject: { reference: `Patient/${pid}` }, activity: [{ reference: { reference: `#${pd.id}` } }] };
 }
 
-/* ---------------------------------------------------------------- events */
-function emit(ev) {
-  ev.id = S.events.length + 1;
-  ev.time = new Date();
-  ev.stage = ev.stage || stageName();
-  S.events.push(ev);
-  for (const n of ev.nodes || []) S.counts[n] = (S.counts[n] || 0) + 1;
-  if (ev.check) S.checks[ev.check] = { ok: ev.bad ? false : true, warn: !!ev.warn, last: ev.msg, n: ((S.checks[ev.check] || {}).n || 0) + 1 };
-  S.selected = ev.id;
-  renderBackstage();
+/* ---------------------------------------------------------------- the story: one step at a time */
+let nextResolve = null, skipping = false, pendingSteps = 0;
+async function tell(steps) {
+  playingSteps(true);
+  pendingSteps += steps.length;
+  for (const st of steps) {
+    if (st.before) { await st.before(); delete st.before; }
+    S.history.push(st); st.n = S.history.length;
+    showStep(st, true);
+    pendingSteps--;
+    $("queueInfo").textContent = pendingSteps ? `${pendingSteps} more step${pendingSteps > 1 ? "s" : ""} for this action` : "";
+    await waitStep(st);
+  }
+  skipping = false;
+  playingSteps(false);
 }
-function stageName() {
-  if (S.screen === "home") return "Start";
-  if (S.screen === "page") return `Screen ${S.page + 1}: ${pages()[S.page].text}`;
-  if (S.screen === "classify") return "Classification";
-  return "Finish and sync";
+async function waitStep(st) {
+  if (skipping) return;
+  if (pace() === "step") {
+    $("nextStep").hidden = false; $("skipSteps").hidden = !pendingSteps;
+    await new Promise(r => nextResolve = r);
+    $("nextStep").hidden = true; $("skipSteps").hidden = true;
+  } else await sleep(PACE[pace()] * (st.weight || 1));
+}
+function playingSteps(on) {
+  $("screen").classList.toggle("locked", on);
+  $("busy").hidden = !on;
+  $("busyText").textContent = pace() === "step" ? "Press “Next step” on the right to continue" : "Showing what happens behind the scenes…";
+}
+function stageStatus() {
+  const n = t => Object.values(S.store).filter(r => r.resourceType === t).length;
+  const qr = S.qrId ? makeQR("in-progress") : null;
+  const count = items => (items || []).reduce((a, i) => a + (i.answer ? 1 : 0) + count(i.item), 0);
+  return {
+    form: S.screen === "home" ? "not opened" : `${pages().length} screens`,
+    ans: qr ? `${count(qr.item)} answers` : "empty",
+    rec: Object.keys(S.store).length ? [["Patient", n("Patient")], ["Observation", n("Observation")]].filter(([, c]) => c).map(([t, c]) => `${c} ${t}`).join(", ") : "nothing yet",
+    pd: S.cds ? (S.cds.error ? "failed" : S.cds.applying ? "applying…" : "applied") : "waiting",
+    cql: S.lastCql ? `${S.lastCql.fired.length} row${S.lastCql.fired.length === 1 ? "" : "s"} true` : "not run",
+    cp: S.carePlan ? `${(S.carePlan.contained[0].action?.[0]?.action || []).length} action(s)` : "none",
+    cond: n("Condition") ? `${n("Condition")} saved` : "none",
+    srv: Object.keys(S.server).length ? `${Object.keys(S.server).length} stored` : (S.pending.length ? `${S.pending.length} waiting` : "nothing sent"),
+  };
+}
+function showStep(st, live) {
+  S.shown = st.n;
+  const st2 = stageStatus();
+  document.querySelectorAll(".chip").forEach(c => {
+    const k = c.dataset.stage;
+    c.classList.toggle("on", k === st.stage);
+    c.classList.toggle("bad", k === st.stage && Boolean(st.bad));
+    c.querySelector(`[data-st="${k}"]`).textContent = st2[k];
+  });
+  const where = cdsWhere() === "device" ? "on the tablet" : "on the server";
+  document.querySelectorAll("[data-loc]").forEach(l => l.textContent = where);
+  $("where").innerHTML = `Decision support runs <b>${where}</b> · network <b>${online() ? "online" : "offline"}</b>`;
+  const cls = st.bad ? "bad" : STAGE[st.stage];
+  $("narr").className = "narr " + cls;
+  $("narrStep").textContent = `Step ${st.n} · ${STAGE_NAME[st.stage]}${st.loc ? " · " + st.loc : ""}`;
+  $("narrTitle").textContent = st.title;
+  $("narrText").innerHTML = st.text;
+  if (st.check) { $("narrCheck").hidden = false; $("narrCheck").className = "check " + st.check[0]; $("narrCheck").textContent = st.check[1]; }
+  else $("narrCheck").hidden = true;
+  renderView(st.view || {}, live);
+  renderHistory();
+}
+function renderView(v, live) {
+  const el = $("view");
+  const head = (stage, label, extra = "") => `<div class="viewhead"><span class="badge ${STAGE[stage]}">${esc(label)}</span>${extra}</div>`;
+  if (v.kind === "json") {
+    el.innerHTML = head(v.stage, v.label, v.note ? `<span class="hint">${esc(v.note)}</span>` : "") + `<pre>${renderJson(v.obj, v.hl)}</pre>`;
+    const h = el.querySelector(".hlj"); if (h && live) h.scrollIntoView({ block: "nearest" });
+  } else if (v.kind === "resources") {
+    const keys = v.keys;
+    el.innerHTML = head("rec", v.label, `<span class="hint">${esc(v.note || "Click a resource to see it")}</span>`) +
+      `<div class="reslist">${keys.map(k => `<button type="button" class="res ${v.fresh.includes(k) ? "new" : ""}" data-k="${esc(k)}" aria-pressed="${k === v.sel}">${esc(k)}</button>`).join("")}</div><pre id="resPre"></pre>`;
+    const showRes = k => { el.querySelectorAll(".res").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.k === k))); $("resPre").innerHTML = renderJson(v.objs[k], v.hlFor ? v.hlFor(v.objs[k]) : null); v.sel = k; };
+    el.querySelectorAll(".res").forEach(b => b.onclick = () => showRes(b.dataset.k));
+    showRes(v.sel || keys[0]);
+  } else if (v.kind === "cql") {
+    let h = head("cql", `CQL Library ${T.library}`, `<span class="hint">${esc(v.note || "")}</span>`) + `<table class="defs"><thead><tr><th>CQL definition</th><th>Value for this child</th></tr></thead><tbody>`, g = null, i = 0;
+    for (const d of v.defs) {
+      if (d.group !== g) { g = d.group; h += `<tr><th colspan="2">${esc(g)}</th></tr>`; }
+      const val = d.value, cls = val === true ? "v-true" : val === false ? "v-false" : val == null ? "v-null" : "";
+      const txt = val == null ? "null (not known yet)" : Array.isArray(val) ? (val.join(", ") || "[ ]") : String(val);
+      h += `<tr class="row ${val === true && (d.group === "DAK rows" || d.output) ? "fired" : ""}" style="animation-delay:${live && v.animate ? i++ * (pace() === "fast" ? 15 : 90) : 0}ms"><td><code>"${esc(d.name)}"</code></td><td class="${cls}">${esc(txt)}</td></tr>`;
+    }
+    el.innerHTML = h + `</tbody></table>`;
+  } else if (v.kind === "pd") {
+    let h = head("pd", `PlanDefinition ${T.planDefinition.id}`, `<span class="hint">${esc(v.note || "")}</span>`) + `<div class="acts">`;
+    for (const a of v.actions) {
+      const state = a.value == null ? "pending" : a.value ? "kept" : "dropped";
+      h += `<div class="act ${state}"><b>${esc(a.title)}</b><span class="res2">${state === "pending" ? "condition not evaluated yet" : state === "kept" ? "✓ true: kept" : "✗ false: dropped"}</span><span class="cond">condition: CQL definition "${esc(a.expr)}"</span></div>`;
+    }
+    h += `</div><details><summary class="hint">Show the PlanDefinition JSON</summary><pre>${renderJson(T.planDefinition, hlSet([], T.planDefinition.action[0].action.map(a => [a.condition[0].expression, "expression"])))}</pre></details>`;
+    el.innerHTML = h;
+  } else if (v.kind === "error") {
+    el.innerHTML = head(v.stage, v.label) + `<pre>${renderJson(v.obj, null)}</pre>`;
+  } else el.innerHTML = "";
+}
+function renderHistory() {
+  $("histSum").textContent = `All steps so far (${S.history.length})`;
+  $("histList").innerHTML = S.history.map(st => `<button type="button" class="hi" data-n="${st.n}" aria-pressed="${st.n === S.shown}"><span class="n">${st.n}</span><span class="badge ${st.bad ? "" : STAGE[st.stage]}">${esc(STAGE_NAME[st.stage])}</span><span>${esc(st.title)}</span></button>`).reverse().join("");
+  $("histList").querySelectorAll(".hi").forEach(b => b.onclick = () => showStep(S.history[Number(b.dataset.n) - 1], false));
+}
+function pdActions(values) {
+  return T.planDefinition.action[0].action.map(a => ({ title: a.title, expr: a.condition[0].expression.expression,
+    value: values ? values[a.condition[0].expression.expression] === true : null }));
+}
+function resView(label, keys, fresh, note, sel) {
+  return { kind: "resources", label, keys, fresh, note, sel: sel || fresh[0], objs: Object.fromEntries(keys.map(k => [k, S.store[k] || S.server[k]])) };
 }
 
 /* ---------------------------------------------------------------- app rendering */
@@ -540,11 +659,11 @@ function renderApp() {
   const app = $("app");
   $("netPill").textContent = online() ? "Online" : "Offline";
   $("netPill").classList.toggle("off", !online());
-  $("syncPill").textContent = S.pending.length ? `${S.pending.length} change${S.pending.length > 1 ? "s" : ""} to sync` : "All synced";
+  $("syncPill").textContent = S.pending.length ? `${S.pending.length} to sync` : "All synced";
   if (S.screen === "home") {
     app.innerHTML = `<h2>${esc(T.title)} consultation</h2>
       <div class="homecard"><p>Decision table <b>${esc(T.decisionId)}</b> ${esc(T.block)}, for children ${esc(T.ageGroup)}.</p>
-      <p class="qnote">The app has the form (Questionnaire), the logic (Library) and the PlanDefinition installed, so it can work offline.</p>
+      <p class="qnote">Installed with the app: the form (Questionnaire), the logic (CQL Library) and the PlanDefinition, all generated from the DAK.</p>
       <button class="abtn go" type="button" id="startBtn">Start a new consultation</button></div>`;
     $("startBtn").onclick = start;
     return;
@@ -554,13 +673,10 @@ function renderApp() {
     let h = `<div class="steps">${pages().map((p, i) => `<i class="${i <= S.page ? "on" : ""}"></i>`).join("")}<i></i></div>
       <h2>${esc(g.text)}</h2><span class="qnote">Screen ${S.page + 1} of ${pages().length + 1}</span>`;
     for (const it of g.item) {
-      const hidden = (it.extension || []).some(e => e.url.endsWith("questionnaire-hidden") && e.valueBoolean);
-      if (hidden) continue;
-      if (!enabled(it)) continue;
+      if (isHidden(it) || !enabled(it)) continue;
       const v = S.answers[it.linkId], err = S.errors[it.linkId], help = (it.item || []).find(x => x.type === "display");
-      h += `<div class="q ${err ? "err" : ""}" data-link="${it.linkId}"><div class="qt"><span>${esc(it.text)}${it.required ? " *" : ""} <code>${it.linkId}</code></span>${help ? `<button class="helpbtn" type="button" data-help="${it.linkId}" aria-label="Help for ${esc(it.text)}">?</button>` : ""}</div>`;
+      h += `<div class="q ${err ? "err" : ""} ${S.appearing === it.linkId ? "appear" : ""}" data-link="${it.linkId}"><div class="qt"><span>${esc(it.text)}${it.required ? " *" : ""}</span>${help ? `<button class="helpbtn" type="button" data-help="${it.linkId}" aria-label="Help for ${esc(it.text)}">?</button>` : ""}</div>`;
       if (help && S.helpOpen[it.linkId]) h += `<div class="help">${esc(help.text)}</div>`;
-      if (it.enableWhen) h += `<span class="qnote">Shown because ${esc(why(it))}</span>`;
       if (it.type === "boolean") h += `<div class="opts">${[[true, "Yes"], [false, "No"]].map(([x, t]) => `<button type="button" class="opt" data-set="${it.linkId}" data-v='${JSON.stringify(x)}' aria-pressed="${v === x}">${t}</button>`).join("")}</div>`;
       else if (it.type === "choice") h += `<div class="opts">${it.answerOption.map(o => { const c = o.valueCoding.code, on = it.repeats ? (v || []).includes(c) : v === c;
           return `<button type="button" class="opt" data-set="${it.linkId}" data-v='${JSON.stringify(c)}' data-multi="${!!it.repeats}" aria-pressed="${on}">${esc(o.valueCoding.display)}</button>`; }).join("")}</div>${it.repeats ? `<span class="qnote">Select all that apply</span>` : ""}`;
@@ -568,9 +684,10 @@ function renderApp() {
       if (err) h += err.map(e => `<span class="qerr">${esc(e)}</span>`).join("");
       h += `</div>`;
     }
-    if (S.page === 0 && S.answers["CHE.A.DE05"]) { const a = ages(); h += `<span class="qnote">Age (calculated, DAK CHE.A.DE07): ${a.days} days${a.hours != null ? `, ${a.hours} hours` : ""}</span>`; }
+    if (S.page === 0 && S.answers["CHE.A.DE05"]) { const a = ages(); h += `<span class="qnote">Age (calculated): ${a.days} days${a.hours != null ? `, ${a.hours} hours` : ""}</span>`; }
     h += `<div class="appnav"><button class="abtn" type="button" id="backBtn" ${S.page === 0 ? "disabled" : ""}>Back</button><button class="abtn go" type="button" id="nextBtn">Save and continue</button></div>`;
     app.innerHTML = h;
+    S.appearing = null;
     app.querySelectorAll("[data-help]").forEach(b => b.onclick = () => { S.helpOpen[b.dataset.help] = !S.helpOpen[b.dataset.help]; renderApp(); });
     app.querySelectorAll("[data-set]").forEach(b => b.onclick = () => setAnswer(b.dataset.set, JSON.parse(b.dataset.v), b.dataset.multi === "true"));
     app.querySelectorAll("[data-input]").forEach(inp => inp.onchange = () => setAnswer(inp.dataset.input, inp.value || null, false));
@@ -582,39 +699,38 @@ function renderApp() {
     let h = `<div class="steps">${pages().map(() => `<i class="on"></i>`).join("")}<i class="on"></i></div><h2>Classification</h2>`;
     if (!S.classified) {
       h += `<p>All screens are saved. Run decision support to get the classification from ${esc(T.decisionId)}.</p>
-        <p class="qnote">Decision support will run ${cdsWhere() === "device" ? "on this tablet (works offline)" : "on the FHIR server (needs a connection)"}.</p>
+        <p class="qnote">Runs ${cdsWhere() === "device" ? "on this tablet (works offline)" : "on the FHIR server (needs a connection)"}.</p>
         <div class="appnav"><button class="abtn" type="button" id="backBtn">Back</button><button class="abtn go" type="button" id="runBtn">Run decision support</button></div>`;
       app.innerHTML = h; $("runBtn").onclick = classify; $("backBtn").onclick = () => { S.screen = "page"; S.page = pages().length - 1; renderApp(); };
       return;
     }
     if (S.cds && S.cds.error) {
       h += `<div class="card error"><strong>Classification not available</strong><span>${esc(S.cds.error)}</span></div>
-        <div class="appnav"><button class="abtn" type="button" id="retryBtn">Try again</button></div>`;
+        <div class="appnav"><span></span><button class="abtn" type="button" id="retryBtn">Try again</button></div>`;
       app.innerHTML = h; $("retryBtn").onclick = () => { S.classified = false; S.cds = null; classify(); };
       return;
     }
-    const rg = S.carePlan.contained[0], acts = (rg.action && rg.action[0] && rg.action[0].action) || [];
+    if (!S.carePlan) { app.innerHTML = h + `<p>Running decision support…</p>`; return; }
+    const acts = S.carePlan.contained[0].action?.[0]?.action || [];
     if (!acts.length) h += `<div class="card none"><strong>No classification</strong><span>${S.cds.inScope ? "No DAK row matched the recorded answers." : `This child is outside the age range (${esc(T.ageGroup)}).`}</span></div>`;
     for (const a of acts) {
       const o = T.outputs.find(x => x.code === a.code[0].coding[0].code);
-      h += `<div class="card ${o.band}"><strong>${esc(o.label)}${o.role === "qualifier" ? " (qualifier)" : ""}</strong><small>${esc(o.code)} · ${NOTE[o.band]}</small><span>${esc(a.textEquivalent || "")}</span>${a.documentation ? `<small>${esc(a.documentation[0].display)}</small>` : ""}</div>`;
+      h += `<div class="card ${o.band}"><strong>${esc(o.label)}${o.role === "qualifier" ? " (qualifier)" : ""}</strong><small>${NOTE[o.band]}</small><span>${esc(a.textEquivalent || "")}</span></div>`;
     }
     if (acts.filter(a => T.outputs.find(x => x.code === a.code[0].coding[0].code).role !== "qualifier").length > 1)
       h += `<p class="qerr">The DAK table gives more than one classification here (a finding about the DAK, not the app).</p>`;
-    h += `<span class="qnote">DAK rows that fired: ${esc(S.cds.fired.join(", ") || "none")}</span>`;
     h += S.confirmed ? `<div class="appnav"><span></span><button class="abtn go" type="button" id="doneBtn">Continue</button></div>`
       : `<div class="appnav"><button class="abtn" type="button" id="backBtn">Back</button><button class="abtn go" type="button" id="confirmBtn">${acts.length ? "Confirm classification" : "Continue"}</button></div>`;
     app.innerHTML = h;
     if ($("confirmBtn")) $("confirmBtn").onclick = confirmClass;
-    if ($("doneBtn")) $("doneBtn").onclick = () => { S.screen = "done"; renderApp(); emit({ nodes: ["ui"], msg: "Moved to the summary screen", sub: "Treatment tables (DAK C4-C8) are not converted in this demo; the app shows the DAK advice text." }); };
+    if ($("doneBtn")) $("doneBtn").onclick = () => { S.screen = "done"; renderApp(); };
     if ($("backBtn")) $("backBtn").onclick = () => { S.screen = "page"; S.page = pages().length - 1; S.classified = false; renderApp(); };
     return;
   }
-  // done
   const p = S.store[`Patient/${S.pid}`];
   const conds = Object.values(S.store).filter(r => r.resourceType === "Condition");
   let h = `<h2>Summary</h2><dl class="kv"><dt>Child</dt><dd>${esc(p.name[0].given[0])} ${esc(p.name[0].family)}</dd><dt>Born</dt><dd>${esc(p.birthDate)}</dd>
-    <dt>Classification</dt><dd>${conds.map(c => esc(c.code.coding[0].display)).join(", ") || "None"}</dd><dt>Records on this tablet</dt><dd>${Object.keys(S.store).length} FHIR resources</dd></dl>
+    <dt>Classification</dt><dd>${conds.map(c => esc(c.code.coding[0].display)).join(", ") || "None"}</dd><dt>On this tablet</dt><dd>${Object.keys(S.store).length} FHIR resources</dd></dl>
     <p class="qnote">Next in the DAK workflow: treatment (tables C4-C8), not converted in this demo.</p>`;
   if (!S.finished) h += `<div class="appnav"><span></span><button class="abtn go" type="button" id="finishBtn">Finish consultation</button></div>`;
   else if (S.pending.length) h += `<div class="card none"><strong>${S.pending.length} changes waiting</strong><span>${online() ? "Ready to sync." : "Offline: kept on the tablet until there is a connection."}</span></div>
@@ -624,165 +740,175 @@ function renderApp() {
   app.innerHTML = h;
   if ($("finishBtn")) $("finishBtn").onclick = finish;
   if ($("syncBtn")) $("syncBtn").onclick = sync;
-  if ($("newBtn")) $("newBtn").onclick = reset;
+  if ($("newBtn")) $("newBtn").onclick = () => loadTable(T.key);
 }
 
-/* ---------------------------------------------------------------- app actions */
-const online = () => $("netSeg").querySelector('[aria-pressed="true"]').dataset.v === "on";
-const cdsWhere = () => $("cdsSeg").querySelector('[aria-pressed="true"]').dataset.v;
-
-function start() {
+/* ---------------------------------------------------------------- app actions, each told as steps */
+async function start() {
   S.screen = "page"; S.page = 0; S.qrId = `qr-${Date.now().toString(36)}`;
-  emit({ stage: "Start", nodes: ["ig", "ui", "sdc"], msg: "Form loaded from the device", sub: `Questionnaire/${q().id}, installed with the app`,
-    what: "The app does not hard-code questions. It loads the Questionnaire generated from the DAK data dictionary and the form engine renders it screen by screen.", payload: q() });
   renderApp();
+  await tell([
+    { stage: "form", title: "The app opens the form", loc: "installed on the tablet",
+      text: "The questions are not written into the app. They come from a FHIR <b>Questionnaire</b> generated from the DAK data dictionary: each question, its answers, help text, whether it is required, and when it appears. The first screen is highlighted.",
+      view: { kind: "json", stage: "form", label: `Questionnaire/${q().id}`, note: "The form definition. It does not change during the consultation.", obj: q(), hl: hlSet([q().item[0]]) } },
+    { stage: "ans", title: "An empty answer sheet is started", loc: "in memory on the tablet",
+      text: "A <b>QuestionnaireResponse</b> will hold the answers as they are given. It points at the Questionnaire. It is not the clinical record.",
+      view: { kind: "json", stage: "ans", label: `QuestionnaireResponse/${S.qrId}`, note: "Empty for now", obj: makeQR("in-progress"), hl: hlSet() } },
+  ]);
 }
 
-// Where an answer ends up when its screen is saved, read from the Questionnaire item itself
-function destination(it) {
-  if (it.definition) {
-    const path = it.definition.split("#")[1];
-    const extra = it.linkId === "CHE.A.DE16" ? " (DAK answer mapped to the FHIR gender code)" : "";
-    return { short: `On save it goes into ${path}${extra}.`,
-      long: `Definition-based extraction: the item's "definition" is ${it.definition}, so when this screen is saved the answer is copied into ${path} of a new Patient resource${extra}. Until then no Patient exists; the answer lives only in the QuestionnaireResponse.` };
-  }
-  if (it.linkId === "CHE.A.DE06")
-    return { short: "On save it goes into the patient-birthTime extension on Patient.birthDate.",
-      long: "Time of birth has no plain Patient element, so the app writes it into the standard patient-birthTime extension on Patient.birthDate. The CQL reads it to work out age in hours." };
-  if ((it.extension || []).some(e => e.url === OBS_EXTRACT))
-    return { short: `On save it becomes an Observation coded ${it.linkId}.`,
-      long: `Observation-based extraction: the item is marked sdc-questionnaire-observationExtract, so when this screen is saved the answer becomes an Observation with code ${it.linkId} (${it.text}), subject = the Patient, encounter = this Encounter, value = the answer. That Observation is what the CQL reads.` };
-  return { short: "It stays in the QuestionnaireResponse only.", long: "This item is not extracted to another resource; it is kept in the QuestionnaireResponse." };
-}
-
-function setAnswer(link, value, multi) {
+async function setAnswer(link, value, multi) {
   const it = itemById(link);
   const before = new Map(allItems().map(i => [i.linkId, enabled(i)]));
   if (multi) { const cur = S.answers[link] || []; S.answers[link] = cur.includes(value) ? cur.filter(x => x !== value) : [...cur, value]; }
   else S.answers[link] = value;
-  const probs = checkItem(it);
-  S.errors[link] = probs.length && S.errors[link] ? probs : undefined;
-  const qrItem = qrItems([it])[0] || { linkId: link, answer: [] };
-  emit({ nodes: ["ui", "sdc"], check: 2, bad: probs.length > 0 && !(probs.length === 1 && probs[0].startsWith("An answer")),
-    msg: probs.length ? `Answer recorded, with a problem: ${it.text}` : `Answer recorded: ${it.text}`,
-    sub: `Held in the QuestionnaireResponse in memory. ${destination(it).short}`,
-    what: `${destination(it).long} The form engine checks the answer against the Questionnaire item (type${it.required ? ", required" : ""}${it.answerOption ? ", allowed options" : ""}${(it.extension || []).some(e => e.url.endsWith("/regex")) ? ", regex" : ""}). ${probs.length ? "Problems: " + probs.join(" ") : "No problems."}`,
-    payload: { questionnaireItem: { linkId: it.linkId, code: it.code, definition: it.definition, extension: it.extension, type: it.type, required: it.required, answerOption: it.answerOption, enableWhen: it.enableWhen },
-      questionnaireResponseItem: qrItem, onSave: destination(it).long } });
-  // answers that no longer apply are removed, as SDC does
+  const probs = checkItem(it).filter(p => !p.startsWith("An answer"));
+  S.errors[link] = probs.length ? probs : undefined;
+  const changes = [];
   for (const i of allItems()) {
     const was = before.get(i.linkId), now = enabled(i);
-    if (was !== now && !(i.extension || []).some(e => e.url.endsWith("questionnaire-hidden"))) {
-      if (!now && S.answers[i.linkId] != null) delete S.answers[i.linkId];
-      emit({ nodes: ["sdc", "ui"], check: 2, msg: now ? `Question now shown: ${i.text}` : `Question hidden: ${i.text}`,
-        sub: now ? `enableWhen holds: ${why(i)}` : "Its enableWhen no longer holds; any answer is cleared",
-        what: "Which questions appear comes from the DAK’s “Conditional logic” column, written into the Questionnaire as enableWhen.", payload: { linkId: i.linkId, enableWhen: i.enableWhen, enableBehavior: i.enableBehavior } });
-    }
+    if (was !== now && !isHidden(i)) { if (!now) delete S.answers[i.linkId]; changes.push([i, now]); if (now) S.appearing = i.linkId; }
   }
+  document.querySelectorAll(".q.focus").forEach(x => x.classList.remove("focus"));
   renderApp();
+  const box = document.querySelector(`.q[data-link="${link}"]`); if (box) box.classList.add("focus");
+  const qItem = clone(it); delete qItem.item;
+  const dest = destination(it);
+  const qr = makeQR("in-progress"), qri = findQrItem(qr, link);
+  const steps = [
+    { stage: "form", title: `The question “${it.text}” is defined in the Questionnaire`, loc: "form engine on the tablet",
+      text: `The form engine checks your answer against this item: its type${it.required ? ", that it is required" : ""}${it.answerOption ? ", the allowed answers" : ""}${(it.extension || []).some(e => e.url.endsWith("/regex")) ? ", the DAK name rule" : ""}. The highlighted part says where the answer will go later: ${esc(dest.short)}`,
+      check: probs.length ? ["bad", "✗ " + probs.join(" ")] : ["ok", "✓ Checked against the Questionnaire item"], bad: probs.length > 0,
+      view: { kind: "json", stage: "form", label: `Questionnaire item ${it.linkId}`, note: "Part of the form definition", obj: qItem,
+        hl: hlSet([], dest.key ? [[qItem, dest.key]] : []) } },
+    { stage: "ans", title: "Your answer is written onto the answer sheet", loc: "in memory on the tablet",
+      text: "Only the <b>QuestionnaireResponse</b> changes. No Patient or Observation exists yet: answers become clinical FHIR resources when the screen is saved.",
+      view: { kind: "json", stage: "ans", label: `QuestionnaireResponse/${S.qrId}`, note: "Highlighted: the answer you just gave", obj: qr, hl: hlSet(qri ? [qri] : []) } },
+  ];
+  for (const [i, now] of changes) {
+    const qi = clone(i); delete qi.item;
+    steps.push({ stage: "form", title: now ? `A follow-up question appears: “${i.text}”` : `A question is hidden: “${i.text}”`, loc: "form engine on the tablet",
+      text: now ? `The Questionnaire says this question is only asked when ${esc(why(i))} (from the DAK’s conditional logic). That is now true.` : "Its condition no longer holds, so the question is hidden and any answer to it is removed.",
+      view: { kind: "json", stage: "form", label: `Questionnaire item ${i.linkId}`, note: "The condition is the highlighted enableWhen", obj: qi, hl: hlSet([], [[qi, "enableWhen"]]) } });
+  }
+  await tell(steps);
 }
 
 async function savePage() {
   const g = pages()[S.page];
-  const visible = g.item.filter(i => enabled(i) && !(i.extension || []).some(e => e.url.endsWith("questionnaire-hidden")));
+  const visible = g.item.filter(i => enabled(i) && !isHidden(i));
   let n = 0;
   for (const it of visible) { const p = checkItem(it); S.errors[it.linkId] = p.length ? p : undefined; n += p.length; }
-  if (n) {
-    emit({ nodes: ["ui", "sdc"], check: 3, bad: true, msg: `Screen not saved: ${n} problem${n > 1 ? "s" : ""}`, sub: "The health worker must fix them before continuing",
-      what: "Before a screen is saved the form engine checks the whole response against the Questionnaire: every required, enabled question answered, every answer valid.", payload: Object.fromEntries(Object.entries(S.errors).filter(([, v]) => v)) });
-    renderApp(); return;
-  }
+  renderApp();
   const qr = makeQR(S.page === pages().length - 1 ? "completed" : "in-progress");
-  emit({ nodes: ["sdc"], check: 3, msg: "QuestionnaireResponse checked against the Questionnaire", sub: `${visible.length} answers on this screen; status ${qr.status}`,
-    what: "Every answer is an allowed value for its item, and every required, enabled item has one.", payload: qr });
+  if (n) {
+    await tell([{ stage: "ans", bad: true, title: `The screen is not saved: ${n} problem${n > 1 ? "s" : ""}`, loc: "form engine on the tablet",
+      text: "Before saving, the whole answer sheet is checked against the Questionnaire: every required question that is shown must be answered, and every answer must be valid. Fix the highlighted questions on the tablet.",
+      check: ["bad", "✗ " + Object.entries(S.errors).filter(([, v]) => v).map(([k, v]) => `${itemById(k).text}: ${v.join(" ")}`).join(" · ")],
+      view: { kind: "json", stage: "ans", label: `QuestionnaireResponse/${S.qrId}`, obj: qr, hl: hlSet() } }]);
+    return;
+  }
+  const steps = [{ stage: "ans", title: "Screen checked before saving", loc: "form engine on the tablet",
+    text: `All ${visible.length} questions on “${esc(g.text)}” are answered and valid. Now the answers are turned into clinical FHIR resources.`,
+    check: ["ok", "✓ QuestionnaireResponse valid against the Questionnaire"],
+    view: { kind: "json", stage: "ans", label: `QuestionnaireResponse/${S.qrId}`, note: "Highlighted: this screen’s answers", obj: qr, hl: hlSet((qr.item || []).filter(x => x.linkId === g.linkId)) } }];
   const made = [];
   if (S.page === 0) {
     S.pid = S.pid || `pat-${Date.now().toString(36)}`; S.encId = S.encId || `enc-${Date.now().toString(36)}`;
-    made.push(makePatient());
-    made.push({ resourceType: "Encounter", id: S.encId, status: "in-progress", class: { system: "http://terminology.hl7.org/CodeSystem/v3-ActCode", code: "AMB", display: "ambulatory" },
-      subject: { reference: `Patient/${S.pid}` }, period: { start: localIso(new Date()) }, reasonCode: [{ text: `${T.decisionId} ${T.block}` }] });
-    emit({ nodes: ["sdc"], msg: "Extracted Patient and Encounter", sub: "Definition-based extraction: name, sex and date of birth go into Patient",
-      what: "Questionnaire items with a definition (Patient.name.given, Patient.birthDate …) fill the Patient. Time of birth goes into the patient-birthTime extension, which the CQL reads for ages in hours.", payload: made });
+    const pat = makePatient();
+    const enc = { resourceType: "Encounter", id: S.encId, status: "in-progress", class: { system: "http://terminology.hl7.org/CodeSystem/v3-ActCode", code: "AMB", display: "ambulatory" },
+      subject: { reference: `Patient/${S.pid}` }, period: { start: localIso(new Date()) }, reasonCode: [{ text: `${T.decisionId} ${T.block}` }] };
+    made.push(pat, enc);
+    steps.push({ stage: "rec", title: "A Patient and an Encounter are created from the answers", loc: "form engine on the tablet",
+      text: "Each registration question carries a <code>definition</code> such as <code>Patient.name.given</code>, so its answer is copied into that field of a new <b>Patient</b>. Time of birth goes into the <code>patient-birthTime</code> extension. An <b>Encounter</b> records this consultation.",
+      view: { kind: "json", stage: "rec", label: `Patient/${S.pid}`, note: "Highlighted: fields filled from the answers", obj: pat, hl: hlSet([pat.name[0], pat._birthDate].filter(Boolean), [[pat, "birthDate"], [pat, "gender"]]) } });
   } else {
     const obs = obsFromPage(g);
     made.push(...obs);
-    emit({ nodes: ["sdc"], msg: `Extracted ${obs.length} Observation${obs.length === 1 ? "" : "s"}`, sub: "Observation-based extraction: each answer becomes an Observation coded with its DAK ID",
-      what: "Items marked sdc-questionnaire-observationExtract become Observations. code = the DAK data element ID, value = the answer, derivedFrom = this QuestionnaireResponse. These are what the CQL reads.", payload: obs });
+    steps.push({ stage: "rec", title: `${obs.length} answer${obs.length === 1 ? " becomes an Observation" : "s become Observations"}`, loc: "form engine on the tablet",
+      text: "Each clinical question is marked for Observation extraction, so each answer becomes an <b>Observation</b>: <code>code</code> = the DAK data element ID, <code>value</code> = the answer, linked to the Patient and Encounter. <b>These are what the CQL reads.</b>",
+      view: { kind: "resources", label: `${obs.length} new Observation${obs.length === 1 ? "" : "s"}`, keys: obs.map(storeKey), fresh: obs.map(storeKey), note: "Click each to see it",
+        objs: Object.fromEntries(obs.map(o => [storeKey(o), o])), hlFor: o => hlSet([o.code, o.valueCodeableConcept].filter(Boolean), [[o, "valueBoolean"]]) } });
   }
   made.push(clone(qr));
-  const probs = save(made).flat();
-  emit({ nodes: ["store"], check: 4, bad: probs.length > 0, msg: `Saved ${made.length} resources on the tablet`, sub: `${S.pending.length} changes now waiting to sync`,
-    what: "The local FHIR store (FHIR Engine) parses each resource as FHIR R4 and writes it to the device database, with a change record for later upload. It does not check profiles.",
-    payload: { stored: made.map(storeKey), localChangesQueue: clone(S.pending), structureProblems: probs } });
-  if (cdsWhere() === "device") {
-    try {
-      const r = await runCql(patientBundle(S.store));
-      S.preview = r;
-      const nulls = r.defs.filter(d => d.group === "DAK rows" && d.value == null).length;
-      emit({ nodes: ["cds"], check: 5, msg: "CQL re-evaluated in the background (preview)", sub: `${r.fired.length} DAK row${r.fired.length === 1 ? "" : "s"} true so far; ${nulls} unknown because data is missing`,
-        what: "Not shown to the health worker yet. This shows how each definition changes as data arrives: unknown (null) means an input is not recorded yet, so the rule cannot fire.", defs: r.defs, ms: r.ms });
-    } catch (e) { emit({ nodes: ["cds"], bad: true, msg: "CQL engine error", sub: String(e), payload: { error: String(e) } }); }
+  const saveStep = { stage: "rec", title: `Saved in the tablet’s FHIR database (${made.length} resources)`, loc: "local FHIR store on the tablet",
+    check: ["ok", "✓ Each resource parsed as FHIR R4 before storing (structure only, no profile checks)"],
+    before: () => { save(made);
+      saveStep.text = `The resources, and the answer sheet, are stored on the tablet and added to the sync queue (${S.pending.length} waiting). This works without a connection.`;
+      saveStep.view = resView("Everything on the tablet", Object.keys(S.store), S.newKeys, "New ones are highlighted", S.newKeys[0]); } };
+  steps.push(saveStep);
+  if (cdsWhere() === "device" && S.page > 0) {
+    const preview = { ...S.store }; for (const r of made) preview[storeKey(r)] = r;
+    const r = await runCql(patientBundle(preview));
+    steps.push({ stage: "cql", before: () => { S.lastCql = r; }, title: "Preview: the CQL re-runs on the saved Observations", loc: "on the tablet, in the background",
+      text: "Not shown to the health worker. It shows the logic filling in as data arrives: <b>null</b> means a question has not been answered yet, so a rule cannot fire.",
+      view: { kind: "cql", defs: r.defs, animate: true, note: "Green rows are true" } });
   }
+  await tell(steps);
   if (S.page < pages().length - 1) S.page++; else { S.screen = "classify"; S.classified = false; }
   renderApp();
 }
 
 function transactionBundle(keys) {
-  return { resourceType: "Bundle", type: "transaction", entry: keys.map(k => { const r = S.store[k];
-    return { fullUrl: k, resource: r, request: { method: "PUT", url: k } }; }) };
+  return { resourceType: "Bundle", type: "transaction", entry: keys.map(k => ({ fullUrl: k, resource: S.store[k], request: { method: "PUT", url: k } })) };
 }
-async function pushToServer(why) {
+function syncSteps(reason) {
   const keys = clone(S.pending);
   const tx = transactionBundle(keys);
-  emit({ nodes: ["sync"], msg: `Sync: ${keys.length} changes packed into a transaction Bundle`, sub: why,
-    what: "The sync worker reads the local change queue and sends it as one FHIR transaction, so either all of it is stored or none of it.", payload: tx });
-  $("netLane").classList.add("active"); await sleep(250); $("netLane").classList.remove("active");
-  emit({ nodes: ["net", "api"], msg: "POST [base] (transaction) over the network", sub: "HTTPS to the FHIR server" , payload: { method: "POST", url: "[base]", resourceType: "Bundle", type: "transaction", entries: keys.length } });
-  const probs = keys.map(k => [k, structureCheck(S.store[k])]).filter(([, p]) => p.length);
-  const warns = keys.map(k => [k, rqg1(S.store[k])]).filter(([, n]) => n);
-  const issues = probs.map(([k, p]) => ({ severity: "error", code: "structure", diagnostics: `${k}: ${p.join("; ")}` }))
-    .concat(warns.map(([k, n]) => ({ severity: "warning", code: "invariant", diagnostics: `${k}: rqg-1 'Must have resource or action but not both' fails on ${n} RequestGroup action${n > 1 ? "s" : ""}. The PlanDefinition's classification actions have no ActivityDefinition, so $apply returns actions with neither. Found by the HL7 validator on the emulator's output; a server that validates on write would report it here.` })));
-  emit({ nodes: ["sval"], check: 6, bad: probs.length > 0, warn: warns.length > 0, msg: `Server validated ${keys.length} resources${warns.length ? " (1 known warning)" : ""}`, sub: "Parsed as FHIR R4; profile and invariant checks if the server is configured for them",
-    what: "A FHIR server parses every resource on write. HAPI can also validate against profiles, invariants and terminology (RequestValidatingInterceptor). This demo plays the server in memory; the warning shown is one the HL7 validator really reports on these resources.",
-    payload: { resourceType: "OperationOutcome", issue: issues.length ? issues : [{ severity: "information", code: "informational", diagnostics: `${keys.length} resources parsed as FHIR R4; no errors` }] } });
-  for (const k of keys) S.server[k] = clone(S.store[k]);
+  const warns = keys.map(k => [k, rqg1(S.store[k])]).filter(([, c]) => c);
+  const snapshot = Object.fromEntries(keys.map(k => [k, clone(S.store[k])]));
+  const oo = { resourceType: "OperationOutcome", issue: warns.length ? warns.map(([k, c]) => ({ severity: "warning", code: "invariant",
+    diagnostics: `${k}: rqg-1 fails on ${c} RequestGroup action${c > 1 ? "s" : ""} (no ActivityDefinition behind the classification actions)` })) : [{ severity: "information", code: "informational", diagnostics: `${keys.length} resources parsed as FHIR R4` }] };
   const resp = { resourceType: "Bundle", type: "transaction-response", entry: keys.map(k => ({ response: { status: "201 Created", location: `${k}/_history/1` } })) };
-  emit({ nodes: ["db", "net", "sync"], msg: "Stored on the server; tablet marks changes as synced", sub: `${Object.keys(S.server).length} resources on the server for this consultation`, payload: resp });
-  S.pending = [];
+  return [
+    { stage: "srv", title: `Sync: ${keys.length} changes sent as one transaction Bundle`, loc: "tablet → network → server",
+      text: `${esc(reason)} The tablet packs everything in its sync queue into one FHIR <b>transaction</b>, so the server stores all of it or none of it.`,
+      view: { kind: "json", stage: "srv", label: "POST [base] (transaction Bundle)", obj: tx, hl: hlSet(tx.entry.map(e => e.request)) } },
+    { stage: "srv", before: () => { Object.assign(S.server, snapshot); }, title: "The server checks and stores the resources", loc: "FHIR server",
+      text: "A FHIR server parses every resource it receives, and can also check profiles and invariants if configured. The warning shown is one the HL7 validator really reports on the CarePlan (see README).",
+      check: warns.length ? ["warn", "⚠ Stored, with 1 known warning (CarePlan rqg-1)"] : ["ok", "✓ All resources accepted"],
+      view: { kind: "json", stage: "srv", label: "OperationOutcome", obj: oo, hl: hlSet() } },
+    { stage: "srv", before: () => { S.pending = S.pending.filter(k => !keys.includes(k)); renderApp(); }, title: "The server confirms; the tablet clears its queue", loc: "server → tablet",
+      text: "Each resource now exists on the server, the shared record that other systems (for example reporting to DHIS2) read from.",
+      view: { kind: "json", stage: "srv", label: "transaction-response", obj: resp, hl: hlSet() } },
+  ];
 }
 
 async function classify() {
   S.classified = true; S.cds = null;
-  $("app").innerHTML = `<h2>Classification</h2><div style="display:flex;gap:.6rem;align-items:center"><span class="spinner"></span><span>Running decision support…</span></div>`;
-  const bundle = patientBundle(S.store);
-  if (cdsWhere() === "device") {
-    emit({ stage: "Classification", nodes: ["cds"], msg: `PlanDefinition/$apply on the tablet`, sub: "Workflow library: generateCarePlan(PlanDefinition, Patient)",
-      what: `The on-device workflow library applies PlanDefinition/${T.library} to this patient, using the Patient and Observations in the local store. No network needed.`, payload: T.planDefinition });
-  } else {
+  $("app").innerHTML = `<h2>Classification</h2><p>Running decision support…</p>`;
+  const steps = [];
+  const loc = cdsWhere() === "device" ? "on the tablet" : "on the server";
+  if (cdsWhere() === "server") {
     if (!online()) {
-      emit({ stage: "Classification", nodes: ["cds", "net"], bad: true, msg: "Cannot reach the FHIR server", sub: "Decision support is configured to run on the server",
-        what: "With server-side decision support, classification needs a connection at this moment. With on-device decision support (Android FHIR SDK pattern), it would have worked offline.", payload: { error: "Network unreachable", request: `GET [base]/PlanDefinition/${T.library}/$apply?subject=Patient/${S.pid}` } });
-      S.cds = { error: "No connection to the FHIR server. Decision support for this app runs on the server, so it cannot classify offline. Switch the network on, or run decision support on the tablet." };
+      S.cds = { error: "No connection to the FHIR server. Decision support for this app runs on the server, so it cannot classify offline." };
+      await tell([{ stage: "srv", bad: true, title: "Cannot reach the FHIR server", loc: "tablet → network",
+        text: "Decision support is set to run on the server, so the tablet needs a connection now. With decision support on the tablet (Android FHIR SDK pattern) this would have worked offline. Switch the network on, or run decision support on the tablet.",
+        view: { kind: "error", stage: "srv", label: "Request not sent", obj: { error: "Network unreachable", request: `GET [base]/PlanDefinition/${T.library}/$apply?subject=Patient/${S.pid}` } } }]);
       renderApp(); return;
     }
-    await pushToServer("The server needs this patient’s data before it can apply the PlanDefinition");
-    emit({ stage: "Classification", nodes: ["net", "api", "scr"], msg: `GET [base]/PlanDefinition/${T.library}/$apply?subject=Patient/${S.pid}`, sub: "Clinical reasoning module on the server",
-      what: "The server loads the PlanDefinition and its Library, runs the CQL against the patient’s data in its database, and builds a CarePlan. (This page plays the server with the same compiled CQL; the repo tests ran this on a real HAPI FHIR server.)", payload: { method: "GET", url: `[base]/PlanDefinition/${T.library}/$apply?subject=Patient/${S.pid}` } });
+    steps.push(...syncSteps("The server needs this child’s data before it can apply the PlanDefinition."));
   }
-  await sleep(300);
-  const r = await runCql(bundle);
-  const nulls = r.defs.filter(d => d.group === "DAK rows" && d.value == null).length;
-  emit({ nodes: [cdsWhere() === "device" ? "cds" : "scr"], check: 5, msg: `CQL Library ${T.library} evaluated in ${r.ms} ms`, sub: `${r.fired.length} DAK row${r.fired.length === 1 ? "" : "s"} true: ${r.fired.map(x => x.split(".").pop()).join(", ") || "none"}${nulls ? `; ${nulls} unknown` : ""}`,
-    what: "Each PlanDefinition action’s condition names one of these definitions. The ones that are true decide which actions are kept.", defs: r.defs, ms: r.ms });
-  S.carePlan = makeCarePlan(T.planDefinition, S.pid, r.inScope, r.codes);
-  S.cds = r;
-  const acts = (S.carePlan.contained[0].action?.[0]?.action || []).map(a => a.title);
-  emit({ nodes: cdsWhere() === "device" ? ["cds", "ui"] : ["scr", "net", "ui"], msg: `CarePlan returned with ${acts.length} action${acts.length === 1 ? "" : "s"}`,
-    sub: acts.join("; ") || "No classification applies", what: "The CarePlan contains a RequestGroup: a proposal holding only the actions whose condition was true, each with the classification code and the DAK’s advice. It is not saved until the health worker confirms.", payload: S.carePlan });
+  const r = await runCql(patientBundle(S.store));
+  const carePlan = makeCarePlan(T.planDefinition, S.pid, r.inScope, r.codes);
+  steps.push({ stage: "pd", before: () => { S.cds = { applying: true }; }, title: "“Run decision support” applies the PlanDefinition", loc,
+    text: `<code>$apply</code> reads PlanDefinition/${esc(T.library)}. Each action is one possible classification, and each action’s condition is just the name of a CQL definition. None is evaluated yet.`,
+    view: { kind: "pd", actions: pdActions(null), note: `GET [base]/PlanDefinition/${T.library}/$apply?subject=Patient/${S.pid}` } });
+  steps.push({ stage: "cql", before: () => { S.lastCql = r; }, title: "The CQL evaluates those definitions for this child", loc, weight: 1.5,
+    text: "The CQL Library reads the child’s <b>Patient</b> (age) and <b>Observations</b> (answers), works out each DAK row, then each classification.",
+    view: { kind: "cql", defs: r.defs, animate: true, note: `${r.fired.length} DAK row${r.fired.length === 1 ? "" : "s"} true` } });
+  steps.push({ stage: "pd", title: "Only the actions whose condition is true are kept", loc,
+    text: "This is the PlanDefinition’s job: turning the logic’s answers into the actions to show.",
+    view: { kind: "pd", actions: pdActions(r.values), note: "Kept actions go into the CarePlan" } });
+  const kept = carePlan.contained[0].action?.[0]?.action || [];
+  steps.push({ stage: "cp", before: () => { S.carePlan = carePlan; S.cds = r; }, title: `A CarePlan comes back with ${kept.length} action${kept.length === 1 ? "" : "s"}`, loc: cdsWhere() === "device" ? "on the tablet" : "server → tablet",
+    text: "The <b>CarePlan</b> holds a RequestGroup with the kept actions: each has the classification code and the DAK’s advice. It is a proposal: nothing is in the child’s record until the health worker confirms.",
+    view: { kind: "json", stage: "cp", label: "CarePlan (proposal)", note: "Highlighted: the kept actions", obj: carePlan, hl: hlSet(kept) } });
+  await tell(steps);
   renderApp();
 }
 
-function confirmClass() {
+async function confirmClass() {
   const acts = S.carePlan.contained[0].action?.[0]?.action || [];
   const obsRefs = Object.values(S.store).filter(r => r.resourceType === "Observation").map(r => ({ reference: storeKey(r) }));
   const conds = acts.map(a => ({ resourceType: "Condition", id: `cond-${++seq}`,
@@ -790,137 +916,98 @@ function confirmClass() {
     verificationStatus: { coding: [{ system: "http://terminology.hl7.org/CodeSystem/condition-ver-status", code: "confirmed" }] },
     category: [{ coding: [{ system: "http://terminology.hl7.org/CodeSystem/condition-category", code: "encounter-diagnosis" }] }],
     code: clone(a.code[0]), subject: { reference: `Patient/${S.pid}` }, encounter: { reference: `Encounter/${S.encId}` },
-    recordedDate: localIso(new Date()), evidence: [{ detail: obsRefs }], note: [{ text: `Classified by PlanDefinition/${T.library}; confirmed by the health worker.` }] }));
+    recordedDate: localIso(new Date()), evidence: [{ detail: obsRefs }] }));
   const cp = clone(S.carePlan); cp.id = `cp-${++seq}`; cp.encounter = { reference: `Encounter/${S.encId}` };
-  const made = [...conds, cp];
-  const probs = save(made).flat();
-  emit({ stage: "Classification", nodes: ["ui", "store"], check: 4, bad: probs.length > 0, msg: `Confirmed: ${conds.length} Condition${conds.length === 1 ? "" : "s"} and the CarePlan saved on the tablet`,
-    sub: `${S.pending.length} changes waiting to sync`, what: "Each confirmed classification becomes a Condition coded with its DAK classification code (CHE.B23.*), with the Observations as evidence. The CarePlan is kept as the record of what decision support proposed.", payload: made });
-  S.confirmed = true; renderApp();
+  S.confirmed = true;
+  renderApp();
+  const keys = [...conds, cp].map(storeKey);
+  const recStep = { stage: "rec", title: "The CarePlan is kept too", loc: "local FHIR store on the tablet",
+    before: () => { recStep.text = `It records what decision support proposed. ${S.pending.length} changes now wait to sync.`;
+      recStep.view = resView("Everything on the tablet", Object.keys(S.store), keys, "New ones are highlighted", storeKey(cp)); } };
+  await tell([
+    { stage: "cond", before: () => { save([...conds, cp]); }, title: conds.length ? `Confirmed: ${conds.length} Condition${conds.length === 1 ? "" : "s"} saved` : "Nothing to record", loc: "local FHIR store on the tablet",
+      text: conds.length ? "Each confirmed classification becomes a <b>Condition</b> in the child’s record, coded with its DAK classification code, with the Observations as evidence." : "No classification applied, so no Condition is created.",
+      view: conds.length ? { kind: "resources", label: "New Conditions", keys: conds.map(storeKey), fresh: conds.map(storeKey), note: "Click each to see it", objs: Object.fromEntries(conds.map(c => [storeKey(c), c])) } : {} },
+    recStep,
+  ]);
 }
 
 async function finish() {
   const enc = S.store[`Encounter/${S.encId}`]; enc.status = "finished"; enc.period.end = localIso(new Date());
   save([enc]);
-  emit({ stage: "Finish and sync", nodes: ["ui", "store"], check: 4, msg: "Encounter closed", sub: `${S.pending.length} changes waiting to sync`, payload: enc });
   S.finished = true;
-  if (online()) await pushToServer("End of consultation");
-  else emit({ nodes: ["sync", "net"], msg: "Offline: changes kept on the tablet", sub: `${S.pending.length} changes will upload when there is a connection`,
-    what: "Nothing is lost. The local store keeps the change queue; switch the network on and press Sync now.", payload: { localChangesQueue: clone(S.pending) } });
+  renderApp();
+  const steps = [{ stage: "rec", title: "The Encounter is closed", loc: "local FHIR store on the tablet",
+    text: `${S.pending.length} changes wait to sync.`, view: { kind: "json", stage: "rec", label: `Encounter/${S.encId}`, obj: enc, hl: hlSet([], [[enc, "status"], [enc.period, "end"]]) } }];
+  if (online()) steps.push(...syncSteps("End of the consultation."));
+  else steps.push({ stage: "srv", title: "Offline: everything stays on the tablet", loc: "tablet",
+    text: "Nothing is lost. The changes stay queued on the tablet. Switch the network on and press “Sync now”.",
+    view: { kind: "json", stage: "srv", label: "Sync queue", obj: { waiting: clone(S.pending) }, hl: hlSet() } });
+  await tell(steps);
   renderApp();
 }
-async function sync() { await pushToServer("Sync after reconnecting"); renderApp(); }
-
-/* ---------------------------------------------------------------- backstage rendering */
-function renderBackstage() {
-  // the map shows the selected event (the newest one unless you click another in the timeline)
-  const last = S.events.find(e => e.id === S.selected) || S.events[S.events.length - 1];
-  document.querySelectorAll(".node").forEach(n => {
-    const id = n.dataset.node, c = S.counts[id] || 0;
-    const involved = Boolean(last && (last.nodes || []).includes(id));
-    n.classList.toggle("active", involved && !(last && last.bad));
-    n.classList.toggle("fail", involved && Boolean(last && last.bad));
-    let b = n.querySelector(".cnt"); if (c && !b) { b = document.createElement("span"); b.className = "cnt"; n.appendChild(b); }
-    if (b) { b.textContent = c; b.hidden = !c; }
-  });
-  $("netLane").classList.toggle("down", !online());
-  $("netLabel").textContent = online() ? "Network · online" : "Network · offline";
-  $("netLane").classList.toggle("active", Boolean(last && (last.nodes || []).includes("net")));
-  $("evCount").textContent = `${S.events.length} events`;
-  let h = "", stage = null;
-  for (const ev of [...S.events].reverse()) {
-    if (ev.stage !== stage) { stage = ev.stage; h += `<div class="stagehdr">${esc(stage)}</div>`; }
-    const lane = ev.bad ? "bad" : LANE[(ev.nodes || ["ui"])[0]];
-    const wmark = ev.warn ? " ⚠" : "";
-    h += `<button type="button" class="ev ${lane}" data-ev="${ev.id}" aria-pressed="${ev.id === S.selected}"><span class="t">${ev.time.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })}</span><span class="m">${esc(ev.msg)}${wmark}</span><span class="s">${esc(ev.sub || "")}</span></button>`;
-  }
-  $("timeline").innerHTML = h || `<p class="hint">Start a consultation on the tablet, or press “Play it through”.</p>`;
-  $("timeline").querySelectorAll(".ev").forEach(b => b.onclick = () => { S.selected = Number(b.dataset.ev); renderBackstage(); });
-  renderInspector();
-  $("checks").innerHTML = CHECKS.map(c => {
-    const st = c.id === 1 ? { ok: true, n: 1, design: true } : S.checks[c.id];
-    const cls = c.id === 1 ? "design ok" : !st ? "idle" : !st.ok ? "bad" : st.warn ? "warn" : "ok";
-    const label = c.id === 1 ? "Passed before deployment" : !st ? "Not reached yet" : `${!st.ok ? "Last check failed" : st.warn ? "Passed, with a warning" : "Last check passed"} · ${st.n}×`;
-    return `<div class="chk ${cls}"><span class="n">${c.id} · ${esc(c.where)}</span><b>${esc(c.name)}</b><p>${esc(c.text)}</p><span class="st">${label}</span></div>`;
-  }).join("");
-}
-function renderInspector() {
-  const ev = S.events.find(e => e.id === S.selected);
-  if (!ev) { $("insTitle").textContent = "Inspector"; $("insTags").innerHTML = ""; $("insWhat").textContent = "Select an event to see its data."; $("insBody").innerHTML = ""; return; }
-  $("insTitle").textContent = ev.msg;
-  $("insTags").innerHTML = (ev.nodes || []).map(n => `<span class="tag ${LANE[n]}">${esc(NODE_NAME[n])}</span>`).join("") +
-    (ev.check ? `<span class="tag ${ev.bad ? "cpbad" : "cp"}">Check ${ev.check}: ${esc(CHECKS[ev.check - 1].name)}</span>` : "");
-  $("insWhat").textContent = ev.what || ev.sub || "";
-  if (ev.defs) {
-    let h = `<table class="defs"><thead><tr><th>CQL definition</th><th>Value</th></tr></thead><tbody>`, g = null;
-    for (const d of ev.defs) {
-      if (d.group !== g) { g = d.group; h += `<tr><th colspan="2">${esc(g)}</th></tr>`; }
-      const v = d.value, cls = v === true ? "v-true" : v === false ? "v-false" : v == null ? "v-null" : "";
-      h += `<tr><td><code>"${esc(d.name)}"</code></td><td class="${cls}">${v == null ? "null (unknown)" : esc(Array.isArray(v) ? (v.join(", ") || "[ ]") : String(v))}</td></tr>`;
-    }
-    $("insBody").innerHTML = h + `</tbody></table>`;
-  } else $("insBody").innerHTML = ev.payload ? `<pre>${hl(ev.payload)}</pre>` : "";
-}
+async function sync() { const st = syncSteps("Back online."); renderApp(); await tell(st); renderApp(); }
 
 /* ---------------------------------------------------------------- examples, play, wiring */
-function applyExample(ex) {
-  const birth = new Date(Date.now() - ex.ageHours * 3600000);
-  S.answers["CHE.A.DE02"] = ex.given; S.answers["CHE.A.DE04"] = ex.family; S.answers["CHE.A.DE16"] = ex.gender;
-  S.answers["CHE.A.DE05"] = localDate(birth);
-  if (ages().days <= 1) S.answers["CHE.A.DE06"] = `${pad(birth.getHours())}:${pad(birth.getMinutes())}`;
-  Object.assign(S.answers, clone(ex.a));
-}
 function fill() {
   const ex = EXAMPLES[T.key][Number($("exSel").value)];
-  if (S.screen === "home") start();
-  applyExample(ex);
-  emit({ nodes: ["ui"], msg: `Answers filled in for “${ex.name}”`, sub: "As if typed by the health worker; checks run when each screen is saved", payload: { example: ex.name, answers: clone(S.answers) } });
-  renderApp();
+  const go = () => {
+    const birth = new Date(Date.now() - ex.ageHours * 3600000);
+    Object.assign(S.answers, { "CHE.A.DE02": ex.given, "CHE.A.DE04": ex.family, "CHE.A.DE16": ex.gender, "CHE.A.DE05": localDate(birth) });
+    if (ages().days <= 1) S.answers["CHE.A.DE06"] = `${pad(birth.getHours())}:${pad(birth.getMinutes())}`;
+    Object.assign(S.answers, clone(ex.a));
+    renderApp();
+  };
+  if (S.screen === "home") start().then(go); else go();
 }
 async function play() {
   if (playing) return; playing = true; $("playBtn").disabled = true;
   try {
-    reset(); await sleep(300); start(); await sleep(500);
     const ex = EXAMPLES[T.key][Number($("exSel").value)];
+    loadTable(T.key); await sleep(150);
+    await start();
     const birth = new Date(Date.now() - ex.ageHours * 3600000);
-    const seqAnswers = [["CHE.A.DE02", ex.given], ["CHE.A.DE04", ex.family], ["CHE.A.DE16", ex.gender], ["CHE.A.DE05", localDate(birth)]];
-    for (const [k, v] of seqAnswers) { setAnswer(k, v, false); await sleep(350); }
-    if (ages().days <= 1) { setAnswer("CHE.A.DE06", `${pad(birth.getHours())}:${pad(birth.getMinutes())}`, false); await sleep(350); }
+    for (const [k, v] of [["CHE.A.DE02", ex.given], ["CHE.A.DE04", ex.family], ["CHE.A.DE16", ex.gender], ["CHE.A.DE05", localDate(birth)]]) await setAnswer(k, v, false);
+    if (ages().days <= 1) await setAnswer("CHE.A.DE06", `${pad(birth.getHours())}:${pad(birth.getMinutes())}`, false);
     for (let p = 0; p < pages().length; p++) {
       if (p > 0) for (const it of pages()[p].item) {
         if (!(it.linkId in ex.a) || !enabled(it)) continue;
         const v = ex.a[it.linkId];
-        if (Array.isArray(v)) for (const x of v) { setAnswer(it.linkId, x, true); await sleep(350); } else { setAnswer(it.linkId, v, false); await sleep(350); }
+        if (Array.isArray(v)) { for (const x of v) await setAnswer(it.linkId, x, true); } else await setAnswer(it.linkId, v, false);
       }
-      await savePage(); await sleep(700);
+      await savePage();
     }
-    await classify(); await sleep(900);
-    if (S.carePlan) { confirmClass(); await sleep(700); S.screen = "done"; renderApp(); await sleep(500); await finish(); }
+    await classify();
+    if (S.carePlan) { await confirmClass(); S.screen = "done"; renderApp(); await finish(); }
   } finally { playing = false; $("playBtn").disabled = false; }
 }
-function reset() { S = freshState(); renderApp(); renderBackstage(); }
 function segWire(id, after) {
-  $(id).querySelectorAll("button").forEach(b => b.onclick = () => { $(id).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); after(b.dataset.v); });
-}
-function devcap() {
-  $("devcap").textContent = cdsWhere() === "device"
-    ? "Decision support on the tablet: forms, storage and CQL run on the device (Android FHIR SDK pattern). Works offline; data syncs later."
-    : "Decision support on the server: the tablet must send the data and call $apply over the network at classification time.";
+  $(id).querySelectorAll("button").forEach(b => b.onclick = () => { $(id).querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", String(x === b))); if (after) after(b.dataset.v); });
 }
 function loadTable(key) {
+  const sameTable = T && T.key === key, keepEx = $("exSel").value;
   T = tables[key];
-  $("exSel").innerHTML = EXAMPLES[key].map((e, i) => `<option value="${i}">${esc(e.name)}</option>`).join("");
-  reset();
-  emit({ stage: "Before deployment", nodes: ["dak", "pipe", "ig"], check: 1, msg: "Artefacts built from the DAK and validated", sub: `${T.decisionId} ${T.block}: Questionnaire, PlanDefinition, Library, CodeSystem`,
-    what: `Done once, before any consultation: the pipeline read the DAK spreadsheets, generated these resources, compiled the CQL (0 errors), ran ${T.check.cases.toLocaleString()} test children (${T.check.mismatches} mismatches) and passed the HL7 FHIR validator (0 errors). The app ships with them.`,
-    payload: { questionnaire: `Questionnaire/${T.questionnaire.id}`, planDefinition: `PlanDefinition/${T.planDefinition.id}`, library: `Library/${T.library}`, codeSystem: "CodeSystem/dak-data-elements",
-      tests: { cases: T.check.cases, mismatches: T.check.mismatches, fhirServerApply: `${T.apply.summary.match}/${T.apply.summary.cases}` }, formFindings: T.formFindings } });
+  if (!sameTable) $("exSel").innerHTML = EXAMPLES[key].map((e, i) => `<option value="${i}">${esc(e.name)}</option>`).join("");
+  else $("exSel").value = keepEx;
+  if (S && nextResolve) { skipping = true; nextResolve(); }
+  S = freshState();
+  renderApp();
+  document.querySelectorAll(".chip").forEach(c => { c.classList.remove("on", "bad"); });
+  const st = stageStatus(); for (const k in st) { const el = document.querySelector(`[data-st="${k}"]`); if (el) el.textContent = st[k]; }
+  $("narr").className = "narr"; $("narrStep").textContent = `${T.decisionId} · ${T.block} · children ${T.ageGroup}`;
+  $("narrTitle").textContent = "Start a consultation on the tablet";
+  $("narrText").innerHTML = "Or choose an example child and press “Play it through”. Each step will appear here, with the FHIR data it produces below. Use <b>Pace</b> to slow it down or go step by step.";
+  $("narrCheck").hidden = true; $("view").innerHTML = ""; renderHistory();
+  $("where").innerHTML = `Decision support runs <b>${cdsWhere() === "device" ? "on the tablet" : "on the server"}</b> · network <b>${online() ? "online" : "offline"}</b>`;
   try { history.replaceState(null, "", "#" + key); } catch (e) {}
 }
 
-segWire("cdsSeg", () => { devcap(); renderApp(); });
-segWire("netSeg", v => { emit({ nodes: ["net"], bad: v === "off", msg: v === "on" ? "Network back online" : "Network lost", sub: v === "on" ? (S.pending.length ? `${S.pending.length} changes can now sync` : "Nothing waiting") : "The tablet keeps working with its local store" }); renderApp(); });
+segWire("cdsSeg", () => { document.querySelectorAll("[data-loc]").forEach(l => l.textContent = cdsWhere() === "device" ? "on the tablet" : "on the server"); $("where").innerHTML = `Decision support runs <b>${cdsWhere() === "device" ? "on the tablet" : "on the server"}</b> · network <b>${online() ? "online" : "offline"}</b>`; renderApp(); });
+segWire("netSeg", () => { $("where").innerHTML = `Decision support runs <b>${cdsWhere() === "device" ? "on the tablet" : "on the server"}</b> · network <b>${online() ? "online" : "offline"}</b>`; renderApp(); });
 segWire("devSeg", v => { $("device").className = "device " + v; });
+segWire("paceSeg", () => { if (pace() !== "step" && nextResolve) { const r = nextResolve; nextResolve = null; r(); } });
+$("nextStep").onclick = () => { if (nextResolve) { const r = nextResolve; nextResolve = null; r(); } };
+$("skipSteps").onclick = () => { skipping = true; if (nextResolve) { const r = nextResolve; nextResolve = null; r(); } };
 $("tableSel").onchange = e => loadTable(e.target.value);
 $("fillBtn").onclick = fill;
 $("playBtn").onclick = play;
@@ -932,13 +1019,13 @@ $("resetBtn").onclick = () => loadTable(T.key);
     const index = await (await fetch("data/index.json")).json();
     for (const t of index) tables[t.key] = await (await fetch(`data/${t.key}.json`)).json();
     $("tableSel").innerHTML = index.map(t => `<option value="${t.key}">${esc(t.title)} (${esc(t.ageGroup)})</option>`).join("");
-    const start = (location.hash || "").slice(1);
-    const key = tables[start] ? start : index[0].key;
-    $("tableSel").value = key; devcap(); loadTable(key);
+    const startKey = (location.hash || "").slice(1);
+    const key = tables[startKey] ? startKey : index[0].key;
+    $("tableSel").value = key; loadTable(key);
     elm("FHIRHelpers", "data/elm/FHIRHelpers.json"); elm(T.library, T.elm);
   } catch (err) { $("loaderr").hidden = false; console.error(err); }
 })();
-window.__emulator = { get state() { return S; }, play, fill, start, savePage, classify, confirmClass, finish, loadTable };
+window.__emulator = { get state() { return S; }, play, fill, start, savePage, classify, confirmClass, finish, loadTable, setAnswer };
 </script>
 </body>
 </html>
