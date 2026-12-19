@@ -43,6 +43,26 @@ def slim_elm(o):
     return o
 
 
+def tx_notes():
+    """What the HL7 validator (against tx.fhir.org) said about specific codes, from check/VALIDATION.txt."""
+    notes = {}
+    path = ROOT / "check/VALIDATION.txt"
+    if not path.exists():
+        return notes
+    for line in path.read_text().splitlines():
+        m = re.search(r"The concept '([^']+)' has a status of inactive", line)
+        if m:
+            notes[m.group(1)] = "Inactive in current SNOMED CT (validator: its use should be reviewed)"
+        m = re.search(r"Target Code System (\S+) doesn't have all content", line)
+        if m:
+            notes[m.group(1)] = "The terminology server cannot check codes in this system"
+        m = re.search(r"The codes (\S+) and (\S+) are both mapped to (\S+) as 'equivalent'", line)
+        if m:
+            notes[f"{m.group(1)}|{m.group(3)}"] = f"{m.group(2)} is mapped to the same code as 'equivalent'"
+            notes[f"{m.group(2)}|{m.group(3)}"] = f"{m.group(1)} is mapped to the same code as 'equivalent'"
+    return notes
+
+
 def band_for(output, rules):
     if output["role"] == "qualifier":
         return "yellow"
@@ -118,6 +138,8 @@ def main():
                       "runs": [r for r in apply["results"] if r["kind"] == "rule"]},
             "planDefinition": pd,
             "questionnaire": read(f"output/fhir/Questionnaire-{lib}.json"),
+            "terminology": read(f"build/{key}/terminology.json"),
+            "terminologyChecks": tx_notes(),
             "formFindings": read(f"build/{key}/form-findings.json"),
             "elm": f"data/elm/{lib}.json",
             "files": {"cql": f"{REPO}/output/cql/{lib}.cql",

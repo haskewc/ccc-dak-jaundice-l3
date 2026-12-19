@@ -1,0 +1,722 @@
+{
+  "outputs": [
+    {
+      "code": "CHE.B23.DE33",
+      "label": "Mastoiditis",
+      "systems": {
+        "SNOMED CT": {
+          "codes": [
+            "52404001"
+          ],
+          "title": "Mastoiditis (disorder)",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "",
+          "onRecord": true,
+          "why": ""
+        },
+        "ICD-11": {
+          "codes": [
+            "AB11.3"
+          ],
+          "title": "Mastoiditis, not elsewhere classified",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "",
+          "onRecord": true,
+          "why": ""
+        },
+        "ICD-10": {
+          "codes": [
+            "H70.9"
+          ],
+          "title": "Mastoiditis, unspecified",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "",
+          "onRecord": true,
+          "why": ""
+        },
+        "LOINC": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        }
+      }
+    },
+    {
+      "code": "CHE.B23.DE34",
+      "label": "Acute ear infection",
+      "systems": {
+        "SNOMED CT": {
+          "codes": [
+            "3110003"
+          ],
+          "title": "Acute otitis media (disorder)",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "",
+          "onRecord": true,
+          "why": ""
+        },
+        "ICD-11": {
+          "codes": [
+            "AB00"
+          ],
+          "title": "Acute otitis media",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "Ear infection is an index term under otitis media in ICD-11.",
+          "onRecord": true,
+          "why": ""
+        },
+        "ICD-10": {
+          "codes": [
+            "H66.9"
+          ],
+          "title": "Otitis media, unspecified",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "Both acute and chronic ear infection have the same code in ICD-10.",
+          "onRecord": true,
+          "why": ""
+        },
+        "LOINC": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        }
+      }
+    },
+    {
+      "code": "CHE.B23.DE35",
+      "label": "Chronic ear infection",
+      "systems": {
+        "SNOMED CT": {
+          "codes": [
+            "21186006"
+          ],
+          "title": "Chronic otitis media (disorder)",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "",
+          "onRecord": true,
+          "why": ""
+        },
+        "ICD-11": {
+          "codes": [
+            "AB01"
+          ],
+          "title": "Chronic otitis media",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "Ear infection is an index term under otitis media in ICD-11.",
+          "onRecord": true,
+          "why": ""
+        },
+        "ICD-10": {
+          "codes": [
+            "H66.9"
+          ],
+          "title": "Otitis media, unspecified",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "Both acute and chronic ear infection have the same code in ICD-10.",
+          "onRecord": true,
+          "why": ""
+        },
+        "LOINC": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        }
+      }
+    },
+    {
+      "code": "CHE.B23.DE36",
+      "label": "No ear infection",
+      "systems": {
+        "SNOMED CT": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "ICD-11": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "ICD-10": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "LOINC": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        }
+      }
+    }
+  ],
+  "questions": [
+    {
+      "code": "CHE.A.DE02",
+      "label": "First name",
+      "systems": {
+        "LOINC": {
+          "codes": [
+            "45392-8"
+          ],
+          "title": "Patient first (given) name",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "",
+          "onRecord": true,
+          "why": ""
+        },
+        "SNOMED CT": {
+          "codes": [
+            "184095009"
+          ],
+          "title": "Patient forename (observable entity)",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "Selection supported by concept synonym: client's first name",
+          "onRecord": true,
+          "why": ""
+        },
+        "ICD-11": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "ICD-10": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        }
+      }
+    },
+    {
+      "code": "CHE.A.DE04",
+      "label": "Last name",
+      "systems": {
+        "LOINC": {
+          "codes": [
+            "45394-4"
+          ],
+          "title": "Patient last (family) name",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "",
+          "onRecord": true,
+          "why": ""
+        },
+        "SNOMED CT": {
+          "codes": [
+            "184096005"
+          ],
+          "title": "Patient surname (observable entity)",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "",
+          "onRecord": true,
+          "why": ""
+        },
+        "ICD-11": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "ICD-10": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        }
+      }
+    },
+    {
+      "code": "CHE.A.DE05",
+      "label": "Date of birth",
+      "systems": {
+        "LOINC": {
+          "codes": [
+            "21112-8"
+          ],
+          "title": "Birth date",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "",
+          "onRecord": true,
+          "why": ""
+        },
+        "SNOMED CT": {
+          "codes": [
+            "184099003"
+          ],
+          "title": "Date of birth (observable entity)",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "",
+          "onRecord": true,
+          "why": ""
+        },
+        "ICD-11": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "ICD-10": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        }
+      }
+    },
+    {
+      "code": "CHE.A.DE06",
+      "label": "Time of birth",
+      "systems": {
+        "LOINC": {
+          "codes": [
+            "57715-5"
+          ],
+          "title": "Birth time",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "",
+          "onRecord": true,
+          "why": ""
+        },
+        "SNOMED CT": {
+          "codes": [
+            "397836004"
+          ],
+          "title": "Time of delivery (observable entity)",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "Best fit. Delivery refers to the mother delivering the child rather than the time of birth, but the time will be the same.",
+          "onRecord": true,
+          "why": ""
+        },
+        "ICD-11": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "ICD-10": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        }
+      }
+    },
+    {
+      "code": "CHE.A.DE16",
+      "label": "Sex",
+      "systems": {
+        "LOINC": {
+          "codes": [
+            "46098-0"
+          ],
+          "title": "Sex",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "Selection based on the LOINC concept definition that \"sex refers to the biological sex of an organism, which is most commonly determined based on anatomy and physiology or genetic (chromosome) analysis. Our definition is based on the World Health Organization's definition of sex and gender: sex (male, female) refers to biological and physiological characteristics\" and the answer list options of \"male/ female\"",
+          "onRecord": true,
+          "why": ""
+        },
+        "SNOMED CT": {
+          "codes": [
+            "184100006"
+          ],
+          "title": "Patient sex (observable entity)",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "",
+          "onRecord": true,
+          "why": ""
+        },
+        "ICD-11": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "ICD-10": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        }
+      }
+    },
+    {
+      "code": "CHE.B10S1.DE05",
+      "label": "Symptoms",
+      "systems": {
+        "LOINC": {
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "SNOMED CT": {
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "ICD-11": {
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "ICD-10": {
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        }
+      }
+    },
+    {
+      "code": "CHE.B13S1.DE02",
+      "label": "Ear pain",
+      "systems": {
+        "LOINC": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "SNOMED CT": {
+          "codes": [
+            "16001004"
+          ],
+          "title": "Otalgia (finding)",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "",
+          "onRecord": true,
+          "why": ""
+        },
+        "ICD-11": {
+          "codes": [
+            "AB70.2"
+          ],
+          "title": "Otalgia",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "",
+          "onRecord": false,
+          "why": "ICD codes classify diagnoses; not used as Observation codes"
+        },
+        "ICD-10": {
+          "codes": [
+            "H92.0"
+          ],
+          "title": "Otalgia",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "",
+          "onRecord": false,
+          "why": "ICD codes classify diagnoses; not used as Observation codes"
+        }
+      }
+    },
+    {
+      "code": "CHE.B13S1.DE03",
+      "label": "Ear discharge",
+      "systems": {
+        "LOINC": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "SNOMED CT": {
+          "codes": [
+            "300132001"
+          ],
+          "title": "Ear discharge (finding)",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "",
+          "onRecord": true,
+          "why": ""
+        },
+        "ICD-11": {
+          "codes": [
+            "AB70.0"
+          ],
+          "title": "Otorrhoea",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "",
+          "onRecord": false,
+          "why": "ICD codes classify diagnoses; not used as Observation codes"
+        },
+        "ICD-10": {
+          "codes": [
+            "H92.1"
+          ],
+          "title": "Otorrhoea",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "",
+          "onRecord": false,
+          "why": "ICD codes classify diagnoses; not used as Observation codes"
+        }
+      }
+    },
+    {
+      "code": "CHE.B13S1.DE04",
+      "label": "Ear discharge for how long?",
+      "systems": {
+        "LOINC": {
+          "codes": [
+            "64748-7"
+          ],
+          "title": "Symptoms duration",
+          "dakEquivalence": "Inexact",
+          "equivalence": "inexact",
+          "comment": "Target reflects duration of any symptom, but when used after the data element ear discharge, it indicates duration of the specified symptom \"ear discharge\".",
+          "onRecord": false,
+          "why": "DAK says the match is inexact"
+        },
+        "SNOMED CT": {
+          "codes": [
+            "162442009"
+          ],
+          "title": "Duration of symptoms (observable entity)",
+          "dakEquivalence": "Inexact",
+          "equivalence": "inexact",
+          "comment": "Target reflects the duration of any symptom, but when used after the above data element (ear problem), it will indicates the duration of the specified symptom \"ear problem\".",
+          "onRecord": false,
+          "why": "DAK says the match is inexact"
+        },
+        "ICD-11": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "ICD-10": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        }
+      }
+    },
+    {
+      "code": "CHE.B13S2.DE01",
+      "label": "Tender swelling behind the ear",
+      "systems": {
+        "LOINC": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "SNOMED CT": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "ICD-11": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "ICD-10": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        }
+      }
+    },
+    {
+      "code": "CHE.B13S2.DE02",
+      "label": "Pus seen draining from the ear",
+      "systems": {
+        "LOINC": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "LOINC has a code (LL1726-0: PhenX20_25_ ear discharge) indicating an observable entity under which there are 4 possible answers: No, don’t know, from left ear, from right ear. Not selected here. This code is already wide (not specific to pus).",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "SNOMED CT": {
+          "codes": [
+            "300132001"
+          ],
+          "title": "Ear discharge (finding)",
+          "dakEquivalence": "Wider",
+          "equivalence": "wider",
+          "comment": "No specific code for pus or purulent discharge from ear. SNOMED CT has a code for “Purulent drainage from external ear canal (disorder)”; however, the source in this case is not specific to the external ear.",
+          "onRecord": false,
+          "why": "DAK says the match is wider"
+        },
+        "ICD-11": {
+          "codes": [
+            "AB70.0"
+          ],
+          "title": "Otorrhoea",
+          "dakEquivalence": "Wider",
+          "equivalence": "wider",
+          "comment": "No specific ICD-11 code for pus or purulent discharge",
+          "onRecord": false,
+          "why": "ICD codes classify diagnoses; not used as Observation codes"
+        },
+        "ICD-10": {
+          "codes": [
+            "H92.1"
+          ],
+          "title": "Otorrhoea",
+          "dakEquivalence": "Wider",
+          "equivalence": "wider",
+          "comment": "No specific code in ICD-10 for pus or purulent discharge",
+          "onRecord": false,
+          "why": "ICD codes classify diagnoses; not used as Observation codes"
+        }
+      }
+    },
+    {
+      "code": "CHE.B13S2.DE03",
+      "label": "Pus seen draining from the ear for how long?",
+      "systems": {
+        "LOINC": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "SNOMED CT": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "ICD-11": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "ICD-10": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        }
+      }
+    }
+  ]
+}

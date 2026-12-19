@@ -1,12 +1,12 @@
 {
  "summary": {
   "server": "HAPI FHIR JPA server v8.12.0-2 (clinical reasoning enabled)",
-  "runAt": "2026-12-18T14:29:00+00:00",
+  "runAt": "2026-12-19T11:37:00+00:00",
   "cases": 2437,
   "match": 2437,
   "ruleCases": 7,
   "grid": 2430,
-  "seconds": 43.4
+  "seconds": 34.2
  },
  "results": [
   {
@@ -35,12 +35,12 @@
       "resource": {
        "resourceType": "Patient",
        "id": "ear-rule-CL169",
-       "birthDate": "2024-06-01",
+       "birthDate": "2024-06-02",
        "_birthDate": {
         "extension": [
          {
           "url": "http://hl7.org/fhir/StructureDefinition/patient-birthTime",
-          "valueDateTime": "2024-06-01T14:29:00Z"
+          "valueDateTime": "2024-06-02T11:37:00Z"
          }
         ]
        }
@@ -63,7 +63,7 @@
          }
         ]
        },
-       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "effectiveDateTime": "2026-12-19T11:37:00Z",
        "valueCodeableConcept": {
         "coding": [
          {
@@ -91,7 +91,7 @@
          }
         ]
        },
-       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "effectiveDateTime": "2026-12-19T11:37:00Z",
        "valueBoolean": true
       }
      }
@@ -148,6 +148,21 @@
               "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
               "code": "CHE.B23.DE33",
               "display": "Mastoiditis"
+             },
+             {
+              "system": "http://snomed.info/sct",
+              "code": "52404001",
+              "display": "Mastoiditis (disorder)"
+             },
+             {
+              "system": "http://id.who.int/icd/release/11/mms",
+              "code": "AB11.3",
+              "display": "Mastoiditis, unspecified as acute or chronic"
+             },
+             {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "H70.9",
+              "display": "Mastoiditis, unspecified"
              }
             ]
            }
@@ -224,12 +239,12 @@
       "resource": {
        "resourceType": "Patient",
        "id": "ear-rule-CL170",
-       "birthDate": "2024-06-01",
+       "birthDate": "2024-06-02",
        "_birthDate": {
         "extension": [
          {
           "url": "http://hl7.org/fhir/StructureDefinition/patient-birthTime",
-          "valueDateTime": "2024-06-01T14:29:00Z"
+          "valueDateTime": "2024-06-02T11:37:00Z"
          }
         ]
        }
@@ -252,7 +267,7 @@
          }
         ]
        },
-       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "effectiveDateTime": "2026-12-19T11:37:00Z",
        "valueCodeableConcept": {
         "coding": [
          {
@@ -280,7 +295,7 @@
          }
         ]
        },
-       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "effectiveDateTime": "2026-12-19T11:37:00Z",
        "valueBoolean": true
       }
      }
@@ -337,6 +352,21 @@
               "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
               "code": "CHE.B23.DE34",
               "display": "Acute ear infection"
+             },
+             {
+              "system": "http://snomed.info/sct",
+              "code": "3110003",
+              "display": "Acute otitis media (disorder)"
+             },
+             {
+              "system": "http://id.who.int/icd/release/11/mms",
+              "code": "AB00",
+              "display": "Acute otitis media"
+             },
+             {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "H66.9",
+              "display": "Otitis media, unspecified"
              }
             ]
            }
@@ -414,12 +444,12 @@
       "resource": {
        "resourceType": "Patient",
        "id": "ear-rule-CL171",
-       "birthDate": "2024-06-01",
+       "birthDate": "2024-06-02",
        "_birthDate": {
         "extension": [
          {
           "url": "http://hl7.org/fhir/StructureDefinition/patient-birthTime",
-          "valueDateTime": "2024-06-01T14:29:00Z"
+          "valueDateTime": "2024-06-02T11:37:00Z"
          }
         ]
        }
@@ -442,7 +472,7 @@
          }
         ]
        },
-       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "effectiveDateTime": "2026-12-19T11:37:00Z",
        "valueCodeableConcept": {
         "coding": [
          {
@@ -470,7 +500,7 @@
          }
         ]
        },
-       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "effectiveDateTime": "2026-12-19T11:37:00Z",
        "valueBoolean": true
       }
      },
@@ -491,7 +521,7 @@
          }
         ]
        },
-       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "effectiveDateTime": "2026-12-19T11:37:00Z",
        "valueCodeableConcept": {
         "coding": [
          {
@@ -555,6 +585,21 @@
               "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
               "code": "CHE.B23.DE34",
               "display": "Acute ear infection"
+             },
+             {
+              "system": "http://snomed.info/sct",
+              "code": "3110003",
+              "display": "Acute otitis media (disorder)"
+             },
+             {
+              "system": "http://id.who.int/icd/release/11/mms",
+              "code": "AB00",
+              "display": "Acute otitis media"
+             },
+             {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "H66.9",
+              "display": "Otitis media, unspecified"
              }
             ]
            }
@@ -632,12 +677,12 @@
       "resource": {
        "resourceType": "Patient",
        "id": "ear-rule-CL172",
-       "birthDate": "2024-06-01",
+       "birthDate": "2024-06-02",
        "_birthDate": {
         "extension": [
          {
           "url": "http://hl7.org/fhir/StructureDefinition/patient-birthTime",
-          "valueDateTime": "2024-06-01T14:29:00Z"
+          "valueDateTime": "2024-06-02T11:37:00Z"
          }
         ]
        }
@@ -660,7 +705,7 @@
          }
         ]
        },
-       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "effectiveDateTime": "2026-12-19T11:37:00Z",
        "valueCodeableConcept": {
         "coding": [
          {
@@ -688,7 +733,7 @@
          }
         ]
        },
-       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "effectiveDateTime": "2026-12-19T11:37:00Z",
        "valueCodeableConcept": {
         "coding": [
          {
@@ -716,7 +761,7 @@
          }
         ]
        },
-       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "effectiveDateTime": "2026-12-19T11:37:00Z",
        "valueBoolean": true
       }
      }
@@ -773,6 +818,21 @@
               "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
               "code": "CHE.B23.DE34",
               "display": "Acute ear infection"
+             },
+             {
+              "system": "http://snomed.info/sct",
+              "code": "3110003",
+              "display": "Acute otitis media (disorder)"
+             },
+             {
+              "system": "http://id.who.int/icd/release/11/mms",
+              "code": "AB00",
+              "display": "Acute otitis media"
+             },
+             {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "H66.9",
+              "display": "Otitis media, unspecified"
              }
             ]
            }
@@ -851,12 +911,12 @@
       "resource": {
        "resourceType": "Patient",
        "id": "ear-rule-CL173",
-       "birthDate": "2024-06-01",
+       "birthDate": "2024-06-02",
        "_birthDate": {
         "extension": [
          {
           "url": "http://hl7.org/fhir/StructureDefinition/patient-birthTime",
-          "valueDateTime": "2024-06-01T14:29:00Z"
+          "valueDateTime": "2024-06-02T11:37:00Z"
          }
         ]
        }
@@ -879,7 +939,7 @@
          }
         ]
        },
-       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "effectiveDateTime": "2026-12-19T11:37:00Z",
        "valueCodeableConcept": {
         "coding": [
          {
@@ -907,7 +967,7 @@
          }
         ]
        },
-       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "effectiveDateTime": "2026-12-19T11:37:00Z",
        "valueBoolean": false
       }
      },
@@ -928,7 +988,7 @@
          }
         ]
        },
-       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "effectiveDateTime": "2026-12-19T11:37:00Z",
        "valueBoolean": true
       }
      },
@@ -949,7 +1009,7 @@
          }
         ]
        },
-       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "effectiveDateTime": "2026-12-19T11:37:00Z",
        "valueCodeableConcept": {
         "coding": [
          {
@@ -1013,6 +1073,21 @@
               "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
               "code": "CHE.B23.DE35",
               "display": "Chronic ear infection"
+             },
+             {
+              "system": "http://snomed.info/sct",
+              "code": "21186006",
+              "display": "Chronic otitis media (disorder)"
+             },
+             {
+              "system": "http://id.who.int/icd/release/11/mms",
+              "code": "AB01",
+              "display": "Chronic otitis media"
+             },
+             {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "H66.9",
+              "display": "Otitis media, unspecified"
              }
             ]
            }
@@ -1091,12 +1166,12 @@
       "resource": {
        "resourceType": "Patient",
        "id": "ear-rule-CL174",
-       "birthDate": "2024-06-01",
+       "birthDate": "2024-06-02",
        "_birthDate": {
         "extension": [
          {
           "url": "http://hl7.org/fhir/StructureDefinition/patient-birthTime",
-          "valueDateTime": "2024-06-01T14:29:00Z"
+          "valueDateTime": "2024-06-02T11:37:00Z"
          }
         ]
        }
@@ -1119,7 +1194,7 @@
          }
         ]
        },
-       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "effectiveDateTime": "2026-12-19T11:37:00Z",
        "valueCodeableConcept": {
         "coding": [
          {
@@ -1147,7 +1222,7 @@
          }
         ]
        },
-       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "effectiveDateTime": "2026-12-19T11:37:00Z",
        "valueBoolean": false
       }
      },
@@ -1168,7 +1243,7 @@
          }
         ]
        },
-       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "effectiveDateTime": "2026-12-19T11:37:00Z",
        "valueCodeableConcept": {
         "coding": [
          {
@@ -1196,7 +1271,7 @@
          }
         ]
        },
-       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "effectiveDateTime": "2026-12-19T11:37:00Z",
        "valueBoolean": true
       }
      }
@@ -1253,6 +1328,21 @@
               "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
               "code": "CHE.B23.DE35",
               "display": "Chronic ear infection"
+             },
+             {
+              "system": "http://snomed.info/sct",
+              "code": "21186006",
+              "display": "Chronic otitis media (disorder)"
+             },
+             {
+              "system": "http://id.who.int/icd/release/11/mms",
+              "code": "AB01",
+              "display": "Chronic otitis media"
+             },
+             {
+              "system": "http://hl7.org/fhir/sid/icd-10",
+              "code": "H66.9",
+              "display": "Otitis media, unspecified"
              }
             ]
            }
@@ -1328,12 +1418,12 @@
       "resource": {
        "resourceType": "Patient",
        "id": "ear-rule-CL175",
-       "birthDate": "2024-06-01",
+       "birthDate": "2024-06-02",
        "_birthDate": {
         "extension": [
          {
           "url": "http://hl7.org/fhir/StructureDefinition/patient-birthTime",
-          "valueDateTime": "2024-06-01T14:29:00Z"
+          "valueDateTime": "2024-06-02T11:37:00Z"
          }
         ]
        }
@@ -1356,7 +1446,7 @@
          }
         ]
        },
-       "effectiveDateTime": "2026-12-18T14:29:00Z",
+       "effectiveDateTime": "2026-12-19T11:37:00Z",
        "valueCodeableConcept": {
         "coding": [
          {

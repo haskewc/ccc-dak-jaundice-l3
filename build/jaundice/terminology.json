@@ -1,0 +1,542 @@
+{
+  "outputs": [
+    {
+      "code": "CHE.B23.DE90",
+      "label": "Severe jaundice",
+      "systems": {
+        "SNOMED CT": {
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "ICD-11": {
+          "codes": [
+            "ME10.1&XS25",
+            "KA87.Z&XS25"
+          ],
+          "title": "Unspecified jaundice",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "",
+          "onRecord": false,
+          "why": "DAK gives 2 alternative codes"
+        },
+        "ICD-10": {
+          "codes": [
+            "P59.9"
+          ],
+          "title": "Neonatal jaundice, unspecified",
+          "dakEquivalence": "Inexact",
+          "equivalence": "inexact",
+          "comment": "ICD-10 does not code severity.",
+          "onRecord": false,
+          "why": "DAK says the match is inexact"
+        },
+        "LOINC": {
+          "codes": [
+            "LA7450-5"
+          ],
+          "title": "Jaundice",
+          "dakEquivalence": "Inexact",
+          "equivalence": "inexact",
+          "comment": "Does not code severity",
+          "onRecord": false,
+          "why": "LOINC answer codes are not used as Condition codes"
+        }
+      }
+    },
+    {
+      "code": "CHE.B23.DE91",
+      "label": "Jaundice",
+      "systems": {
+        "SNOMED CT": {
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "ICD-11": {
+          "codes": [
+            "ME10.1",
+            "KA87.Z"
+          ],
+          "title": "Unspecified jaundice, neonatal hyperbilirubinaemia, unspecified",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "",
+          "onRecord": false,
+          "why": "DAK gives 2 alternative codes"
+        },
+        "ICD-10": {
+          "codes": [
+            "R17.0",
+            "P59.9"
+          ],
+          "title": "Hyperbilirubinaemia with mention of jaundice, not elsewhere classified",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "",
+          "onRecord": false,
+          "why": "DAK gives 2 alternative codes"
+        },
+        "LOINC": {
+          "codes": [
+            "LA7450-5"
+          ],
+          "title": "Jaundice",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "",
+          "onRecord": false,
+          "why": "LOINC answer codes are not used as Condition codes"
+        }
+      }
+    },
+    {
+      "code": "CHE.B23.DE92",
+      "label": "Prolonged jaundice",
+      "systems": {
+        "SNOMED CT": {
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "ICD-11": {
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "ICD-10": {
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "LOINC": {
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        }
+      }
+    },
+    {
+      "code": "CHE.B23.DE93",
+      "label": "No jaundice",
+      "systems": {
+        "SNOMED CT": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "ICD-11": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "ICD-10": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "LOINC": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        }
+      }
+    }
+  ],
+  "questions": [
+    {
+      "code": "CHE.A.DE02",
+      "label": "First name",
+      "systems": {
+        "LOINC": {
+          "codes": [
+            "45392-8"
+          ],
+          "title": "Patient first (given) name",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "",
+          "onRecord": true,
+          "why": ""
+        },
+        "SNOMED CT": {
+          "codes": [
+            "184095009"
+          ],
+          "title": "Patient forename (observable entity)",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "Selection supported by concept synonym: client's first name",
+          "onRecord": true,
+          "why": ""
+        },
+        "ICD-11": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "ICD-10": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        }
+      }
+    },
+    {
+      "code": "CHE.A.DE04",
+      "label": "Last name",
+      "systems": {
+        "LOINC": {
+          "codes": [
+            "45394-4"
+          ],
+          "title": "Patient last (family) name",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "",
+          "onRecord": true,
+          "why": ""
+        },
+        "SNOMED CT": {
+          "codes": [
+            "184096005"
+          ],
+          "title": "Patient surname (observable entity)",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "",
+          "onRecord": true,
+          "why": ""
+        },
+        "ICD-11": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "ICD-10": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        }
+      }
+    },
+    {
+      "code": "CHE.A.DE05",
+      "label": "Date of birth",
+      "systems": {
+        "LOINC": {
+          "codes": [
+            "21112-8"
+          ],
+          "title": "Birth date",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "",
+          "onRecord": true,
+          "why": ""
+        },
+        "SNOMED CT": {
+          "codes": [
+            "184099003"
+          ],
+          "title": "Date of birth (observable entity)",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "",
+          "onRecord": true,
+          "why": ""
+        },
+        "ICD-11": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "ICD-10": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        }
+      }
+    },
+    {
+      "code": "CHE.A.DE06",
+      "label": "Time of birth",
+      "systems": {
+        "LOINC": {
+          "codes": [
+            "57715-5"
+          ],
+          "title": "Birth time",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "",
+          "onRecord": true,
+          "why": ""
+        },
+        "SNOMED CT": {
+          "codes": [
+            "397836004"
+          ],
+          "title": "Time of delivery (observable entity)",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "Best fit. Delivery refers to the mother delivering the child rather than the time of birth, but the time will be the same.",
+          "onRecord": true,
+          "why": ""
+        },
+        "ICD-11": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "ICD-10": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        }
+      }
+    },
+    {
+      "code": "CHE.A.DE16",
+      "label": "Sex",
+      "systems": {
+        "LOINC": {
+          "codes": [
+            "46098-0"
+          ],
+          "title": "Sex",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "Selection based on the LOINC concept definition that \"sex refers to the biological sex of an organism, which is most commonly determined based on anatomy and physiology or genetic (chromosome) analysis. Our definition is based on the World Health Organization's definition of sex and gender: sex (male, female) refers to biological and physiological characteristics\" and the answer list options of \"male/ female\"",
+          "onRecord": true,
+          "why": ""
+        },
+        "SNOMED CT": {
+          "codes": [
+            "184100006"
+          ],
+          "title": "Patient sex (observable entity)",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "",
+          "onRecord": true,
+          "why": ""
+        },
+        "ICD-11": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "ICD-10": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        }
+      }
+    },
+    {
+      "code": "CHE.B19S2.DE01",
+      "label": "Yellow skin",
+      "systems": {
+        "LOINC": {
+          "codes": [
+            "LL3918-1",
+            "LA7450-5"
+          ],
+          "title": "Skin colour",
+          "dakEquivalence": "Equivalent",
+          "equivalence": "equivalent",
+          "comment": "Use both codes",
+          "onRecord": false,
+          "why": "DAK gives 2 alternative codes"
+        },
+        "SNOMED CT": {
+          "codes": [
+            "267030001"
+          ],
+          "title": "Yellow or jaundiced colour (finding)",
+          "dakEquivalence": "Wider",
+          "equivalence": "wider",
+          "comment": "Not specific to skin",
+          "onRecord": false,
+          "why": "DAK says the match is wider"
+        },
+        "ICD-11": {
+          "codes": [
+            "KA87.Z",
+            "ME10.1"
+          ],
+          "title": "Neonatal hyperbilirubinaemia, unspecified. Unspecified jaundice",
+          "dakEquivalence": "Inexact",
+          "equivalence": "inexact",
+          "comment": "Best fit because there is no specific code for yellow skin in ICD. Yellow skin is used here as a sign of jaundice.",
+          "onRecord": false,
+          "why": "ICD codes classify diagnoses; not used as Observation codes"
+        },
+        "ICD-10": {
+          "codes": [
+            "P59.9",
+            "R17.0"
+          ],
+          "title": "Neonatal jaundice, unspecified, \"hyperbilirubinaemia with mention of jaundice, NOS",
+          "dakEquivalence": "Inexact",
+          "equivalence": "inexact",
+          "comment": "Best fit because there is no specific code for yellow skin in ICD. Yellow skin is used here as a sign of jaundice.",
+          "onRecord": false,
+          "why": "ICD codes classify diagnoses; not used as Observation codes"
+        }
+      }
+    },
+    {
+      "code": "CHE.B19S2.DE02",
+      "label": "Yellow palms or yellow soles",
+      "systems": {
+        "LOINC": {
+          "codes": [
+            "LL3918-1",
+            "LA7450-5"
+          ],
+          "title": "Skin colour",
+          "dakEquivalence": "Inexact",
+          "equivalence": "inexact",
+          "comment": "Use both codes\nNot specific to palms and soles",
+          "onRecord": false,
+          "why": "DAK says the match is inexact"
+        },
+        "SNOMED CT": {
+          "codes": [
+            "248418008"
+          ],
+          "title": "Jaundiced appearance of limbs (finding)",
+          "dakEquivalence": "Inexact",
+          "equivalence": "inexact",
+          "comment": "Not specific to soles and palms",
+          "onRecord": false,
+          "why": "DAK says the match is inexact"
+        },
+        "ICD-11": {
+          "codes": [
+            "KA87.Z"
+          ],
+          "title": "Neonatal hyperbilirubinaemia, unspecified",
+          "dakEquivalence": "Inexact",
+          "equivalence": "inexact",
+          "comment": "Best fit because there is no specific code for yellow palms and soles in ICD. \"Yellow palms and soles\" is used here as a sign of jaundice.",
+          "onRecord": false,
+          "why": "ICD codes classify diagnoses; not used as Observation codes"
+        },
+        "ICD-10": {
+          "codes": [
+            "P59.9",
+            "R17.0"
+          ],
+          "title": "Neonatal jaundice, unspecified, \"hyperbilirubinaemia with mention of jaundice, NOS",
+          "dakEquivalence": "Inexact",
+          "equivalence": "inexact",
+          "comment": "Best fit because there is no specific code for yellow palms and soles in ICD. \"Yellow palms and soles\" is used here as a sign of jaundice.",
+          "onRecord": false,
+          "why": "ICD codes classify diagnoses; not used as Observation codes"
+        }
+      }
+    },
+    {
+      "code": "CHE.B19S2.DE04",
+      "label": "When did the jaundice first appear?",
+      "systems": {
+        "LOINC": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "SNOMED CT": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "ICD-11": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        },
+        "ICD-10": {
+          "codes": [],
+          "dakEquivalence": "Unmatched",
+          "equivalence": "unmatched",
+          "comment": "",
+          "title": "",
+          "onRecord": false,
+          "why": "No code in the DAK (not classifiable / unmatched)"
+        }
+      }
+    }
+  ]
+}

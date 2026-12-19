@@ -224,7 +224,7 @@ No. They are different pieces, and the emulator shows both:
 - **All 10 example consultations end with the expected classification and finish synced.** This was
   tested by driving the page in headless Chromium. The test also covered server mode offline
   (classification refused), server mode online, and tablet mode offline (classified, changes queued).
-- **All 7 generated resources validate with 0 errors and 0 warnings:** both Questionnaires (with SDC
+- **All generated resources validate with 0 errors:** both Questionnaires (with SDC
   3.0.0 loaded), the CodeSystem, both Libraries and both PlanDefinitions.
 - **The resources the emulator creates were validated too** ([`check/EMULATOR-VALIDATION.txt`](check/EMULATOR-VALIDATION.txt)):
   - Patient, Encounter, Observations, Conditions and the QuestionnaireResponse (checked against its

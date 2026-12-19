@@ -22,6 +22,7 @@
   --c-rec: #1d5c78;    --c-rec-soft: #e1eef4;     /* Patient, Encounter, Observation, Condition */
   --c-logic: #0f7a6e;  --c-logic-soft: #dcf3ef;   /* CQL, PlanDefinition, CarePlan */
   --c-srv: #4a5a66;    --c-srv-soft: #e7ecef;     /* FHIR server */
+  --c-term: #8a3b62;   --c-term-soft: #f7e4ee;    /* ConceptMap: SNOMED CT, ICD, LOINC */
   --hl: #fff1a8; --hl-ink: #17262e;
   --bad: #a3242f; --bad-soft: #fbe3e5; --good: #1d6b3d; --good-soft: #def2e5; --warn: #8a5a00; --warn-soft: #fbf0d6;
   --tok-key: #1d5c78; --tok-str: #8a3b12; --tok-num: #5b3d99; --tok-lit: #1d6b3d;
@@ -31,6 +32,7 @@
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --c-term: #f0a3c8; --c-term-soft: #3a1a2a;
   --paper: #0d1418; --sheet: #15212a; --ink: #e3ecef; --muted: #98a9b1; --line: #2a3a43;
   --accent: #79bfdc; --accent-soft: #1b3442; --code-bg: #101b21; --bezel: #000000;
   --c-form: #b9a2f0; --c-form-soft: #2a2140; --c-ans: #f0c45a; --c-ans-soft: #3a2f12;
@@ -40,6 +42,7 @@
   --tok-key: #8fd0ea; --tok-str: #f3b38c; --tok-num: #c7b2ff; --tok-lit: #8fe3ae;
   color-scheme: dark; } }
 :root[data-theme="dark"] {
+  --c-term: #f0a3c8; --c-term-soft: #3a1a2a;
   --paper: #0d1418; --sheet: #15212a; --ink: #e3ecef; --muted: #98a9b1; --line: #2a3a43;
   --accent: #79bfdc; --accent-soft: #1b3442; --code-bg: #101b21; --bezel: #000000;
   --c-form: #b9a2f0; --c-form-soft: #2a2140; --c-ans: #f0c45a; --c-ans-soft: #3a2f12;
@@ -139,7 +142,7 @@ header.top p { max-width: 90ch; color: var(--muted); }
 .scenehead { display: flex; justify-content: space-between; align-items: baseline; gap: 0.75rem; flex-wrap: wrap; }
 .where { font-size: 0.82rem; color: var(--muted); }
 .where b { color: var(--ink); }
-.pipe { display: grid; grid-template-columns: 2fr 1fr 4fr 1fr; gap: 0.5rem; }
+.pipe { display: grid; grid-template-columns: 2fr 1fr 5fr 1fr; gap: 0.5rem; }
 .grp { display: grid; gap: 0.35rem; min-width: 0; }
 .grp > .gl { font: 600 0.66rem/1.2 var(--f-mono); letter-spacing: 0.07em; text-transform: uppercase; color: var(--muted); padding-left: 0.1rem; }
 .grp > .chips { display: grid; gap: 0.35rem; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
@@ -148,6 +151,14 @@ header.top p { max-width: 90ch; color: var(--muted); }
 .chip .ty { font: 600 0.64rem/1.25 var(--f-mono); overflow-wrap: break-word; hyphens: manual; }
 .chip .st { font-size: 0.7rem; color: var(--muted); line-height: 1.25; }
 .chip .loc { font: 600 0.6rem/1 var(--f-mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+.chip.term .ty { color: var(--c-term); } .chip.term.on { border-color: var(--c-term); background: var(--c-term-soft); }
+.narr.term { border-left-color: var(--c-term); } .badge.term { background: var(--c-term-soft); color: var(--c-term); }
+table.terms { border-collapse: collapse; width: 100%; font-size: 0.82rem; }
+table.terms td, table.terms th { padding: 0.4rem 0.5rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; }
+table.terms th { font: 600 0.66rem/1.2 var(--f-mono); text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); }
+table.terms tr.yes td { background: var(--good-soft); }
+.tcode { font-family: var(--f-mono); font-weight: 600; }
+.txnote { color: var(--warn); font-size: 0.76rem; display: block; }
 .chip.form .ty { color: var(--c-form); } .chip.ans .ty { color: var(--c-ans); } .chip.rec .ty { color: var(--c-rec); } .chip.logic .ty { color: var(--c-logic); } .chip.srv .ty { color: var(--c-srv); }
 .chip.on { transform: translateY(-2px); }
 .chip.form.on { border-color: var(--c-form); background: var(--c-form-soft); } .chip.ans.on { border-color: var(--c-ans); background: var(--c-ans-soft); }
@@ -199,7 +210,7 @@ details.hist summary { cursor: pointer; font-weight: 600; font-size: 0.88rem; }
 .hi { display: flex; gap: 0.5rem; align-items: baseline; text-align: left; border: 1px solid var(--line); background: var(--sheet); color: var(--ink); border-radius: 7px; padding: 0.35rem 0.55rem; cursor: pointer; font-size: 0.82rem; }
 .hi[aria-pressed="true"] { background: var(--accent-soft); }
 .hi .n { font: 600 0.7rem/1 var(--f-mono); color: var(--muted); min-width: 2rem; }
-.explain { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; }
+.explain { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; background: var(--sheet); border: 1px solid var(--line); border-radius: 12px; padding: 1rem; }
 .explain > div { display: grid; gap: 0.35rem; align-content: start; }
 .explain p { font-size: 0.86rem; color: var(--muted); }
 .loaderr { padding: 1rem; border: 1px solid var(--bad); color: var(--bad); border-radius: 8px; }
@@ -216,7 +227,7 @@ details.hist summary { cursor: pointer; font-weight: 600; font-size: 0.88rem; }
 <body>
 <div class="wrap">
   <header class="top">
-    <span class="eyebrow">WHO CCC DAK v1.0.0 · <a href="./">back to DAK Rule Check</a> · page version 19 Dec 2026 (d)</span>
+    <span class="eyebrow">WHO CCC DAK v1.0.0 · <a href="./">back to DAK Rule Check</a> · page version 19 Dec 2026 (e)</span>
     <h1>Consultation emulator</h1>
     <p>Left: the tablet a health worker uses. Right: what each tap does in FHIR, one step at a time. Answers first go into the form’s answer sheet; saving a screen turns them into clinical FHIR resources; “Run decision support” applies the PlanDefinition, which runs the CQL and returns a CarePlan; confirming saves Conditions; finishing syncs everything to the server.</p>
   </header>
@@ -258,6 +269,7 @@ details.hist summary { cursor: pointer; font-weight: 600; font-size: 0.88rem; }
           <div class="chip logic" data-stage="pd"><b>Plan</b><span class="ty">Plan&shy;Definition</span><span class="st" data-st="pd"></span><span class="loc" data-loc>on the tablet</span></div>
           <div class="chip logic" data-stage="cql"><b>Logic</b><span class="ty">CQL Library</span><span class="st" data-st="cql"></span><span class="loc" data-loc>on the tablet</span></div>
           <div class="chip logic" data-stage="cp"><b>Proposal</b><span class="ty">CarePlan</span><span class="st" data-st="cp"></span><span class="loc" data-loc>on the tablet</span></div>
+          <div class="chip term" data-stage="term"><b>Codes</b><span class="ty">Concept&shy;Map</span><span class="st" data-st="term"></span><span class="loc">from the DAK</span></div>
           <div class="chip rec" data-stage="cond"><b>Result saved</b><span class="ty">Condition</span><span class="st" data-st="cond"></span><span class="loc">on the tablet</span></div>
         </div></div>
         <div class="grp"><span class="gl">Sync</span><div class="chips">
@@ -282,6 +294,7 @@ details.hist summary { cursor: pointer; font-weight: 600; font-size: 0.88rem; }
   <div class="explain">
     <div><h3>Questionnaire or FHIR resource?</h3><p>The <b>Questionnaire</b> is the form definition, built from the DAK data dictionary; it never changes during a consultation. The <b>QuestionnaireResponse</b> is the answer sheet; it fills up as you tap. Neither is the clinical record. When a screen is saved, the answers are copied into <b>Patient</b> and <b>Observation</b> resources, each Observation coded with its DAK data element ID. Those are what the logic reads.</p></div>
     <div><h3>PlanDefinition → CQL → CarePlan</h3><p>The <b>PlanDefinition</b> lists the possible classifications as actions; each action’s condition is the name of a <b>CQL</b> definition. Applying it (<code>$apply</code>) runs the CQL against this child’s Observations and keeps only the actions whose condition is true. The result is a <b>CarePlan</b>: a proposal. Only when the health worker confirms is each classification saved as a <b>Condition</b>.</p></div>
+    <div><h3>Where SNOMED CT and ICD come in</h3><p>The DAK data dictionary maps each question and classification to SNOMED CT, ICD-11, ICD-10 and LOINC, with a stated equivalence. The generator publishes all of it as a <b>ConceptMap</b> and copies the equivalent, single-code matches into the Questionnaire and PlanDefinition, so Observations and Conditions carry them automatically. For the jaundice classifications the DAK gives no SNOMED code and only ambiguous ICD codes, so their Conditions carry the DAK code alone.</p></div>
     <div><h3>Tablet or server</h3><p>With the Android FHIR SDK pattern, the form, the FHIR database and the decision support all run on the tablet, so a consultation works offline and syncs later. Choose “Decision support runs: On the server” to see the other pattern: the tablet must send the data and call <code>$apply</code> on the server, which needs a connection at that moment.</p></div>
   </div>
   <p class="hint">Real: the Questionnaire, CQL (compiled ELM), PlanDefinition and CodeSystem are the generated artefacts, and the CQL runs in this page with cql-execution 3.3.2. Simulated: the tablet’s database, the network and the server, played in memory. The repository’s tests ran the same PlanDefinitions on a real HAPI FHIR server for 2,912 test children, all matching. Not for clinical use.</p>
@@ -294,8 +307,10 @@ const CS = "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-el
 const BIRTH_TIME_EXT = "http://hl7.org/fhir/StructureDefinition/patient-birthTime";
 const OBS_EXTRACT = "http://hl7.org/fhir/uv/sdc/StructureDefinition/sdc-questionnaire-observationExtract";
 const NOTE = { pink: "Refer urgently", yellow: "Treat and advise follow-up", green: "Home care advice" };
-const STAGE = { form: "form", ans: "ans", rec: "rec", pd: "logic", cql: "logic", cp: "logic", cond: "rec", srv: "srv" };
-const STAGE_NAME = { form: "Questionnaire", ans: "QuestionnaireResponse", rec: "FHIR resources", pd: "PlanDefinition", cql: "CQL", cp: "CarePlan", cond: "Condition", srv: "FHIR server" };
+const STAGE = { form: "form", ans: "ans", rec: "rec", pd: "logic", cql: "logic", cp: "logic", term: "term", cond: "rec", srv: "srv" };
+const STAGE_NAME = { form: "Questionnaire", ans: "QuestionnaireResponse", rec: "FHIR resources", pd: "PlanDefinition", cql: "CQL", cp: "CarePlan", term: "Terminology", cond: "Condition", srv: "FHIR server" };
+const SYS_NAME = { "http://snomed.info/sct": "SNOMED CT", "http://id.who.int/icd/release/11/mms": "ICD-11", "http://hl7.org/fhir/sid/icd-10": "ICD-10", "http://loinc.org": "LOINC" };
+const SYS_URL = { "SNOMED CT": "http://snomed.info/sct", "ICD-11": "http://id.who.int/icd/release/11/mms", "ICD-10": "http://hl7.org/fhir/sid/icd-10", "LOINC": "http://loinc.org" };
 const PACE = { slow: 2600, normal: 1300, fast: 250 };
 const EXAMPLES = {
   jaundice: [
@@ -464,7 +479,7 @@ function obsFromPage(group) {
     if (!(it.extension || []).some(e => e.url === OBS_EXTRACT) || !enabled(it)) continue;
     const v = S.answers[it.linkId]; if (v == null || (Array.isArray(v) && !v.length)) continue;
     for (const x of (Array.isArray(v) ? v : [v])) {
-      const o = { resourceType: "Observation", id: `obs-${++seq}`, status: "final", code: { coding: [clone(it.code[0])] },
+      const o = { resourceType: "Observation", id: `obs-${++seq}`, status: "final", code: { coding: clone(it.code) },
         subject: { reference: `Patient/${S.pid}` }, encounter: { reference: `Encounter/${S.encId}` },
         effectiveDateTime: localIso(new Date()), derivedFrom: [{ reference: `QuestionnaireResponse/${S.qrId}` }] };
       if (typeof x === "boolean") o.valueBoolean = x; else o.valueCodeableConcept = { coding: [clone(it.answerOption.find(a => a.valueCoding.code === x).valueCoding)] };
@@ -581,6 +596,7 @@ function stageStatus() {
     pd: S.cds ? (S.cds.error ? "failed" : S.cds.applying ? "applying…" : "applied") : "waiting",
     cql: S.lastCql ? `${S.lastCql.fired.length} row${S.lastCql.fired.length === 1 ? "" : "s"} true` : "not run",
     cp: S.carePlan ? `${(S.carePlan.contained[0].action?.[0]?.action || []).length} action(s)` : "none",
+    term: S.termDone ? `${S.termDone} coded` : "not yet",
     cond: n("Condition") ? `${n("Condition")} saved` : "none",
     srv: Object.keys(S.server).length ? `${Object.keys(S.server).length} stored` : (S.pending.length ? `${S.pending.length} waiting` : "nothing sent"),
   };
@@ -636,6 +652,20 @@ function renderView(v, live) {
       h += `<div class="act ${state}"><b>${esc(a.title)}</b><span class="res2">${state === "pending" ? "condition not evaluated yet" : state === "kept" ? "✓ true: kept" : "✗ false: dropped"}</span><span class="cond">condition: CQL definition "${esc(a.expr)}"</span></div>`;
     }
     h += `</div><details><summary class="hint">Show the PlanDefinition JSON</summary><pre>${renderJson(T.planDefinition, hlSet([], T.planDefinition.action[0].action.map(a => [a.condition[0].expression, "expression"])))}</pre></details>`;
+    el.innerHTML = h;
+  } else if (v.kind === "terms") {
+    let h = head("term", "ConceptMap: DAK code → standard codes", `<span class="hint">${esc(v.note || "")}</span>`);
+    for (const o of v.rows) {
+      h += `<h3 style="margin-top:.4rem">${esc(o.label)} <code>${esc(o.code)}</code></h3><table class="terms"><thead><tr><th>System</th><th>DAK maps it to</th><th>DAK says</th><th>On the Condition?</th></tr></thead><tbody>`;
+      for (const [name, m] of Object.entries(o.systems)) {
+        const codes = (m.codes || []).map(c => { const tx = T.terminologyChecks[c] || T.terminologyChecks[`${o.code}|${c}`];
+          return `<span class="tcode">${esc(c)}</span>${tx ? `<span class="txnote">⚠ ${esc(tx)}</span>` : ""}`; }).join("<br>") || "<span class=\"hint\">none</span>";
+        const sysNote = T.terminologyChecks[SYS_URL[name]];
+        h += `<tr class="${m.onRecord ? "yes" : ""}"><td><b>${esc(name)}</b>${sysNote && m.codes && m.codes.length ? `<span class="txnote">${esc(sysNote)}</span>` : ""}</td><td>${codes}${m.title ? `<br><span class="hint">${esc(m.title)}</span>` : ""}</td>
+          <td>${esc(m.dakEquivalence || "no mapping")}${m.comment ? `<br><span class="hint">${esc(m.comment)}</span>` : ""}</td><td>${m.onRecord ? "✓ yes" : `✗ ${esc(m.why || "no")}`}</td></tr>`;
+      }
+      h += `</tbody></table>`;
+    }
     el.innerHTML = h;
   } else if (v.kind === "error") {
     el.innerHTML = head(v.stage, v.label) + `<pre>${renderJson(v.obj, null)}</pre>`;
@@ -829,6 +859,11 @@ async function savePage() {
       text: "Each clinical question is marked for Observation extraction, so each answer becomes an <b>Observation</b>: <code>code</code> = the DAK data element ID, <code>value</code> = the answer, linked to the Patient and Encounter. <b>These are what the CQL reads.</b>",
       view: { kind: "resources", label: `${obs.length} new Observation${obs.length === 1 ? "" : "s"}`, keys: obs.map(storeKey), fresh: obs.map(storeKey), note: "Click each to see it",
         objs: Object.fromEntries(obs.map(o => [storeKey(o), o])), hlFor: o => hlSet([o.code, o.valueCodeableConcept].filter(Boolean), [[o, "valueBoolean"]]) } });
+    const coded = obs.filter(o => o.code.coding.length > 1);
+    if (coded.length) steps.push({ stage: "term", title: `${coded.length} Observation${coded.length === 1 ? " also carries" : "s also carry"} standard codes`, loc: "copied from the Questionnaire item",
+      text: "Where the DAK data dictionary maps a question to SNOMED CT or LOINC <b>as equivalent</b>, the generator put that code on the Questionnaire item next to the DAK ID. Extraction copies all of them, so other systems can read the Observation without knowing DAK codes.",
+      view: { kind: "resources", label: "Observations with standard codes", keys: coded.map(storeKey), fresh: coded.map(storeKey), note: "Highlighted: the standard codings",
+        objs: Object.fromEntries(coded.map(o => [storeKey(o), o])), hlFor: o => hlSet(o.code.coding.slice(1)) } });
   }
   made.push(clone(qr));
   const saveStep = { stage: "rec", title: `Saved in the tablet’s FHIR database (${made.length} resources)`, loc: "local FHIR store on the tablet",
@@ -924,10 +959,16 @@ async function confirmClass() {
   const recStep = { stage: "rec", title: "The CarePlan is kept too", loc: "local FHIR store on the tablet",
     before: () => { recStep.text = `It records what decision support proposed. ${S.pending.length} changes now wait to sync.`;
       recStep.view = resView("Everything on the tablet", Object.keys(S.store), keys, "New ones are highlighted", storeKey(cp)); } };
+  const rows = acts.map(a => T.terminology.outputs.find(o => o.code === a.code[0].coding[0].code)).filter(Boolean);
+  const onRec = rows.reduce((n, r) => n + Object.values(r.systems).filter(m => m.onRecord).length, 0);
   await tell([
+    { stage: "term", before: () => { S.termDone = acts.length; }, title: acts.length ? `The classification is coded in standard terminologies` : "No classification to code", loc: "codes from the DAK data dictionary",
+      text: acts.length ? `The DAK data dictionary maps each classification to SNOMED CT, ICD-11, ICD-10 and LOINC, and says how close each match is. A code goes on the record only when the DAK calls it <b>equivalent</b> and gives one code; everything else stays in the <b>ConceptMap</b> for reporting. Here: <b>${onRec}</b> standard code${onRec === 1 ? "" : "s"} will go on the Condition. These codes were put on the PlanDefinition action at design time, so they arrive in the CarePlan; the ConceptMap shows where they came from.` : "Nothing was classified, so there is nothing to code.",
+      check: ["ok", "✓ SNOMED CT and LOINC codes checked against tx.fhir.org before deployment; ICD-10/ICD-11 could not be checked there"],
+      view: acts.length ? { kind: "terms", rows, note: "Green rows go on the Condition" } : {} },
     { stage: "cond", before: () => { save([...conds, cp]); }, title: conds.length ? `Confirmed: ${conds.length} Condition${conds.length === 1 ? "" : "s"} saved` : "Nothing to record", loc: "local FHIR store on the tablet",
-      text: conds.length ? "Each confirmed classification becomes a <b>Condition</b> in the child’s record, coded with its DAK classification code, with the Observations as evidence." : "No classification applied, so no Condition is created.",
-      view: conds.length ? { kind: "resources", label: "New Conditions", keys: conds.map(storeKey), fresh: conds.map(storeKey), note: "Click each to see it", objs: Object.fromEntries(conds.map(c => [storeKey(c), c])) } : {} },
+      text: conds.length ? "Each confirmed classification becomes a <b>Condition</b> in the child’s record. Its code holds the DAK classification code plus any equivalent SNOMED CT / ICD codes, and the Observations are attached as evidence." : "No classification applied, so no Condition is created.",
+      view: conds.length ? { kind: "resources", label: "New Conditions", keys: conds.map(storeKey), fresh: conds.map(storeKey), note: "Highlighted: the DAK code and the standard codes", objs: Object.fromEntries(conds.map(c => [storeKey(c), c])), hlFor: c => hlSet([c.code]) } : {} },
     recStep,
   ]);
 }

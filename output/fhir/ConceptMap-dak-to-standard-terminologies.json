@@ -1,0 +1,1727 @@
+{
+  "resourceType": "ConceptMap",
+  "id": "dak-to-standard-terminologies",
+  "text": {
+    "status": "generated",
+    "div": "<div xmlns=\"http://www.w3.org/1999/xhtml\"><p>Mappings from the CCC DAK data element codes used here to ICD-11, ICD-10, LOINC and SNOMED CT, with the equivalence and comments stated in the DAK core data dictionary.</p></div>"
+  },
+  "url": "https://haskewc.github.io/ccc-dak-jaundice-l3/ConceptMap/dak-to-standard-terminologies",
+  "version": "0.1.0",
+  "name": "DAKToStandardTerminologies",
+  "title": "CCC DAK codes to ICD-11, ICD-10, LOINC and SNOMED CT",
+  "status": "draft",
+  "experimental": true,
+  "description": "Taken from the terminology columns of the CCC DAK v1.0.0 core data dictionary. Only mappings the DAK calls equivalent, with a single code, are also put on records (Questionnaire item codes, PlanDefinition action codes).",
+  "group": [
+    {
+      "source": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+      "target": "http://id.who.int/icd/release/11/mms",
+      "element": [
+        {
+          "code": "CHE.A.DE02",
+          "display": "First name",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE04",
+          "display": "Last name",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE05",
+          "display": "Date of birth",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE06",
+          "display": "Time of birth",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE07",
+          "display": "Age",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE16",
+          "display": "Sex",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE17",
+          "display": "Female",
+          "target": [
+            {
+              "code": "XX2V25",
+              "display": "Female",
+              "equivalence": "equivalent",
+              "comment": "Extension codes are a new concept in ICD coding. They are meant to provide extra detail to stem codes using post-coordination and cannot be used alone for medical coding. Because it is a new concept, we are not sure if we can use them here for coding the patient's demographic details.; DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE18",
+          "display": "Male",
+          "target": [
+            {
+              "code": "XX2UQ8",
+              "display": "Male",
+              "equivalence": "equivalent",
+              "comment": "Extension codes are a new concept in ICD coding. They are meant to provide extra detail to stem codes using post-coordination and cannot be used alone for medical coding. Because it is a new concept, we are not sure if we can use them here for coding the patients's demographic details.; DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE19",
+          "display": "Not specified",
+          "target": [
+            {
+              "code": "XX2PX3",
+              "display": "Biological sex not specified",
+              "equivalence": "equivalent",
+              "comment": "Extension codes are a new concept in ICD coding. They are meant to provide extra detail to stem codes using post-coordination and cannot be used alone for medical coding. Because it is a new concept, we are not sure if we can use them here for coding the patient's demographic details.; DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B10S1.DE01",
+          "display": "Difficulty breathing",
+          "target": [
+            {
+              "code": "MD11.5",
+              "display": "Dyspnoea",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B10S1.DE05A",
+          "display": "Cough",
+          "target": [
+            {
+              "code": "MD12",
+              "display": "Cough",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B11S1.DE01",
+          "display": "Diarrhoea",
+          "target": [
+            {
+              "code": "ME05.1",
+              "display": "Diarrhoea",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S1.DE01",
+          "display": "Ear problem",
+          "target": [
+            {
+              "code": "AC0Z",
+              "display": "Diseases of the ear or mastoid process, unspecified",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S1.DE02",
+          "display": "Ear pain",
+          "target": [
+            {
+              "code": "AB70.2",
+              "display": "Otalgia",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S1.DE03",
+          "display": "Ear discharge",
+          "target": [
+            {
+              "code": "AB70.0",
+              "display": "Otorrhoea",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S1.DE04",
+          "display": "Ear discharge for how long?",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S1.DE05",
+          "display": "Less than 14 days",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S1.DE06",
+          "display": "14 days or more",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S2.DE01",
+          "display": "Tender swelling behind the ear",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S2.DE02",
+          "display": "Pus seen draining from the ear",
+          "target": [
+            {
+              "code": "AB70.0",
+              "display": "Otorrhoea",
+              "equivalence": "wider",
+              "comment": "No specific ICD-11 code for pus or purulent discharge; DAK equivalence: Wider"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S2.DE03",
+          "display": "Pus seen draining from the ear for how long?",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S2.DE04",
+          "display": "Less than 14 days",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S2.DE05",
+          "display": "14 days or more",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B14S1.DE01",
+          "display": "Eye problem",
+          "target": [
+            {
+              "code": "MC2Y",
+              "display": "Other specified symptoms, signs or clinical findings of the visual system",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B14S1.DE02",
+          "display": "Skin problem",
+          "target": [
+            {
+              "code": "ME67",
+              "display": "Skin disorder of uncertain or unspecified nature",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B19S2.DE01",
+          "display": "Yellow skin",
+          "target": [
+            {
+              "code": "KA87.Z",
+              "equivalence": "inexact",
+              "comment": "Best fit because there is no specific code for yellow skin in ICD. Yellow skin is used here as a sign of jaundice.; DAK equivalence: Inexact; DAK gives 2 alternative codes"
+            },
+            {
+              "code": "ME10.1",
+              "equivalence": "inexact",
+              "comment": "Best fit because there is no specific code for yellow skin in ICD. Yellow skin is used here as a sign of jaundice.; DAK equivalence: Inexact; DAK gives 2 alternative codes"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B19S2.DE02",
+          "display": "Yellow palms or yellow soles",
+          "target": [
+            {
+              "code": "KA87.Z",
+              "display": "Neonatal hyperbilirubinaemia, unspecified",
+              "equivalence": "inexact",
+              "comment": "Best fit because there is no specific code for yellow palms and soles in ICD. \"Yellow palms and soles\" is used here as a sign of jaundice.; DAK equivalence: Inexact"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B19S2.DE04",
+          "display": "When did the jaundice first appear?",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B19S2.DE05",
+          "display": "Within less than 24 hours of birth",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B19S2.DE06",
+          "display": "24 hours or more after birth",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B19S2.DE07",
+          "display": "Unknown when jaundice first appeared",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B23.DE33",
+          "display": "Mastoiditis",
+          "target": [
+            {
+              "code": "AB11.3",
+              "display": "Mastoiditis, not elsewhere classified",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B23.DE34",
+          "display": "Acute ear infection",
+          "target": [
+            {
+              "code": "AB00",
+              "display": "Acute otitis media",
+              "equivalence": "equivalent",
+              "comment": "Ear infection is an index term under otitis media in ICD-11.; DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B23.DE35",
+          "display": "Chronic ear infection",
+          "target": [
+            {
+              "code": "AB01",
+              "display": "Chronic otitis media",
+              "equivalence": "equivalent",
+              "comment": "Ear infection is an index term under otitis media in ICD-11.; DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B23.DE36",
+          "display": "No ear infection",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B23.DE90",
+          "display": "Severe jaundice",
+          "target": [
+            {
+              "code": "ME10.1&XS25",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent; DAK gives 2 alternative codes"
+            },
+            {
+              "code": "KA87.Z&XS25",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent; DAK gives 2 alternative codes"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B23.DE91",
+          "display": "Jaundice",
+          "target": [
+            {
+              "code": "ME10.1",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent; DAK gives 2 alternative codes"
+            },
+            {
+              "code": "KA87.Z",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent; DAK gives 2 alternative codes"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B23.DE93",
+          "display": "No jaundice",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+      "target": "http://hl7.org/fhir/sid/icd-10",
+      "element": [
+        {
+          "code": "CHE.A.DE02",
+          "display": "First name",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE04",
+          "display": "Last name",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE05",
+          "display": "Date of birth",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE06",
+          "display": "Time of birth",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE07",
+          "display": "Age",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE16",
+          "display": "Sex",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE17",
+          "display": "Female",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE18",
+          "display": "Male",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE19",
+          "display": "Not specified",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B10S1.DE01",
+          "display": "Difficulty breathing",
+          "target": [
+            {
+              "code": "R06.0",
+              "display": "Dyspnoea",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B10S1.DE05A",
+          "display": "Cough",
+          "target": [
+            {
+              "code": "R05",
+              "display": "Cough",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B11S1.DE01",
+          "display": "Diarrhoea",
+          "target": [
+            {
+              "code": "A09.9",
+              "display": "Gastroenteritis and colitis of unspecified origin",
+              "equivalence": "equivalent",
+              "comment": "None\n(the ICD-10 codes used here are unmodified WHO ICD-10 codes where unspecified diarrhoea is coded to A09.9 not R19.7 used in ICD-10-CM); DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S1.DE01",
+          "display": "Ear problem",
+          "target": [
+            {
+              "code": "H93.9",
+              "display": "Disorder of the ear, unspecified",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S1.DE02",
+          "display": "Ear pain",
+          "target": [
+            {
+              "code": "H92.0",
+              "display": "Otalgia",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S1.DE03",
+          "display": "Ear discharge",
+          "target": [
+            {
+              "code": "H92.1",
+              "display": "Otorrhoea",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S1.DE04",
+          "display": "Ear discharge for how long?",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S1.DE05",
+          "display": "Less than 14 days",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S1.DE06",
+          "display": "14 days or more",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S2.DE01",
+          "display": "Tender swelling behind the ear",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S2.DE02",
+          "display": "Pus seen draining from the ear",
+          "target": [
+            {
+              "code": "H92.1",
+              "display": "Otorrhoea",
+              "equivalence": "wider",
+              "comment": "No specific code in ICD-10 for pus or purulent discharge; DAK equivalence: Wider"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S2.DE03",
+          "display": "Pus seen draining from the ear for how long?",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S2.DE04",
+          "display": "Less than 14 days",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S2.DE05",
+          "display": "14 days or more",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B14S1.DE01",
+          "display": "Eye problem",
+          "target": [
+            {
+              "code": "H57.9",
+              "display": "Disorder of the eye and adnexa, unspecified",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B14S1.DE02",
+          "display": "Skin problem",
+          "target": [
+            {
+              "code": "L98.9",
+              "display": "Disorder of the skin and subcutaneous tissue, unspecified",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B19S2.DE01",
+          "display": "Yellow skin",
+          "target": [
+            {
+              "code": "P59.9",
+              "equivalence": "inexact",
+              "comment": "Best fit because there is no specific code for yellow skin in ICD. Yellow skin is used here as a sign of jaundice.; DAK equivalence: Inexact; DAK gives 2 alternative codes"
+            },
+            {
+              "code": "R17.0",
+              "equivalence": "inexact",
+              "comment": "Best fit because there is no specific code for yellow skin in ICD. Yellow skin is used here as a sign of jaundice.; DAK equivalence: Inexact; DAK gives 2 alternative codes"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B19S2.DE02",
+          "display": "Yellow palms or yellow soles",
+          "target": [
+            {
+              "code": "P59.9",
+              "equivalence": "inexact",
+              "comment": "Best fit because there is no specific code for yellow palms and soles in ICD. \"Yellow palms and soles\" is used here as a sign of jaundice.; DAK equivalence: Inexact; DAK gives 2 alternative codes"
+            },
+            {
+              "code": "R17.0",
+              "equivalence": "inexact",
+              "comment": "Best fit because there is no specific code for yellow palms and soles in ICD. \"Yellow palms and soles\" is used here as a sign of jaundice.; DAK equivalence: Inexact; DAK gives 2 alternative codes"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B19S2.DE04",
+          "display": "When did the jaundice first appear?",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B19S2.DE05",
+          "display": "Within less than 24 hours of birth",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B19S2.DE06",
+          "display": "24 hours or more after birth",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B19S2.DE07",
+          "display": "Unknown when jaundice first appeared",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B23.DE33",
+          "display": "Mastoiditis",
+          "target": [
+            {
+              "code": "H70.9",
+              "display": "Mastoiditis, unspecified",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B23.DE34",
+          "display": "Acute ear infection",
+          "target": [
+            {
+              "code": "H66.9",
+              "display": "Otitis media, unspecified",
+              "equivalence": "equivalent",
+              "comment": "Both acute and chronic ear infection have the same code in ICD-10.; DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B23.DE35",
+          "display": "Chronic ear infection",
+          "target": [
+            {
+              "code": "H66.9",
+              "display": "Otitis media, unspecified",
+              "equivalence": "equivalent",
+              "comment": "Both acute and chronic ear infection have the same code in ICD-10.; DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B23.DE36",
+          "display": "No ear infection",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B23.DE90",
+          "display": "Severe jaundice",
+          "target": [
+            {
+              "code": "P59.9",
+              "display": "Neonatal jaundice, unspecified",
+              "equivalence": "inexact",
+              "comment": "ICD-10 does not code severity.; DAK equivalence: Inexact"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B23.DE91",
+          "display": "Jaundice",
+          "target": [
+            {
+              "code": "R17.0",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent; DAK gives 2 alternative codes"
+            },
+            {
+              "code": "P59.9",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent; DAK gives 2 alternative codes"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B23.DE93",
+          "display": "No jaundice",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+      "target": "http://loinc.org",
+      "element": [
+        {
+          "code": "CHE.A.DE02",
+          "display": "First name",
+          "target": [
+            {
+              "code": "45392-8",
+              "display": "Patient first (given) name",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE04",
+          "display": "Last name",
+          "target": [
+            {
+              "code": "45394-4",
+              "display": "Patient last (family) name",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE05",
+          "display": "Date of birth",
+          "target": [
+            {
+              "code": "21112-8",
+              "display": "Birth date",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE06",
+          "display": "Time of birth",
+          "target": [
+            {
+              "code": "57715-5",
+              "display": "Birth time",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE07",
+          "display": "Age",
+          "target": [
+            {
+              "code": "29553-5",
+              "display": "Age calculated",
+              "equivalence": "equivalent",
+              "comment": "Another option could be \"30525-0: Age\", but it was not selected as the code of choice because \"age\" in this field can only be calculated (no manual entry allowed).; DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE16",
+          "display": "Sex",
+          "target": [
+            {
+              "code": "46098-0",
+              "display": "Sex",
+              "equivalence": "equivalent",
+              "comment": "Selection based on the LOINC concept definition that \"sex refers to the biological sex of an organism, which is most commonly determined based on anatomy and physiology or genetic (chromosome) analysis. Our definition is based on the World Health Organization's definition of sex and gender: sex (male, female) refers to biological and physiological characteristics\" and the answer list options of \"male/ female\"; DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE17",
+          "display": "Female",
+          "target": [
+            {
+              "code": "LA3-6",
+              "display": "Female",
+              "equivalence": "equivalent",
+              "comment": "This is a LOINC answer string ID not a LOINC code identifier. Obtained from the LOINC answer list “LL1-9, Gender_M/F / Male = 1, Female = 2”. LOINC answer string IDs are also valid LOINC codes. Reference: \nhttps://www.hl7.org/fhir/loinc.html#4.3.3.5; DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE18",
+          "display": "Male",
+          "target": [
+            {
+              "code": "LA2-8",
+              "display": "Male",
+              "equivalence": "equivalent",
+              "comment": "This is a LOINC answer string ID not a LOINC code identifier. Obtained from the LOINC answer list “LL1-9, Gender_M/F / Male = 1, Female = 2”. LOINC answer string IDs are also valid LOINC codes. Reference: \nhttps://www.hl7.org/fhir/loinc.html#4.3.3.5; DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE19",
+          "display": "Not specified",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B10S1.DE01",
+          "display": "Difficulty breathing",
+          "target": [
+            {
+              "code": "82950-7",
+              "display": "Dyspnoea [ALSFRS-R]",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B10S1.DE05A",
+          "display": "Cough",
+          "target": [
+            {
+              "code": "LA30866-0",
+              "display": "Persistent cough",
+              "equivalence": "narrower",
+              "comment": "Target restricts to \"persistent\" cough. This is an answer ID from the answer list: LL5558-3 Symptoms.; DAK equivalence: Narrower"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B11S1.DE01",
+          "display": "Diarrhoea",
+          "target": [
+            {
+              "code": "LA15424-7",
+              "display": "Diarrhoea",
+              "equivalence": "equivalent",
+              "comment": "This is an answer ID from the answer list: LL1673-4 \"PhenX19_19_complication dx evaluation\"; DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S1.DE01",
+          "display": "Ear problem",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S1.DE02",
+          "display": "Ear pain",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S1.DE03",
+          "display": "Ear discharge",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S1.DE04",
+          "display": "Ear discharge for how long?",
+          "target": [
+            {
+              "code": "64748-7",
+              "display": "Symptoms duration",
+              "equivalence": "inexact",
+              "comment": "Target reflects duration of any symptom, but when used after the data element ear discharge, it indicates duration of the specified symptom \"ear discharge\".; DAK equivalence: Inexact"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S1.DE05",
+          "display": "Less than 14 days",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S1.DE06",
+          "display": "14 days or more",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S2.DE01",
+          "display": "Tender swelling behind the ear",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S2.DE02",
+          "display": "Pus seen draining from the ear",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "LOINC has a code (LL1726-0: PhenX20_25_ ear discharge) indicating an observable entity under which there are 4 possible answers: No, don’t know, from left ear, from right ear. Not selected here. This code is already wide (not specific to pus).; DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S2.DE03",
+          "display": "Pus seen draining from the ear for how long?",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S2.DE04",
+          "display": "Less than 14 days",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S2.DE05",
+          "display": "14 days or more",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B14S1.DE01",
+          "display": "Eye problem",
+          "target": [
+            {
+              "code": "LA16986-4",
+              "display": "Eye problem",
+              "equivalence": "equivalent",
+              "comment": "This is an answer ID from the answer list: code https://loinc.org/LL1772-4/  \"PhenX16_13-medical hx\"; DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B14S1.DE02",
+          "display": "Skin problem",
+          "target": [
+            {
+              "code": "LA22098-0",
+              "display": "Integumentary: skin disorder (e.g. fungal rashes, contact dermatitis, moisture-associated dermatitis, psoriasis )",
+              "equivalence": "equivalent",
+              "comment": "This is an answer ID from the  answer list: code LL3187-3 \"20150106-APTASet1_10\"; DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B19S2.DE01",
+          "display": "Yellow skin",
+          "target": [
+            {
+              "code": "LL3918-1",
+              "equivalence": "equivalent",
+              "comment": "Use both codes; DAK equivalence: Equivalent; DAK gives 2 alternative codes"
+            },
+            {
+              "code": "LA7450-5",
+              "equivalence": "equivalent",
+              "comment": "Use both codes; DAK equivalence: Equivalent; DAK gives 2 alternative codes"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B19S2.DE02",
+          "display": "Yellow palms or yellow soles",
+          "target": [
+            {
+              "code": "LL3918-1",
+              "equivalence": "inexact",
+              "comment": "Use both codes\nNot specific to palms and soles; DAK equivalence: Inexact; DAK gives 2 alternative codes"
+            },
+            {
+              "code": "LA7450-5",
+              "equivalence": "inexact",
+              "comment": "Use both codes\nNot specific to palms and soles; DAK equivalence: Inexact; DAK gives 2 alternative codes"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B19S2.DE04",
+          "display": "When did the jaundice first appear?",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B19S2.DE05",
+          "display": "Within less than 24 hours of birth",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B19S2.DE06",
+          "display": "24 hours or more after birth",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B19S2.DE07",
+          "display": "Unknown when jaundice first appeared",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B23.DE33",
+          "display": "Mastoiditis",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B23.DE34",
+          "display": "Acute ear infection",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B23.DE35",
+          "display": "Chronic ear infection",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B23.DE36",
+          "display": "No ear infection",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B23.DE90",
+          "display": "Severe jaundice",
+          "target": [
+            {
+              "code": "LA7450-5",
+              "display": "Jaundice",
+              "equivalence": "inexact",
+              "comment": "Does not code severity; DAK equivalence: Inexact"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B23.DE91",
+          "display": "Jaundice",
+          "target": [
+            {
+              "code": "LA7450-5",
+              "display": "Jaundice",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B23.DE93",
+          "display": "No jaundice",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "source": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
+      "target": "http://snomed.info/sct",
+      "element": [
+        {
+          "code": "CHE.A.DE02",
+          "display": "First name",
+          "target": [
+            {
+              "code": "184095009",
+              "display": "Patient forename (observable entity)",
+              "equivalence": "equivalent",
+              "comment": "Selection supported by concept synonym: client's first name; DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE04",
+          "display": "Last name",
+          "target": [
+            {
+              "code": "184096005",
+              "display": "Patient surname (observable entity)",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE05",
+          "display": "Date of birth",
+          "target": [
+            {
+              "code": "184099003",
+              "display": "Date of birth (observable entity)",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE06",
+          "display": "Time of birth",
+          "target": [
+            {
+              "code": "397836004",
+              "display": "Time of delivery (observable entity)",
+              "equivalence": "equivalent",
+              "comment": "Best fit. Delivery refers to the mother delivering the child rather than the time of birth, but the time will be the same.; DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE07",
+          "display": "Age",
+          "target": [
+            {
+              "code": "424144002",
+              "display": "Current chronological age (observable entity)",
+              "equivalence": "equivalent",
+              "comment": "Code 397669002, name: age (qualifier value) was not selected because it is not an observable entity. An observable entity: represents a question or assessment that can produce an answer or result, which is the case here.; DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE16",
+          "display": "Sex",
+          "target": [
+            {
+              "code": "184100006",
+              "display": "Patient sex (observable entity)",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE17",
+          "display": "Female",
+          "target": [
+            {
+              "code": "248152002",
+              "display": "Female (finding)",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE18",
+          "display": "Male",
+          "target": [
+            {
+              "code": "248153007",
+              "display": "Male (finding)",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.A.DE19",
+          "display": "Not specified",
+          "target": [
+            {
+              "code": "184115007",
+              "display": "Patient sex unknown (finding)",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B10S1.DE01",
+          "display": "Difficulty breathing",
+          "target": [
+            {
+              "code": "230145002",
+              "display": "Difficulty breathing (finding)",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B10S1.DE05A",
+          "display": "Cough",
+          "target": [
+            {
+              "code": "49727002",
+              "display": "Cough (finding)",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B11S1.DE01",
+          "display": "Diarrhoea",
+          "target": [
+            {
+              "code": "62315008",
+              "display": "Diarrhoea (finding)",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S1.DE01",
+          "display": "Ear problem",
+          "target": [
+            {
+              "code": "300197009",
+              "display": "Ear problem (finding)",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S1.DE02",
+          "display": "Ear pain",
+          "target": [
+            {
+              "code": "16001004",
+              "display": "Otalgia (finding)",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S1.DE03",
+          "display": "Ear discharge",
+          "target": [
+            {
+              "code": "300132001",
+              "display": "Ear discharge (finding)",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S1.DE04",
+          "display": "Ear discharge for how long?",
+          "target": [
+            {
+              "code": "162442009",
+              "display": "Duration of symptoms (observable entity)",
+              "equivalence": "inexact",
+              "comment": "Target reflects the duration of any symptom, but when used after the above data element (ear problem), it will indicates the duration of the specified symptom \"ear problem\".; DAK equivalence: Inexact"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S1.DE05",
+          "display": "Less than 14 days",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S1.DE06",
+          "display": "14 days or more",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S2.DE01",
+          "display": "Tender swelling behind the ear",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S2.DE02",
+          "display": "Pus seen draining from the ear",
+          "target": [
+            {
+              "code": "300132001",
+              "display": "Ear discharge (finding)",
+              "equivalence": "wider",
+              "comment": "No specific code for pus or purulent discharge from ear. SNOMED CT has a code for “Purulent drainage from external ear canal (disorder)”; however, the source in this case is not specific to the external ear.; DAK equivalence: Wider"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S2.DE03",
+          "display": "Pus seen draining from the ear for how long?",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S2.DE04",
+          "display": "Less than 14 days",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B13S2.DE05",
+          "display": "14 days or more",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B14S1.DE01",
+          "display": "Eye problem",
+          "target": [
+            {
+              "code": "118235002",
+              "display": "Eye/vision finding (finding)",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B14S1.DE02",
+          "display": "Skin problem",
+          "target": [
+            {
+              "code": "297982009",
+              "display": "Skin problem (finding)",
+              "equivalence": "equivalent",
+              "comment": "None. Skin condition is a vague term and so is \"skin problem\".; DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B19S2.DE01",
+          "display": "Yellow skin",
+          "target": [
+            {
+              "code": "267030001",
+              "display": "Yellow or jaundiced colour (finding)",
+              "equivalence": "wider",
+              "comment": "Not specific to skin; DAK equivalence: Wider"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B19S2.DE02",
+          "display": "Yellow palms or yellow soles",
+          "target": [
+            {
+              "code": "248418008",
+              "display": "Jaundiced appearance of limbs (finding)",
+              "equivalence": "inexact",
+              "comment": "Not specific to soles and palms; DAK equivalence: Inexact"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B19S2.DE04",
+          "display": "When did the jaundice first appear?",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B19S2.DE05",
+          "display": "Within less than 24 hours of birth",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B19S2.DE06",
+          "display": "24 hours or more after birth",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B19S2.DE07",
+          "display": "Unknown when jaundice first appeared",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B23.DE33",
+          "display": "Mastoiditis",
+          "target": [
+            {
+              "code": "52404001",
+              "display": "Mastoiditis (disorder)",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B23.DE34",
+          "display": "Acute ear infection",
+          "target": [
+            {
+              "code": "3110003",
+              "display": "Acute otitis media (disorder)",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B23.DE35",
+          "display": "Chronic ear infection",
+          "target": [
+            {
+              "code": "21186006",
+              "display": "Chronic otitis media (disorder)",
+              "equivalence": "equivalent",
+              "comment": "DAK equivalence: Equivalent"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B23.DE36",
+          "display": "No ear infection",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        },
+        {
+          "code": "CHE.B23.DE93",
+          "display": "No jaundice",
+          "target": [
+            {
+              "equivalence": "unmatched",
+              "comment": "DAK equivalence: Unmatched"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

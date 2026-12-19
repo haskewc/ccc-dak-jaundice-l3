@@ -43,6 +43,16 @@
               "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
               "code": "CHE.A.DE02",
               "display": "First name"
+            },
+            {
+              "system": "http://loinc.org",
+              "code": "45392-8",
+              "display": "Patient first (given) name"
+            },
+            {
+              "system": "http://snomed.info/sct",
+              "code": "184095009",
+              "display": "Patient forename (observable entity)"
             }
           ],
           "text": "First name",
@@ -83,6 +93,16 @@
               "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
               "code": "CHE.A.DE04",
               "display": "Last name"
+            },
+            {
+              "system": "http://loinc.org",
+              "code": "45394-4",
+              "display": "Patient last (family) name"
+            },
+            {
+              "system": "http://snomed.info/sct",
+              "code": "184096005",
+              "display": "Patient surname (observable entity)"
             }
           ],
           "text": "Last name",
@@ -123,6 +143,16 @@
               "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
               "code": "CHE.A.DE16",
               "display": "Sex"
+            },
+            {
+              "system": "http://loinc.org",
+              "code": "46098-0",
+              "display": "Sex"
+            },
+            {
+              "system": "http://snomed.info/sct",
+              "code": "184100006",
+              "display": "Patient sex (observable entity)"
             }
           ],
           "text": "Sex",
@@ -180,6 +210,16 @@
               "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
               "code": "CHE.A.DE05",
               "display": "Date of birth"
+            },
+            {
+              "system": "http://loinc.org",
+              "code": "21112-8",
+              "display": "Birth date"
+            },
+            {
+              "system": "http://snomed.info/sct",
+              "code": "184099003",
+              "display": "Date of birth (observable entity)"
             }
           ],
           "text": "Date of birth",
@@ -252,6 +292,16 @@
               "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
               "code": "CHE.A.DE06",
               "display": "Time of birth"
+            },
+            {
+              "system": "http://loinc.org",
+              "code": "57715-5",
+              "display": "Birth time"
+            },
+            {
+              "system": "http://snomed.info/sct",
+              "code": "397836004",
+              "display": "Time of delivery (observable entity)"
             }
           ],
           "text": "Time of birth",
@@ -401,6 +451,11 @@
               "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
               "code": "CHE.B13S1.DE02",
               "display": "Ear pain"
+            },
+            {
+              "system": "http://snomed.info/sct",
+              "code": "16001004",
+              "display": "Otalgia (finding)"
             }
           ],
           "text": "Ear pain",
@@ -451,6 +506,11 @@
               "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
               "code": "CHE.B13S1.DE03",
               "display": "Ear discharge"
+            },
+            {
+              "system": "http://snomed.info/sct",
+              "code": "300132001",
+              "display": "Ear discharge (finding)"
             }
           ],
           "text": "Ear discharge",

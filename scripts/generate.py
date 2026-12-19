@@ -26,6 +26,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import questionnaire as Q  # noqa: E402
+import terminology as TERM  # noqa: E402
+
+TERMS = TERM.load()
 
 ROOT = Path(__file__).resolve().parent.parent
 CONFIG = json.loads((ROOT / "tables.json").read_text())
@@ -254,7 +257,9 @@ def build_plandefinition(table):
             "title": f"{'Qualifier' if o['role'] == 'qualifier' else 'Classification'}: {o['label']}",
             "description": f"{o['role'].capitalize()} {code} {o['label']} (DAK rules {', '.join(r['id'] for r in rules)}).",
             "textEquivalent": rules[0]["annotation"],
-            "code": [{"coding": [{"system": CODESYSTEM, "code": code, "display": o["label"]}]}],
+            # DAK code first; then SNOMED CT / ICD-11 / ICD-10 codes the DAK calls equivalent (they reach the Condition)
+            "code": [{"coding": [{"system": CODESYSTEM, "code": code, "display": o["label"]}]
+                      + TERM.record_codings(TERMS.get(code, {}), ["SNOMED CT", "ICD-11", "ICD-10"])}],
             "condition": [{"kind": "applicability", "expression": {
                 "description": " OR ".join(r["id"] for r in rules),
                 "language": "text/cql-identifier", "expression": o["label"]}}],
@@ -329,6 +334,62 @@ def build_codesystem(tables, extra=None):
     }
 
 
+def build_conceptmap(codes):
+    """DAK data element -> ICD-11 / ICD-10 / LOINC / SNOMED CT, as the DAK data dictionary states it."""
+    groups = []
+    for name, meta in TERM.SYSTEMS.items():
+        elements = []
+        for code, display in sorted(codes.items()):
+            m = TERMS.get(code, {}).get(name)
+            if not m:
+                continue
+            targets = [{"code": c, **({"display": TERM.clean_title(m["title"])} if len(m["codes"]) == 1 and m.get("title") else {}),
+                        "equivalence": m["equivalence"]} for c in m["codes"]] or [{"equivalence": "unmatched"}]
+            for t in targets:
+                note = "; ".join(x for x in [m.get("comment"), f"DAK equivalence: {m['dakEquivalence']}" if m.get("dakEquivalence") else ""] if x)
+                if len(m["codes"]) > 1:
+                    note = "; ".join(x for x in [note, f"DAK gives {len(m['codes'])} alternative codes"] if x)
+                if note:
+                    t["comment"] = note
+            elements.append({"code": code, "display": display, "target": targets})
+        if elements:
+            groups.append({"source": CODESYSTEM, "target": meta["url"], "element": elements})
+    return {
+        "resourceType": "ConceptMap",
+        "id": "dak-to-standard-terminologies",
+        "text": narrative("Mappings from the CCC DAK data element codes used here to ICD-11, ICD-10, LOINC and SNOMED CT, "
+                          "with the equivalence and comments stated in the DAK core data dictionary."),
+        "url": f"{CANONICAL}/ConceptMap/dak-to-standard-terminologies",
+        "version": VERSION,
+        "name": "DAKToStandardTerminologies",
+        "title": "CCC DAK codes to ICD-11, ICD-10, LOINC and SNOMED CT",
+        "status": "draft",
+        "experimental": True,
+        "description": "Taken from the terminology columns of the CCC DAK v1.0.0 core data dictionary. Only mappings the DAK "
+                       "calls equivalent, with a single code, are also put on records (Questionnaire item codes, "
+                       "PlanDefinition action codes).",
+        "group": groups,
+    }
+
+
+def terminology_report(table, form_codes):
+    """Per table: what the DAK maps each classification and question to, and what reaches the record."""
+    _, _, outputs = collect(table)
+    def row(code, label, systems, on_record_systems, not_used_note):
+        maps = TERMS.get(code, {})
+        out = {}
+        for name in systems:
+            m = maps.get(name)
+            ok = bool(m) and name in on_record_systems and bool(TERM.record_codings({name: m}, [name]))
+            why = "" if ok else (not_used_note if (m and m.get("codes") and name not in on_record_systems) else TERM.why_not(m))
+            out[name] = {**(m or {}), "title": TERM.clean_title((m or {}).get("title")), "onRecord": ok, "why": why}
+        return {"code": code, "label": label, "systems": out}
+    return {"outputs": [row(c, o["label"], ["SNOMED CT", "ICD-11", "ICD-10", "LOINC"], ["SNOMED CT", "ICD-11", "ICD-10"],
+                            "LOINC answer codes are not used as Condition codes") for c, o in sorted(outputs.items())],
+            "questions": [row(c, l, ["LOINC", "SNOMED CT", "ICD-11", "ICD-10"], ["LOINC", "SNOMED CT"],
+                              "ICD codes classify diagnoses; not used as Observation codes") for c, l in sorted(form_codes.items())]}
+
+
 def write(res):
     path = ROOT / f"output/fhir/{res['resourceType']}-{res['id']}.json"
     path.write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n")
@@ -347,10 +408,17 @@ def main():
         q, codes, findings = Q.questionnaire(cfg, t, CANONICAL, CODESYSTEM, VERSION, narrative)
         write(q)
         form_codes.update(codes)
+        qcodes = {i["linkId"]: i["text"] for g in q["item"] for i in g["item"] if i["linkId"].startswith("CHE.") and "." not in i["linkId"][4:].split(".DE")[-1]}
+        (ROOT / f"build/{t['key']}/terminology.json").write_text(json.dumps(terminology_report(t, qcodes), indent=2, ensure_ascii=False) + "\n")
         (ROOT / f"build/{t['key']}/form-findings.json").write_text(json.dumps(findings, indent=2, ensure_ascii=False) + "\n")
         print(f"{t['key']}: output/cql/{t['library']}.cql ({cql.count(chr(10))} lines), Library, PlanDefinition, "
               f"Questionnaire ({len(findings)} form findings)")
     write(build_codesystem(tables, form_codes))
+    all_codes = dict(form_codes)
+    for t in tables:
+        all_codes.update({c: o["label"] for c, o in collect(t)[2].items()})
+    write(build_conceptmap(all_codes))
+    print("ConceptMap-dak-to-standard-terminologies")
     print("CodeSystem-dak-data-elements")
 
 

@@ -69,6 +69,21 @@
                   "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
                   "code": "CHE.B23.DE33",
                   "display": "Mastoiditis"
+                },
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "52404001",
+                  "display": "Mastoiditis (disorder)"
+                },
+                {
+                  "system": "http://id.who.int/icd/release/11/mms",
+                  "code": "AB11.3",
+                  "display": "Mastoiditis, unspecified as acute or chronic"
+                },
+                {
+                  "system": "http://hl7.org/fhir/sid/icd-10",
+                  "code": "H70.9",
+                  "display": "Mastoiditis, unspecified"
                 }
               ]
             }
@@ -103,6 +118,21 @@
                   "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
                   "code": "CHE.B23.DE34",
                   "display": "Acute ear infection"
+                },
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "3110003",
+                  "display": "Acute otitis media (disorder)"
+                },
+                {
+                  "system": "http://id.who.int/icd/release/11/mms",
+                  "code": "AB00",
+                  "display": "Acute otitis media"
+                },
+                {
+                  "system": "http://hl7.org/fhir/sid/icd-10",
+                  "code": "H66.9",
+                  "display": "Otitis media, unspecified"
                 }
               ]
             }
@@ -137,6 +167,21 @@
                   "system": "https://haskewc.github.io/ccc-dak-jaundice-l3/CodeSystem/dak-data-elements",
                   "code": "CHE.B23.DE35",
                   "display": "Chronic ear infection"
+                },
+                {
+                  "system": "http://snomed.info/sct",
+                  "code": "21186006",
+                  "display": "Chronic otitis media (disorder)"
+                },
+                {
+                  "system": "http://id.who.int/icd/release/11/mms",
+                  "code": "AB01",
+                  "display": "Chronic otitis media"
+                },
+                {
+                  "system": "http://hl7.org/fhir/sid/icd-10",
+                  "code": "H66.9",
+                  "display": "Otitis media, unspecified"
                 }
               ]
             }

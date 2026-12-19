@@ -22,6 +22,8 @@ from pathlib import Path
 
 import openpyxl
 
+import terminology as TERM
+
 ROOT = Path(__file__).resolve().parent.parent
 DICT = ROOT / "sources/dak/core-data-dictionary.xlsx"
 SDC = "http://hl7.org/fhir/uv/sdc/StructureDefinition"
@@ -138,6 +140,7 @@ def enable_when(rows, de, findings):
 
 def build(cfg, codesystem, findings):
     rows = load()
+    terms = TERM.load()
     form = cfg["form"]
     q_items, used_codes = [], {}
 
@@ -148,7 +151,9 @@ def build(cfg, codesystem, findings):
     def item_for(de):
         r = rows[de]
         typ = {"Boolean": "boolean", "Coding": "choice", "Date": "date", "Time": "time", "String": "string"}[r["type"]]
-        it = {"linkId": de, "code": [coding(de, r["label"])], "text": r["label"], "type": typ,
+        # DAK code first; then LOINC / SNOMED CT codes the DAK calls equivalent (copied onto extracted Observations)
+        it = {"linkId": de, "code": [coding(de, r["label"])] + TERM.record_codings(terms.get(de, {}), ["LOINC", "SNOMED CT"]),
+              "text": r["label"], "type": typ,
               "required": r["required"] in ("R", "C")}
         if de == "CHE.A.DE05" and not it["required"]:
             # the decision tables need age; the DAK allows an estimated age instead, which is not modelled here
